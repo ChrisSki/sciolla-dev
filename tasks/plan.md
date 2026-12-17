@@ -25,14 +25,15 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 - **`XrayFrame` is the only way a component joins X-ray.** It renders the component's real root element (`as` prop), so nothing is duplicated. Tags are absolutely positioned children, and outlines use `outline`, so toggling a layer never shifts layout.
 - **Deploy info is generated before build.** `scripts/deploy-info.ts` runs in a `prebuild` npm script. It writes `lib/deploy-art/deploy-info.generated.json` (git-ignored) with the current hash and the last 5 hashes. Pages import the JSON, so there's nothing to compute at runtime.
 - **No i18n library.** Message files are flat JSON keyed by ID, and `t(locale, id)` is a plain lookup. `en-XA` is generated from `en` by `pseudo()`.
-- **Fonts come before components.** The fonts get picked with Impeccable in Task 3. Chris approves them at Checkpoint 1, so no component is styled against the wrong fonts.
+- **Fonts come before components.** Schibsted Grotesk and IBM Plex Mono were picked with Impeccable in Task 3 and approved on 2026-12-17, so no component is styled against the wrong fonts.
+- **Impeccable's craft rules beat the mockup.** No eyebrow, no section numbers, and monospace only for code and data. Every UI task follows the craft rules and runs Impeccable's detector on what it changed.
 
 ## Task List
 
 ### Phase 1: Foundation
 - [x] Task 1: Test and tooling setup
 - [x] Task 2: CV source in the repo
-- [ ] Task 3: Design tokens, fonts and root layout
+- [x] Task 3: Design tokens, fonts and root layout
 - [ ] Task 4: Typed content client with fixtures
 - [ ] Task 5: i18n messages and pseudo-locale
 - [ ] Task 6: Vercel project and preview deploys

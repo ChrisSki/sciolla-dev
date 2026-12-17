@@ -47,12 +47,14 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Size:** XS
 
 ### Task 3: Design tokens, fonts and root layout
-**Description:** Every spec token becomes a CSS custom property. Fonts are picked with the Impeccable skill and loaded with `next/font`. The root layout applies them.
+**Description:** Every spec token becomes a CSS custom property. Schibsted Grotesk and IBM Plex Mono (chosen 2026-12-17) load through `next/font`. The root layout applies them.
 
 **Acceptance criteria:**
-- [ ] `app/tokens.css` defines every token in the spec table (`color.ink` → `--color-ink`, and so on).
-- [ ] The sans and mono families are chosen with Impeccable and self-hosted through `next/font`. Two or three candidates are shown to Chris, with a rendered sample.
-- [ ] The root layout sets `lang="en"`, both fonts, the base body styles and the focus ring (2px ink outline, 2px offset). The create-next-app metadata is gone.
+- [x] `app/tokens.css` defines every token in the spec table (`color.ink` → `--color-ink`, and so on).
+- [x] The sans and mono families are chosen with Impeccable. Three pairings were shown to Chris on the design canvas, and he picked A: Schibsted Grotesk + IBM Plex Mono.
+- [x] Both fonts are self-hosted through `next/font`, with only the weights used.
+- [x] Browser surfaces are themed: text selection, caret and focus ring. Headings get `text-wrap: balance` and body copy `text-wrap: pretty`.
+- [x] The root layout sets `lang="en"`, both fonts, the base body styles and the focus ring (2px ink outline, 2px offset). The create-next-app metadata is gone.
 
 **Verification:** build passes. Manual: the focus ring shows on Tab in dev.
 
@@ -114,7 +116,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 ### Checkpoint 1: Foundation
 - [ ] All checks pass.
-- [ ] Chris approves the fonts.
+- [x] Chris approves the fonts.
 - [ ] Chris reviews the fixture copy against the CV.
 - [ ] The Phase 1 PR has a working preview deploy.
 - [ ] Open the Phase 1 PR from `feat/stage-1-phase-1` for Chris to review and merge.
@@ -128,7 +130,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 **Acceptance criteria:**
 - [ ] SiteNav shows "Chris Sciolla" and the Work, Lab, Build log, About and Contact anchor links. It wraps on narrow screens.
-- [ ] Hero shows the eyebrow, headline and intro from the CMS. SiteFooter shows the headline, email link, GitHub and LinkedIn links, and "Built with Next.js".
+- [ ] Hero shows the headline and intro from the CMS, with no eyebrow. SiteFooter shows the headline, email link, GitHub and LinkedIn links, and "Built with Next.js".
 - [ ] `next build` lists `/` as static or partially prerendered, not dynamic.
 
 **Verification:** component tests by role and visible text. Build output checked. Manual: compare against the Homepage artboard at 1440px and 390px.
@@ -214,7 +216,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 ## Phase 3: Rest of the homepage
 
 ### Task 12: Selected work
-**Description:** Section 01 with three CaseStudyCards from the CMS, each with a drawn illustration and a link to its case study section.
+**Description:** The Selected work section with three CaseStudyCards from the CMS, each with a drawn illustration and a link to its case study section.
 
 **Acceptance criteria:**
 - [ ] Three cards in a wrapping row (`flex: 1 1 320px`), each with a 200px illustration panel, meta line, title and result.
@@ -230,7 +232,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Size:** M
 
 ### Task 13: Build log and About
-**Description:** Section 03 with LogEntry rows, and Section 04 with the About intro, ExperienceItems and the CV link.
+**Description:** The Build log section with LogEntry rows, and the About section with the intro, ExperienceItems and the CV link.
 
 **Acceptance criteria:**
 - [ ] LogEntry shows the date (or `[DATE]`), title, two-line body and a "made with" pill. The section links to the repo.
@@ -246,7 +248,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Size:** M
 
 ### Task 14: Lab section and design-to-live slider
-**Description:** Section 02 with LabTile, and the slider tile.
+**Description:** The Lab section with LabTile, and the slider tile.
 
 **Acceptance criteria:**
 - [ ] Lab lays out four tiles, two per row on desktop and stacked on phones (`flex: 1 1 520px`). LabTile frames carry `variant`.

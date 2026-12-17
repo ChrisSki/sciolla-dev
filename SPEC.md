@@ -6,6 +6,8 @@ Source: Chris's private build doc, as of 2026-12-16. This file is the in-repo sp
 
 Design reference: Chris's private design mockup. Ask Chris for access if you can't open it. Its artboards are Homepage (1440px), Homepage · X-ray on, and Homepage · phone (390px). Its markup (`project/Main.dc.html`) is reference only, not production code.
 
+**Where the mockup and Impeccable's craft rules disagree, Impeccable wins** (decided 2026-12-17). Three changes follow from that. The hero has no eyebrow label. Sections have no 01–04 numbers. Monospace is used only for code and data, never for decorative labels.
+
 ---
 
 ## Objective
@@ -48,7 +50,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 | Styling | CSS Modules plus global CSS custom properties for tokens. |
 | CMS | Contentful (space "Personal Site") behind a small typed client, with local JSON fixtures in the same shape |
 | i18n | Message files keyed by ID plus a pseudo-locale generator. No i18n library unless a need appears (ask first). |
-| Fonts | Chosen with the Impeccable skill during the build, self-hosted through `next/font`. The type token sizes stay as specified; only the families change from the mockup's Inter and JetBrains Mono. |
+| Fonts | Schibsted Grotesk for all text, and IBM Plex Mono for code and data only. Picked with the Impeccable skill on 2026-12-17 (pairing A on the design canvas) and self-hosted through `next/font`. The type token sizes stay as specified. |
 | Unit and component tests | Vitest, Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), jsdom |
 | End-to-end tests | Playwright with `@axe-core/playwright` |
 | Hosting | Vercel. DNS and email forwarding on Cloudflare. The domain is registered at GoDaddy, with its nameservers pointed at Cloudflare. |
@@ -138,6 +140,7 @@ Load the matching skill before writing or reviewing code, and follow it:
 - **React and Next.js code** (components, hooks, pages, layouts, data fetching, rendering, bundle size): the `vercel-react-best-practices` skill (`.agents/skills/vercel-react-best-practices`).
 - **HTML, CSS and browser-side code** (markup, styling, layout, browser APIs, accessibility, forms, motion, images, Core Web Vitals): the `modern-web-guidance` skill.
 - **Server-only code** (build scripts, route handlers, Contentful migrations and seed): no extra skill. Follow the bundled Next.js docs and the Contentful docs.
+- **Design quality** for any UI work: the Impeccable skill's craft rules. Where they conflict with the mockup, Impeccable wins. This includes themed browser surfaces (text selection, focus ring, caret), `text-wrap: balance` on headings and `text-wrap: pretty` on body copy.
 - **Next.js APIs:** the bundled docs in `node_modules/next/dist/docs/` still decide how an API works in this version. If a skill's advice conflicts with them, the bundled docs win, and the conflict gets flagged to Chris.
 
 ### Conventions
@@ -159,7 +162,6 @@ import styles from "./Hero.module.css";
 export function Hero({ hero }: { hero: PageHero }) {
   return (
     <XrayFrame name="Hero" as="section" className={styles.hero}>
-      <p className={styles.eyebrow}>{hero.eyebrow}</p>
       <HeroHeadline headline={hero.headline} />
       <p className={styles.intro}>{hero.intro}</p>
     </XrayFrame>
@@ -173,10 +175,12 @@ export function Hero({ hero }: { hero: PageHero }) {
   padding-block: var(--space-section);
 }
 
-.eyebrow {
-  font: var(--type-label);
-  color: var(--color-muted);
-  text-transform: uppercase;
+.intro {
+  margin-block-start: 32px;
+  max-inline-size: 60ch;
+  font: var(--type-body-lg);
+  color: var(--color-body);
+  text-wrap: pretty;
 }
 ```
 
@@ -202,7 +206,8 @@ The page is black and white. Color appears only for the X-ray layers. Every valu
 | type.h2 | 40px, tracking -2.5% | Section titles |
 | type.footer | clamp(36px, 5vw, 56px) | Footer headline |
 | type.body-lg | 20px, line height 1.55 | Hero intro |
-| type.label | Mono family (picked with Impeccable), 11–13px, uppercase where shown | Eyebrows, tags, meta |
+| type.meta | Schibsted Grotesk, 14px, weight 500 | Card meta lines, dates, small labels |
+| type.code | IBM Plex Mono, 11–13px | Code and data only: X-ray tags, token names, CMS field names, commit hashes, locale codes |
 | space.section | clamp(64px, 9vw, 112px) | Vertical padding per section |
 | space.gutter | clamp(20px, 4vw, 32px) | Side padding |
 | layout.max | 1200px | Content width |
@@ -220,14 +225,14 @@ One page, top to bottom. These names are the tags the Components layer shows.
 | # | Component | Contents |
 |---|---|---|
 | 1 | SiteNav | Links to Work, Lab, Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). |
-| 2 | Hero | Mono eyebrow "Front-end engineer", display headline, one-paragraph intro, then XrayToggle. |
+| 2 | Hero | Display headline, one-paragraph intro, then XrayToggle. No eyebrow label. |
 | 3 | XrayToggle | Bordered panel inside the Hero, as in the mockup. Six pill buttons: Off, Components, Tokens, Content, Locale, All. Holds the token swatches and the CMS entry panel when those layers are on. |
-| 4 | Selected work | Section 01. Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
-| 5 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), mono meta line, title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
-| 6 | Lab | Section 02. Four LabTiles, two per row on desktop, stacked on phones (each `flex: 1 1 520px`). |
+| 4 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
+| 5 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
+| 6 | Lab | Section titled "Lab". Four LabTiles, two per row on desktop, stacked on phones (each `flex: 1 1 520px`). |
 | 7 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
-| 8 | Build log | Section 03. LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
-| 9 | About | Section 04. Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
+| 8 | Build log | Section titled "Build log". LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
+| 9 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
 | 10 | SiteFooter | Black band: "Let's build something.", email link, deploy hash and "Built with Next.js", GitHub and LinkedIn links. |
 
 The three case study cards cover Chris's Hootsuite work: design system components in Next.js, content models in Contentful, and localization with Smartling.
@@ -314,7 +319,7 @@ All copy except the Lab's fixed demo strings and UI chrome comes from the CMS. T
 | siteSettings | name, email, githubUrl, linkedinUrl, repoUrl (all short text) |
 | seo | title (short text, max 70), description (long text, 50–170) |
 | page | slug (unique), seo (link), hero (link to pageHero), caseStudies (links), aboutIntro (long text), experience (links) |
-| pageHero | eyebrow (short text), headline (short text), intro (long text) |
+| pageHero | headline (short text), intro (long text) |
 | caseStudy | company, year, title (short text), result (long text), illustration (enum: components, contentModel, locales), order (number), anchor (slug of its section on the case study page) |
 | experience | name, role, years (short text), body (long text), order (number) |
 | buildLogEntry | date (date, optional: shows [DATE] until set), title (short text), body (long text), madeWith (enum: Claude Code, Claude Code + hand edits, Hand written) |
@@ -439,7 +444,7 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 
 Stage 1 is done when every item below is true and the actual lint, typecheck, build and test results have been reported.
 
-- [ ] The default view matches the Homepage artboard at 1440px and the phone artboard at 390px in layout, spacing and type sizes (font families differ by decision).
+- [ ] The default view matches the Homepage artboard at 1440px and the phone artboard at 390px in layout, spacing and type sizes. By decision it differs in font families, has no eyebrow or section numbers, and uses monospace for code and data only.
 - [ ] All six X-ray buttons work, can be linked by URL, and match the X-ray artboard with All on.
 - [ ] No element is rendered twice to make an overlay, and there are no duplicate IDs.
 - [ ] The homepage is statically prerendered (`○` or partial prerender in `next build` output, not dynamic per request).
