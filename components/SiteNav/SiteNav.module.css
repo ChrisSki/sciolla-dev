@@ -1,4 +1,10 @@
 .header {
+  --xray-outline-offset: -4px;
+  /* Straddles the bottom border so it never covers the links. */
+  --xray-tag-block-start: calc(100% - 11px);
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 12px;
+
   border-block-end: 1px solid var(--color-line);
 }
 

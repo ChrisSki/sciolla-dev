@@ -1,4 +1,5 @@
 import { t, uiLocale, type MessageId } from "@/lib/i18n";
+import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./SiteNav.module.css";
 
 const LINKS: { href: string; label: MessageId }[] = [
@@ -11,7 +12,7 @@ const LINKS: { href: string; label: MessageId }[] = [
 
 export function SiteNav({ name }: { name: string }) {
   return (
-    <header className={styles.header}>
+    <XrayFrame name="SiteNav" as="header" className={styles.header}>
       <nav className={styles.nav} aria-label={t(uiLocale, "nav.label")}>
         <a href="#top" className={styles.name}>
           {name}
@@ -26,6 +27,6 @@ export function SiteNav({ name }: { name: string }) {
           ))}
         </ul>
       </nav>
-    </header>
+    </XrayFrame>
   );
 }

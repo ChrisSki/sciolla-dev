@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { Hero } from "./Hero";
+import { XrayProvider } from "@/components/xray/XrayProvider";
 
 const hero = {
   headline: "I build interfaces, and the systems behind them.",
@@ -8,7 +9,7 @@ const hero = {
 };
 
 test("the hero shows the headline as the page heading, then the intro", () => {
-  render(<Hero hero={hero} />);
+  render(<Hero hero={hero} />, { wrapper: XrayProvider });
 
   const heading = screen.getByRole("heading", { level: 1 });
   expect(heading).toHaveTextContent(hero.headline);

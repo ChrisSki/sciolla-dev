@@ -1,4 +1,9 @@
 .footer {
+  --xray-outline-offset: -6px;
+  --xray-tag-block-start: 14px;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 14px;
+
   --footer-secondary: color-mix(in oklab, var(--color-paper) 72%, var(--color-ink));
   --footer-rule: color-mix(in oklab, var(--color-paper) 20%, var(--color-ink));
 

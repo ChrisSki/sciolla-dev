@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { XrayProvider } from "@/components/xray/XrayProvider";
 import { mono, sans } from "./fonts";
 import "./tokens.css";
 import "./globals.css";
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <XrayProvider>{children}</XrayProvider>
+      </body>
     </html>
   );
 }

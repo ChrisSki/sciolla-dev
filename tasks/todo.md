@@ -145,9 +145,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** XrayProvider, XrayFrame and XrayToggle, with URL sync. Turning on the Components layer outlines and tags SiteNav, Hero, XrayToggle and SiteFooter.
 
 **Acceptance criteria:**
-- [ ] Six `aria-pressed` buttons in a labelled group, each at least 44px tall. Only the clicked button is pressed.
-- [ ] `?xray=components` opens with the layer on and no hydration warning. Toggling updates the URL without adding history entries. Unknown values fall back to off.
-- [ ] With Components on, each frame shows its tag and a dashed outline. With it off, no tags are in the DOM.
+- [x] Six `aria-pressed` buttons in a labelled group, each at least 44px tall. Only the clicked button is pressed.
+- [x] `?xray=components` opens with the layer on and no hydration warning. Toggling updates the URL without adding history entries. Unknown values fall back to off.
+- [x] With Components on, each frame shows its tag and a dashed outline. With it off, no tags are in the DOM.
 
 **Verification:** component tests from the spec's first two X-ray bullets. End-to-end: `/?xray=components` loads with no console warnings.
 

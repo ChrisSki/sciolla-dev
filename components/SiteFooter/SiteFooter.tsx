@@ -1,10 +1,16 @@
 import type { SiteSettings } from "@/lib/content/types";
 import { t, uiLocale } from "@/lib/i18n";
+import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   return (
-    <footer id="contact" className={styles.footer}>
+    <XrayFrame
+      name="SiteFooter"
+      as="footer"
+      id="contact"
+      className={styles.footer}
+    >
       <div className={styles.inner}>
         <h2 className={styles.headline}>{settings.footerHeadline}</h2>
         <a href={`mailto:${settings.email}`} className={styles.email}>
@@ -26,6 +32,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </ul>
         </div>
       </div>
-    </footer>
+    </XrayFrame>
   );
 }

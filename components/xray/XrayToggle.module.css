@@ -1,0 +1,108 @@
+.panel {
+  --xray-outline-offset: 6px;
+  --xray-tag-block-start: -11px;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 12px;
+
+  max-inline-size: 760px;
+  margin-block-start: 48px;
+  padding: 20px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-card);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-block-end: 16px;
+}
+
+.title {
+  margin: 0;
+  font: var(--type-meta);
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  font: var(--type-meta);
+  color: var(--color-muted);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button {
+  --dot: var(--color-ink);
+  --fill: var(--color-ink);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--type-meta);
+  cursor: pointer;
+}
+
+.button[data-layer="components"] {
+  --dot: var(--layer-components);
+  --fill: var(--layer-components);
+}
+
+.button[data-layer="tokens"] {
+  --dot: var(--layer-tokens);
+  --fill: var(--layer-tokens);
+}
+
+.button[data-layer="content"] {
+  --dot: var(--layer-content);
+  --fill: var(--layer-content);
+}
+
+.button[data-layer="locale"] {
+  --dot: var(--layer-locale);
+  --fill: var(--layer-locale);
+}
+
+.button[data-layer="off"] {
+  --dot: transparent;
+}
+
+.button:hover {
+  border-color: var(--color-ink);
+}
+
+.button[aria-pressed="true"] {
+  --dot: var(--color-paper);
+
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--color-paper);
+}
+
+.dot {
+  inline-size: 10px;
+  block-size: 10px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--dot);
+}
+
+.button:not([data-layer="off"]) .dot {
+  border-color: var(--dot);
+}
+
+.button[aria-pressed="true"] .dot {
+  border-color: var(--color-paper);
+}

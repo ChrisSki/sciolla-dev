@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { SiteFooter } from "./SiteFooter";
+import { XrayProvider } from "@/components/xray/XrayProvider";
 
 const settings = {
   name: "Chris Sciolla",
@@ -12,7 +13,7 @@ const settings = {
 };
 
 test("the footer shows the headline and every way to get in touch", () => {
-  render(<SiteFooter settings={settings} />);
+  render(<SiteFooter settings={settings} />, { wrapper: XrayProvider });
 
   expect(
     screen.getByRole("heading", { name: "Let’s build something." }),

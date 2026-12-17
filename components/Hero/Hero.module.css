@@ -1,4 +1,9 @@
 .hero {
+  --xray-outline-offset: 8px;
+  --xray-tag-block-start: 12px;
+  --xray-tag-inline-start: 0px;
+  --xray-tag-inline-end: auto;
+
   padding-block: clamp(3.5rem, 8vw, 6rem) var(--space-section);
 }
 
