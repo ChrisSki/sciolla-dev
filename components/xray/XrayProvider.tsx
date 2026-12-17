@@ -4,6 +4,7 @@ import {
   createContext,
   use,
   useMemo,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -59,13 +60,20 @@ function setLayer(layer: XrayLayer) {
 type XrayContextValue = {
   layer: XrayLayer;
   setLayer: (layer: XrayLayer) => void;
+  /** The Content layer's local headline edit. Never written to the CMS. */
+  headlineOverride: string | null;
+  setHeadlineOverride: (headline: string) => void;
 };
 
 const XrayContext = createContext<XrayContextValue | null>(null);
 
 export function XrayProvider({ children }: { children: ReactNode }) {
   const layer = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const value = useMemo(() => ({ layer, setLayer }), [layer]);
+  const [headlineOverride, setHeadlineOverride] = useState<string | null>(null);
+  const value = useMemo(
+    () => ({ layer, setLayer, headlineOverride, setHeadlineOverride }),
+    [layer, headlineOverride],
+  );
   return <XrayContext value={value}>{children}</XrayContext>;
 }
 

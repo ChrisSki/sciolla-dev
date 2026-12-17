@@ -156,3 +156,60 @@ test("with Tokens on, the token chips and every color swatch show; with it off, 
   expect(screen.queryByText(/^type\.display/)).toBeNull();
   expect(screen.queryByRole("list", { name: "Color tokens" })).toBeNull();
 });
+
+test("with Content on, the hero's CMS entry shows its content type and fields", async () => {
+  const user = userEvent.setup();
+  renderPage();
+
+  await user.click(screen.getByRole("button", { name: "Content" }));
+
+  expect(screen.getByText("content type: pageHero")).toBeInTheDocument();
+  expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
+    "headline",
+    "intro",
+  ]);
+  expect(screen.getAllByRole("definition").map((type) => type.textContent)).toEqual([
+    "Short text",
+    "Long text",
+  ]);
+});
+
+test("with Content on, typing in the headline field changes the page headline; switching off keeps it", async () => {
+  const user = userEvent.setup();
+  renderPage();
+
+  await user.click(screen.getByRole("button", { name: "Content" }));
+  const field = screen.getByRole("textbox", {
+    name: "Headline (preview only, not saved)",
+  });
+  expect(field).toHaveValue(hero.headline);
+
+  await user.clear(field);
+  await user.type(field, "Hello from the CMS panel");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "Hello from the CMS panel",
+  );
+
+  await user.click(screen.getByRole("button", { name: "Off" }));
+  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "Hello from the CMS panel",
+  );
+  // The page stays usable: the layer buttons still work.
+  await user.click(screen.getByRole("button", { name: "Components" }));
+  expect(screen.getByText("<Hero />")).toBeInTheDocument();
+});
+
+test("clearing the headline field keeps the CMS headline on the page", async () => {
+  const user = userEvent.setup();
+  renderPage();
+
+  await user.click(screen.getByRole("button", { name: "Content" }));
+  await user.clear(
+    screen.getByRole("textbox", { name: "Headline (preview only, not saved)" }),
+  );
+
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    hero.headline,
+  );
+});

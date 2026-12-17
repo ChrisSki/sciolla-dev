@@ -177,9 +177,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** A teal panel showing the hero's CMS entry, with an editable headline field that updates the page locally.
 
 **Acceptance criteria:**
-- [ ] The panel shows the content type `pageHero`, and each field's name and type.
-- [ ] Typing in the labelled headline field changes the visible headline. Nothing is written to the CMS.
-- [ ] Turning the layer off keeps the edited headline and leaves the page usable.
+- [x] The panel shows the content type `pageHero`, and each field's name and type.
+- [x] Typing in the labelled headline field changes the visible headline. Nothing is written to the CMS.
+- [x] Turning the layer off keeps the edited headline and leaves the page usable.
 
 **Verification:** component test from the spec's Content bullet.
 

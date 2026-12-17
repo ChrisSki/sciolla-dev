@@ -1,12 +1,13 @@
 "use client";
 
 import { t, uiLocale } from "@/lib/i18n";
+import { ContentPanel } from "./ContentPanel";
 import { TokenSwatches } from "./TokenSwatches";
 import { XrayFrame } from "./XrayFrame";
 import { LAYERS, useXray } from "./XrayProvider";
 import styles from "./XrayToggle.module.css";
 
-export function XrayToggle() {
+export function XrayToggle({ headline }: { headline: string }) {
   const { layer, setLayer } = useXray();
 
   return (
@@ -35,6 +36,7 @@ export function XrayToggle() {
         ))}
       </div>
       <TokenSwatches />
+      <ContentPanel headline={headline} />
     </XrayFrame>
   );
 }

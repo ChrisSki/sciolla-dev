@@ -19,6 +19,8 @@
   "xray.announce.all": "All layers on",
   "xray.announce.off": "X-ray off",
   "xray.tokens.swatchesLabel": "Color tokens",
+  "xray.content.entry": "CMS entry · hero",
+  "xray.content.type": "content type: pageHero",
   "xray.content.headlineLabel": "Headline (preview only, not saved)",
   "xray.locale.tag": "locale: en-XA (pseudo) · +40% length",
 
