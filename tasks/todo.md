@@ -86,15 +86,15 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** Message files for UI chrome, a `t()` lookup, and the `pseudo()` generator.
 
 **Acceptance criteria:**
-- [ ] `messages/en.json`, `de.json` and `ar.json` hold the UI chrome strings: nav, X-ray labels, aria labels, "sample data" and the Lab demo strings.
-- [ ] `pseudo()` is deterministic, accents letters, adds about 40% length with middle dots, and wraps the result in brackets.
-- [ ] `t("en-XA", id)` returns `pseudo(t("en", id))`. With `NEXT_PUBLIC_PSEUDO_LOCALE=1`, UI chrome renders in `en-XA` site-wide.
+- [x] `messages/en.json`, `de.json` and `ar.json` hold the UI chrome strings: nav, X-ray labels, aria labels, "sample data" and the Lab demo strings.
+- [x] `pseudo()` is deterministic, accents letters, adds about 40% length with middle dots, and wraps the result in brackets.
+- [x] `t("en-XA", id)` returns `pseudo(t("en", id))`. With `NEXT_PUBLIC_PSEUDO_LOCALE=1`, UI chrome renders in `en-XA` site-wide.
 
 **Verification:** unit tests for `pseudo()` (determinism, length, brackets) and for `t()` fallback.
 
 **Dependencies:** Task 1
 
-**Files:** `lib/i18n/messages/{en,de,ar}.json`, `lib/i18n/index.ts`, `lib/i18n/pseudo.ts`, `lib/i18n/pseudo.test.ts`
+**Files:** `lib/i18n/messages/{en,de,ar}.json`, `lib/i18n/index.ts`, `lib/i18n/pseudo.ts`, `lib/i18n/i18n.test.ts`
 
 **Size:** S
 
