@@ -1,6 +1,7 @@
 "use client";
 
 import { t, uiLocale } from "@/lib/i18n";
+import { TokenSwatches } from "./TokenSwatches";
 import { XrayFrame } from "./XrayFrame";
 import { LAYERS, useXray } from "./XrayProvider";
 import styles from "./XrayToggle.module.css";
@@ -33,6 +34,7 @@ export function XrayToggle() {
           </button>
         ))}
       </div>
+      <TokenSwatches />
     </XrayFrame>
   );
 }

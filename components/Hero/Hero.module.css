@@ -1,10 +1,11 @@
 .hero {
+  --hero-padding-start: clamp(3.5rem, 8vw, 6rem);
   --xray-outline-offset: 8px;
   --xray-tag-block-start: 12px;
-  --xray-tag-inline-start: 0px;
-  --xray-tag-inline-end: auto;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 0px;
 
-  padding-block: clamp(3.5rem, 8vw, 6rem) var(--space-section);
+  padding-block: var(--hero-padding-start) var(--space-section);
 }
 
 .headline {
@@ -19,4 +20,18 @@
   max-inline-size: 60ch;
   font: var(--type-body-lg);
   color: var(--color-body);
+}
+
+/* Token chips (X-ray Tokens layer), placed by hand as in the mockup. */
+
+/* Just above the headline's first line. */
+.typeChip {
+  inset-block-start: calc(var(--hero-padding-start) - 26px);
+  inset-inline-start: 0;
+}
+
+/* Centered in the hero's bottom padding, which is space.section. */
+.spaceChip {
+  inset-block-end: calc(var(--space-section) / 2 - 10px);
+  inset-inline-start: 0;
 }

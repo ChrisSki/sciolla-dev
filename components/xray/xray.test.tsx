@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test } from "vitest";
@@ -133,4 +134,25 @@ test("an unknown layer in the link falls back to off", () => {
     "true",
   );
   expect(screen.queryByText("<Hero />")).toBeNull();
+});
+
+test("with Tokens on, the token chips and every color swatch show; with it off, they're gone", async () => {
+  const user = userEvent.setup();
+  renderPage();
+
+  await user.click(screen.getByRole("button", { name: "Tokens" }));
+  expect(screen.getByText(/^type\.display/)).toBeInTheDocument();
+  expect(screen.getByText(/^space\.section/)).toBeInTheDocument();
+  const swatches = within(screen.getByRole("list", { name: "Color tokens" }));
+  // Every color.* and layer.* token that tokens.css defines, by its spec name.
+  const defined = [
+    ...readFileSync("app/tokens.css", "utf8").matchAll(/--((?:color|layer)-[\w-]+):/g),
+  ].map(([, name]) => name.replace("-", "."));
+  expect(swatches.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
+    defined,
+  );
+
+  await user.click(screen.getByRole("button", { name: "Off" }));
+  expect(screen.queryByText(/^type\.display/)).toBeNull();
+  expect(screen.queryByRole("list", { name: "Color tokens" })).toBeNull();
 });

@@ -1,0 +1,11 @@
+.chip {
+  position: absolute;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--layer-tokens);
+  color: var(--color-paper);
+  font: var(--type-code);
+  white-space: nowrap;
+  pointer-events: none;
+}

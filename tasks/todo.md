@@ -161,9 +161,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** Hand-placed orange token chips plus the swatch row inside XrayToggle.
 
 **Acceptance criteria:**
-- [ ] Chips sit at the hero headline (type token) and section edges (spacing token), where the X-ray artboard shows them.
-- [ ] The swatch row lists every `color.*` and `layer.*` token, with names matching `tokens.css`.
-- [ ] Chips are absolutely positioned and cause no layout shift.
+- [x] Chips sit at the hero headline (type token) and section edges (spacing token), where the X-ray artboard shows them.
+- [x] The swatch row lists every `color.*` and `layer.*` token, with names matching `tokens.css`.
+- [x] Chips are absolutely positioned and cause no layout shift.
 
 **Verification:** component test: Tokens on shows the chips and swatches, off removes them.
 
@@ -197,7 +197,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 - [ ] All turns on every layer at once. Layers fade in over 150ms, or instantly under `prefers-reduced-motion`.
 - [ ] Changing the layer announces it once, for example "Components layer on".
 
-**Verification:** component test from the spec's Locale bullet. End-to-end tests: layout shift, no horizontal scroll at 390px, no duplicate IDs, and axe passes with off and with All.
+**Verification:** component test from the spec's Locale bullet. End-to-end tests: layout shift (measured as CLS, so shifts within 500ms of a click don't count; Chris decided this because the swatches and CMS panel grow the X-ray panel), no horizontal scroll at 390px, no duplicate IDs, and axe passes with off and with All.
 
 **Dependencies:** Tasks 9, 10
 

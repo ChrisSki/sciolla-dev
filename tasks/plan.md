@@ -43,7 +43,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 ### Phase 2: Homepage shell and X-ray
 - [x] Task 7: Homepage shell (SiteNav, Hero, SiteFooter)
 - [x] Task 8: X-ray core and Components layer
-- [ ] Task 9: Tokens layer
+- [x] Task 9: Tokens layer
 - [ ] Task 10: Content layer (editable headline)
 - [ ] Task 11: Locale layer, All, motion and announcements
 
