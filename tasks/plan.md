@@ -30,7 +30,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 ## Task List
 
 ### Phase 1: Foundation
-- [ ] Task 1: Test and tooling setup
+- [x] Task 1: Test and tooling setup
 - [ ] Task 2: CV source in the repo
 - [ ] Task 3: Design tokens, fonts and root layout
 - [ ] Task 4: Typed content client with fixtures

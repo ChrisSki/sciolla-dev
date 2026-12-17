@@ -16,17 +16,17 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** Add the test stack and npm scripts the spec names, so every later task can be verified.
 
 **Acceptance criteria:**
-- [ ] `npm run typecheck`, `npm test`, `npm run test:watch` and `npm run test:e2e` exist and run.
-- [ ] One real smoke test per runner: Vitest renders the current homepage, and Playwright loads `/` with no console errors.
-- [ ] `.env.example` lists every secret name from the spec, with no values. `.gitignore` covers `.env*.local` and `*.generated.json`.
+- [x] `npm run typecheck`, `npm test`, `npm run test:watch` and `npm run test:e2e` exist and run.
+- [x] One real smoke test per runner: Vitest renders the current homepage, and Playwright loads `/` with no console errors.
+- [x] `.env.example` lists every secret name from the spec, with no values. `.gitignore` covers `.env*.local` and `*.generated.json`.
 
 **Verification:** all four scripts pass. `npm run build` passes.
 
 **Dependencies:** none
 
-**Files:** `package.json`, `vitest.config.ts`, `vitest.setup.ts`, `playwright.config.ts`, `e2e/smoke.spec.ts`, `.env.example`, `.gitignore`
+**Files:** `package.json`, `vitest.config.mts`, `vitest.setup.ts`, `app/page.test.tsx`, `playwright.config.ts`, `e2e/smoke.spec.ts`, `.env.example`, `.gitignore`
 
-**New dev dependencies (named in the spec):** vitest, @vitejs/plugin-react, jsdom, @testing-library/react, @testing-library/user-event, @testing-library/jest-dom, @playwright/test, @axe-core/playwright, tsx
+**New dev dependencies (named in the spec):** vitest, @vitejs/plugin-react, vite-tsconfig-paths, jsdom, @testing-library/react, @testing-library/dom, @testing-library/user-event, @testing-library/jest-dom, @playwright/test, and @types/node bumped to 24 (per the bundled Next.js Vitest guide). `@axe-core/playwright` is added in Task 11 and `tsx` in Task 17, the first tasks that use them.
 
 **Size:** M
 
