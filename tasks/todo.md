@@ -102,9 +102,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** Done with Chris; each step is asked first. Create the Vercel project and link it to the GitHub repo, so every PR gets a preview deploy. No domain, DNS or email yet: those wait for Task 25.
 
 **Acceptance criteria:**
-- [ ] The Vercel project is linked to the repo and uses Node.js 24 or later. Every pushed branch gets a preview URL on the PR.
-- [ ] Preview and production builds pass on fixtures, without Contentful credentials. `CONTENT_SOURCE` is not set yet.
-- [ ] Vercel Deployment Protection is on for preview deploys, so unfinished work isn't public before launch.
+- [x] The Vercel project `sciolla-dev` (personal team `chrisskis-projects`) is linked to the repo and uses Node.js 26. Every pushed branch gets a preview URL on the PR.
+- [x] Preview and production builds pass on fixtures, without Contentful credentials. `CONTENT_SOURCE` is not set yet.
+- [x] Vercel Authentication protects every deployment except custom domains, so nothing is public before launch, the `.vercel.app` production address included.
 
 **Verification:** the Phase 1 PR shows a working preview URL. Manual: the preview renders the root layout with the new fonts.
 

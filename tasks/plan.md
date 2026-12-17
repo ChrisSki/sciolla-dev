@@ -36,7 +36,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 - [x] Task 3: Design tokens, fonts and root layout
 - [x] Task 4: Typed content client with fixtures
 - [x] Task 5: i18n messages and pseudo-locale
-- [ ] Task 6: Vercel project and preview deploys
+- [x] Task 6: Vercel project and preview deploys
 
 ### Checkpoint 1: Foundation (Chris reviews fonts and fixture copy on the preview deploy)
 
