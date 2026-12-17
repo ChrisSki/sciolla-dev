@@ -1,0 +1,17 @@
+.hero {
+  padding-block: clamp(3.5rem, 8vw, 6rem) var(--space-section);
+}
+
+.headline {
+  margin: 0;
+  max-inline-size: 15em;
+  font: var(--type-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.intro {
+  margin-block: 32px 0;
+  max-inline-size: 60ch;
+  font: var(--type-body-lg);
+  color: var(--color-body);
+}

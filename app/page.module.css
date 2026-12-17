@@ -1,0 +1,5 @@
+.main {
+  max-inline-size: var(--layout-max);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}

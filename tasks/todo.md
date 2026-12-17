@@ -129,9 +129,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** The homepage renders SiteNav, Hero (without X-ray) and SiteFooter from the content client, statically prerendered.
 
 **Acceptance criteria:**
-- [ ] SiteNav shows "Chris Sciolla" and the Work, Lab, Build log, About and Contact anchor links. It wraps on narrow screens.
-- [ ] Hero shows the headline and intro from the CMS, with no eyebrow. SiteFooter shows the headline, email link, GitHub and LinkedIn links, and "Built with Next.js".
-- [ ] `next build` lists `/` as static or partially prerendered, not dynamic.
+- [x] SiteNav shows "Chris Sciolla" and the Work, Lab, Build log, About and Contact anchor links. It wraps on narrow screens.
+- [x] Hero shows the headline and intro from the CMS, with no eyebrow. SiteFooter shows the headline, email link, GitHub and LinkedIn links, and "Built with Next.js".
+- [x] `next build` lists `/` as static or partially prerendered, not dynamic.
 
 **Verification:** component tests by role and visible text. Build output checked. Manual: compare against the Homepage artboard at 1440px and 390px.
 
