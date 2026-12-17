@@ -45,7 +45,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 |---|---|
 | Framework | Next.js 16.5.2, App Router, `cacheComponents: true` and `partialPrefetching: true` (already set in `next.config.ts`) |
 | UI | React 19.3, TypeScript 5 (strict) |
-| Styling | CSS Modules plus global CSS custom properties for tokens. Write CSS with the modern-web-guidance skill. |
+| Styling | CSS Modules plus global CSS custom properties for tokens. |
 | CMS | Contentful (space "Personal Site") behind a small typed client, with local JSON fixtures in the same shape |
 | i18n | Message files keyed by ID plus a pseudo-locale generator. No i18n library unless a need appears (ask first). |
 | Fonts | Chosen with the Impeccable skill during the build, self-hosted through `next/font`. The type token sizes stay as specified; only the families change from the mockup's Inter and JetBrains Mono. |
@@ -130,6 +130,17 @@ Generated files (deploy info JSON) are written at build time and git-ignored.
 ---
 
 ## Code Style
+
+### Coding guidance skills
+
+Load the matching skill before writing or reviewing code, and follow it:
+
+- **React and Next.js code** (components, hooks, pages, layouts, data fetching, rendering, bundle size): the `vercel-react-best-practices` skill (`.agents/skills/vercel-react-best-practices`).
+- **HTML, CSS and browser-side code** (markup, styling, layout, browser APIs, accessibility, forms, motion, images, Core Web Vitals): the `modern-web-guidance` skill.
+- **Server-only code** (build scripts, route handlers, Contentful migrations and seed): no extra skill. Follow the bundled Next.js docs and the Contentful docs.
+- **Next.js APIs:** the bundled docs in `node_modules/next/dist/docs/` still decide how an API works in this version. If a skill's advice conflicts with them, the bundled docs win, and the conflict gets flagged to Chris.
+
+### Conventions
 
 Match what `create-next-app` set up: double quotes, semicolons, 2-space indent, function components, named exports for components. Default exports only where Next.js requires them (pages, layouts, route files).
 
@@ -320,7 +331,7 @@ All copy except the Lab's fixed demo strings and UI chrome comes from the CMS. T
 
 - **Model as code:** `contentful/migrations/001-content-model.ts`, run with `npm run cms:migrate -- 001-content-model`. Later changes are new numbered migrations.
 - **Seed:** `npm run cms:seed` fills an empty space from `lib/content/fixtures.json` and publishes it. This includes the launch build log entries.
-- **Fixtures:** without Contentful credentials the site reads `lib/content/fixtures.json`, in the same shape, so it builds and tests offline. Tests always use fixtures.
+- **Fixtures:** without Contentful credentials the site reads `lib/content/fixtures.json`, in the same shape, so it builds and tests offline. Tests always use fixtures. When `CONTENT_SOURCE=contentful` is set (Vercel production, from launch), missing credentials fail the build instead of falling back.
 - **Caching:** every CMS read runs in a `'use cache'` function tagged with one content tag (`content`).
 - **Revalidate on publish:** a Contentful webhook on publish and unpublish calls `POST /api/revalidate` with an `x-revalidate-secret` header. A matching secret calls `revalidateTag("content", { expire: 0 })`, so the next visit gets published content, not a stale copy. A wrong or missing secret returns 401 and revalidates nothing. The comparison is constant-time.
 - **Draft preview:** Contentful's preview URL opens `/api/draft?secret=…&path=/…`. A matching secret enables Draft Mode and redirects to `path`, which must be a relative path on this site (no open redirects). In Draft Mode, reads go to the Preview API and bypass the cache. A banner shows while preview is on, with an exit link.
@@ -395,6 +406,7 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 
 **Always**
 - Read the relevant page in `node_modules/next/dist/docs/` before using a Next.js API.
+- Load `vercel-react-best-practices` before writing or reviewing React code, and `modern-web-guidance` before writing HTML, CSS or browser-side code.
 - Work on a feature branch. Run lint, typecheck, unit tests, build and e2e before calling a task done, and report the real results.
 - Use tokens for every color, size and space value. Use logical CSS properties.
 - Show the file layout and approach before a non-trivial change.
