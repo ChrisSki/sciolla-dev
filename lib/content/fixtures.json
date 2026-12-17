@@ -1,0 +1,145 @@
+{
+  "siteSettings": {
+    "name": "Chris Sciolla",
+    "email": "chris@sciolla.dev",
+    "githubUrl": "https://github.com/ChrisSki",
+    "linkedinUrl": "https://linkedin.com/in/chris-sciolla",
+    "repoUrl": "https://github.com/ChrisSki/sciolla-dev",
+    "footerHeadline": "Let’s build something."
+  },
+  "pages": [
+    {
+      "slug": "home",
+      "seo": {
+        "title": "Chris Sciolla, front-end engineer",
+        "description": "Front-end engineer with 12+ years on marketing websites: design systems, headless CMS content models, localization and the tools editors use."
+      },
+      "hero": {
+        "headline": "I build interfaces, and the systems behind them.",
+        "intro": "I build design systems, content pipelines and the pages they power, mostly in React, Next.js and a headless CMS. Turn on X-ray to see how this page is put together."
+      },
+      "caseStudies": [
+        {
+          "company": "Hootsuite",
+          "year": "2024–present",
+          "title": "Design system components in Next.js",
+          "result": "275+ React components, themed with tokens and providers so two brand domains run from one codebase.",
+          "illustration": "components",
+          "order": 1,
+          "anchor": "design-system"
+        },
+        {
+          "company": "Hootsuite",
+          "year": "2024–present",
+          "title": "Content models in Contentful",
+          "result": "The content model behind the website: 135 content types, with migrations scripted against the Contentful API.",
+          "illustration": "contentModel",
+          "order": 2,
+          "anchor": "content-model"
+        },
+        {
+          "company": "Hootsuite",
+          "year": "2024–present",
+          "title": "Localization with Smartling",
+          "result": "A localization system on Smartling that ships the site in 7 locales from one content source.",
+          "illustration": "locales",
+          "order": 3,
+          "anchor": "localization"
+        }
+      ],
+      "aboutIntro": "Front-end engineer with 12+ years on marketing websites. I build the site and the system behind it: the component library, the content model, localization and the tools editors use, so marketing can launch pages and locales without filing a ticket. Most of my work is in React, Next.js and TypeScript on headless CMSs like Contentful.",
+      "experience": [
+        {
+          "name": "Hootsuite",
+          "role": "Marketing Engineer (contract)",
+          "years": "2024–present",
+          "body": "I own the in-house design system and the Contentful content model behind the website, and I built the custom Contentful apps editors use. I also built the localization system on Smartling, implemented the site’s AEO and GEO specs, and am moving the site from the Next.js Pages Router to the App Router.",
+          "order": 1
+        },
+        {
+          "name": "AviationDNA",
+          "role": "Founder and engineer",
+          "years": "2025–present",
+          "body": "A TypeScript monorepo of React, Next.js and Astro apps that share one component library and design system, including real-time compliance dashboards built from FAA regulatory data.",
+          "order": 2
+        },
+        {
+          "name": "Guru",
+          "role": "Senior Growth Marketing Engineer",
+          "years": "2014–2023",
+          "body": "Built and ran the marketing site, landing pages and blog through Jekyll, Next.js and Astro. Migrated sites from HubSpot, Webflow and WordPress to headless CMSs, and started Guru’s first reusable component library as a founding product engineer.",
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "caseStudyPages": [
+    {
+      "slug": "hootsuite",
+      "title": "The Hootsuite marketing site, as one system",
+      "summary": "How a design system, a Contentful content model, custom editor apps and Smartling localization fit together behind one marketing site.",
+      "seo": {
+        "title": "Hootsuite marketing site case study · Chris Sciolla",
+        "description": "How a design system, a Contentful content model, custom editor apps and Smartling localization work together behind one marketing site."
+      },
+      "sections": [
+        {
+          "heading": "Overview",
+          "anchor": "overview",
+          "body": "Two brand domains and seven locales run from one codebase and one content source, so marketing can launch pages and locales without filing a ticket.\n\nThe pieces are a React design system, a Contentful content model, custom Contentful apps for editors and a localization system on Smartling. Each section below covers one of them.",
+          "diagram": "system"
+        },
+        {
+          "heading": "Design system",
+          "anchor": "design-system",
+          "body": "I own the in-house design system: 275+ React components written in TypeScript with styled-components.\n\nComponents are themed with tokens and providers, so two brand domains run from one codebase.\n\n[Chris: a design system tradeoff you made, and why.]",
+          "diagram": "designSystem"
+        },
+        {
+          "heading": "Content model",
+          "anchor": "content-model",
+          "body": "I designed and maintain the Contentful content model behind the website: 135 content types.\n\nChanges to the model ship as content migrations scripted against the Contentful API.\n\n[Chris: a content modeling decision, and what it made possible.]",
+          "diagram": "contentModel"
+        },
+        {
+          "heading": "Custom Contentful apps",
+          "anchor": "contentful-apps",
+          "body": "I built custom Contentful apps that help marketers avoid validation and server errors, and keep published and draft entries clean.\n\nThey cut entry-cleanup ticket requests by 95%.",
+          "diagram": "contentfulApps"
+        },
+        {
+          "heading": "Localization",
+          "anchor": "localization",
+          "body": "I built the localization system on Smartling. The site ships in 7 locales from one content source.\n\n[Chris: how strings flow from the CMS to translators and back to the site.]",
+          "diagram": "localization"
+        },
+        {
+          "heading": "What’s next",
+          "anchor": "whats-next",
+          "body": "The site is moving from the Next.js Pages Router to the App Router.\n\nI also implemented the site’s AEO and GEO specs, so AI answer engines can crawl and cite it: an llms.txt index, per-bot AI crawler rules with Content Signals in robots.txt, and schema.org markup.",
+          "diagram": null
+        }
+      ]
+    }
+  ],
+  "buildLog": [
+    {
+      "date": "2026-12-17",
+      "title": "Spec and plan",
+      "body": "Wrote the Stage 1 spec and broke it into a task list, with one pull request per phase.",
+      "madeWith": "Claude Code"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Test setup",
+      "body": "Set up Vitest and Testing Library for components, and Playwright for end-to-end tests against a production build.",
+      "madeWith": "Claude Code"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Type and tokens",
+      "body": "Picked Schibsted Grotesk and IBM Plex Mono from three pairings, and turned every design token into a CSS custom property.",
+      "madeWith": "Claude Code"
+    }
+  ]
+}
