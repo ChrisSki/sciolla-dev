@@ -18,6 +18,8 @@ export default defineConfig({
     command: `npm run build && npm run start -- --port ${port}`,
     url: baseURL,
     reuseExistingServer: false,
+    // End-to-end tests assert on fixture content, whatever .env.local holds.
+    env: { CONTENT_SOURCE: "fixtures" },
     timeout: 180_000,
   },
 });

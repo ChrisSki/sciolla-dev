@@ -233,7 +233,7 @@ One page, top to bottom. These names are the tags the Components layer shows.
 | 7 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
 | 8 | Build log | Section titled "Build log". LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
 | 9 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
-| 10 | SiteFooter | Black band: "Let's build something.", email link, deploy hash and "Built with Next.js", GitHub and LinkedIn links. |
+| 10 | SiteFooter | Black band: the footer headline from siteSettings ("Let’s build something."), email link, deploy hash and "Built with Next.js", GitHub and LinkedIn links. |
 
 The three case study cards cover Chris's Hootsuite work: design system components in Next.js, content models in Contentful, and localization with Smartling.
 
@@ -316,7 +316,7 @@ All copy except the Lab's fixed demo strings and UI chrome comes from the CMS. T
 
 | Content type | Fields |
 |---|---|
-| siteSettings | name, email, githubUrl, linkedinUrl, repoUrl (all short text) |
+| siteSettings | name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline (all short text) |
 | seo | title (short text, max 70), description (long text, 50–170) |
 | page | slug (unique), seo (link), hero (link to pageHero), caseStudies (links), aboutIntro (long text), experience (links) |
 | pageHero | headline (short text), intro (long text) |
@@ -336,7 +336,7 @@ All copy except the Lab's fixed demo strings and UI chrome comes from the CMS. T
 
 - **Model as code:** `contentful/migrations/001-content-model.ts`, run with `npm run cms:migrate -- 001-content-model`. Later changes are new numbered migrations.
 - **Seed:** `npm run cms:seed` fills an empty space from `lib/content/fixtures.json` and publishes it. This includes the launch build log entries.
-- **Fixtures:** without Contentful credentials the site reads `lib/content/fixtures.json`, in the same shape, so it builds and tests offline. Tests always use fixtures. When `CONTENT_SOURCE=contentful` is set (Vercel production, from launch), missing credentials fail the build instead of falling back.
+- **Fixtures:** without Contentful credentials the site reads `lib/content/fixtures.json`, in the same shape, so it builds and tests offline. Tests always use fixtures. `CONTENT_SOURCE` overrides the choice: `fixtures` always reads fixtures (tests, and local work before the space is seeded), and `contentful` always reads Contentful and fails the build if credentials are missing (Vercel production, from launch).
 - **Caching:** every CMS read runs in a `'use cache'` function tagged with one content tag (`content`).
 - **Revalidate on publish:** a Contentful webhook on publish and unpublish calls `POST /api/revalidate` with an `x-revalidate-secret` header. A matching secret calls `revalidateTag("content", { expire: 0 })`, so the next visit gets published content, not a stale copy. A wrong or missing secret returns 401 and revalidates nothing. The comparison is constant-time.
 - **Draft preview:** Contentful's preview URL opens `/api/draft?secret=…&path=/…`. A matching secret enables Draft Mode and redirects to `path`, which must be a relative path on this site (no open redirects). In Draft Mode, reads go to the Preview API and bypass the cache. A banner shows while preview is on, with an exit link.

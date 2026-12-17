@@ -68,15 +68,15 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** `lib/content` exposes one function per read (`getHomePage()`, `getCaseStudyPage(slug)`, `getSiteSettings()`). It reads Contentful when credentials exist and `fixtures.json` otherwise. Every read is cached with the `content` tag.
 
 **Acceptance criteria:**
-- [ ] `types.ts` matches the spec's content model field for field.
-- [ ] `fixtures.json` holds all homepage and Hootsuite case study content, written from CV facts only, with `[Chris: …]` placeholders where the spec says. Build log fixtures are placeholders until Task 24.
-- [ ] Without credentials, reads return fixtures. With `CONTENT_SOURCE=contentful` set and credentials missing, the build throws.
+- [x] `types.ts` matches the spec's content model field for field.
+- [x] `fixtures.json` holds all homepage and Hootsuite case study content, written from CV facts only, with `[Chris: …]` placeholders where the spec says. Build log fixtures are placeholders until Task 24.
+- [x] Without credentials, reads return fixtures. With `CONTENT_SOURCE=contentful` set and credentials missing, the build throws. `CONTENT_SOURCE=fixtures` forces fixtures even when credentials exist (tests, and local work before the space is seeded).
 
 **Verification:** unit tests cover the fixture path and the `CONTENT_SOURCE=contentful`-without-credentials error. Build passes.
 
 **Dependencies:** Task 2
 
-**Files:** `lib/content/types.ts`, `lib/content/client.ts`, `lib/content/fixtures.json`, `lib/content/client.test.ts`
+**Files:** `lib/content/types.ts`, `lib/content/client.ts`, `lib/content/contentful.ts`, `lib/content/fixtures.json`, `lib/content/client.test.ts`, `playwright.config.ts`, `.env.example`
 
 **New dependency:** contentful
 
