@@ -1,0 +1,75 @@
+.panel {
+  composes: fadeIn from "./xray.module.css";
+
+  margin-block-start: 16px;
+  padding: 16px;
+  border: 1.5px solid var(--layer-content);
+  border-radius: var(--radius-card);
+  background: var(--layer-content-panel);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-block-end: 12px;
+}
+
+.entry {
+  margin: 0;
+  font: var(--type-meta);
+  font-weight: 600;
+  color: var(--layer-content);
+}
+
+/* Content type and field names are data, so they're set in mono. */
+.type,
+.name,
+.fieldType {
+  margin: 0;
+  font: var(--type-code);
+}
+
+.type,
+.fieldType {
+  color: var(--color-body);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font: var(--type-meta);
+  color: var(--color-ink);
+}
+
+.input {
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--layer-content);
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--type-body);
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-block: 12px 0;
+  margin-inline: 0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.name {
+  color: var(--layer-content);
+}

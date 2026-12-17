@@ -9,6 +9,8 @@ test("homepage loads without console errors", async ({ page }) => {
 
   await page.goto("/");
 
-  await expect(page.getByRole("main")).toContainText("Hello world!");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "I build interfaces, and the systems behind them.",
+  );
   expect(errors).toEqual([]);
 });

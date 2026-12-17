@@ -1,0 +1,76 @@
+.footer {
+  --xray-outline-offset: -6px;
+  --xray-tag-block-start: 14px;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 14px;
+
+  --footer-secondary: color-mix(in oklab, var(--color-paper) 72%, var(--color-ink));
+  --footer-rule: color-mix(in oklab, var(--color-paper) 20%, var(--color-ink));
+
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* The global ink focus ring would vanish on the ink background. */
+.footer :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+.footer ::selection {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.inner {
+  max-inline-size: var(--layout-max);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 8vw, 6rem) 40px;
+  padding-inline: var(--space-gutter);
+}
+
+.headline {
+  margin-block: 0 20px;
+  font: var(--type-footer);
+  letter-spacing: var(--tracking-h2);
+}
+
+.email {
+  font: var(--type-body-lg);
+  color: var(--color-paper);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-block-start: 80px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--footer-rule);
+  font: var(--type-meta);
+  color: var(--footer-secondary);
+}
+
+.builtWith {
+  margin: 0;
+}
+
+.social {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-paper);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}

@@ -129,9 +129,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** The homepage renders SiteNav, Hero (without X-ray) and SiteFooter from the content client, statically prerendered.
 
 **Acceptance criteria:**
-- [ ] SiteNav shows "Chris Sciolla" and the Work, Lab, Build log, About and Contact anchor links. It wraps on narrow screens.
-- [ ] Hero shows the headline and intro from the CMS, with no eyebrow. SiteFooter shows the headline, email link, GitHub and LinkedIn links, and "Built with Next.js".
-- [ ] `next build` lists `/` as static or partially prerendered, not dynamic.
+- [x] SiteNav shows "Chris Sciolla" and the Work, Lab, Build log, About and Contact anchor links. It wraps on narrow screens.
+- [x] Hero shows the headline and intro from the CMS, with no eyebrow. SiteFooter shows the headline, email link, GitHub and LinkedIn links, and "Built with Next.js".
+- [x] `next build` lists `/` as static or partially prerendered, not dynamic.
 
 **Verification:** component tests by role and visible text. Build output checked. Manual: compare against the Homepage artboard at 1440px and 390px.
 
@@ -145,9 +145,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** XrayProvider, XrayFrame and XrayToggle, with URL sync. Turning on the Components layer outlines and tags SiteNav, Hero, XrayToggle and SiteFooter.
 
 **Acceptance criteria:**
-- [ ] Six `aria-pressed` buttons in a labelled group, each at least 44px tall. Only the clicked button is pressed.
-- [ ] `?xray=components` opens with the layer on and no hydration warning. Toggling updates the URL without adding history entries. Unknown values fall back to off.
-- [ ] With Components on, each frame shows its tag and a dashed outline. With it off, no tags are in the DOM.
+- [x] Six `aria-pressed` buttons in a labelled group, each at least 44px tall. Only the clicked button is pressed.
+- [x] `?xray=components` opens with the layer on and no hydration warning. Toggling updates the URL without adding history entries. Unknown values fall back to off.
+- [x] With Components on, each frame shows its tag and a dashed outline. With it off, no tags are in the DOM.
 
 **Verification:** component tests from the spec's first two X-ray bullets. End-to-end: `/?xray=components` loads with no console warnings.
 
@@ -161,9 +161,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** Hand-placed orange token chips plus the swatch row inside XrayToggle.
 
 **Acceptance criteria:**
-- [ ] Chips sit at the hero headline (type token) and section edges (spacing token), where the X-ray artboard shows them.
-- [ ] The swatch row lists every `color.*` and `layer.*` token, with names matching `tokens.css`.
-- [ ] Chips are absolutely positioned and cause no layout shift.
+- [x] Chips sit at the hero headline (type token) and section edges (spacing token), where the X-ray artboard shows them.
+- [x] The swatch row lists every `color.*` and `layer.*` token, with names matching `tokens.css`.
+- [x] Chips are absolutely positioned and cause no layout shift.
 
 **Verification:** component test: Tokens on shows the chips and swatches, off removes them.
 
@@ -177,9 +177,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** A teal panel showing the hero's CMS entry, with an editable headline field that updates the page locally.
 
 **Acceptance criteria:**
-- [ ] The panel shows the content type `pageHero`, and each field's name and type.
-- [ ] Typing in the labelled headline field changes the visible headline. Nothing is written to the CMS.
-- [ ] Turning the layer off keeps the edited headline and leaves the page usable.
+- [x] The panel shows the content type `pageHero`, and each field's name and type.
+- [x] Typing in the labelled headline field changes the visible headline. Nothing is written to the CMS.
+- [x] Turning the layer off keeps the edited headline and leaves the page usable.
 
 **Verification:** component test from the spec's Content bullet.
 
@@ -193,11 +193,11 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** The Locale layer, the All option, the 150ms fade with reduced-motion support, and a polite live region.
 
 **Acceptance criteria:**
-- [ ] Locale on: the hero headline is `pseudo(headline)`, with a purple tag explaining it.
-- [ ] All turns on every layer at once. Layers fade in over 150ms, or instantly under `prefers-reduced-motion`.
-- [ ] Changing the layer announces it once, for example "Components layer on".
+- [x] Locale on: the hero headline is `pseudo(headline)`, with a purple tag explaining it.
+- [x] All turns on every layer at once. Layers fade in over 150ms, or instantly under `prefers-reduced-motion`.
+- [x] Changing the layer announces it once, for example "Components layer on".
 
-**Verification:** component test from the spec's Locale bullet. End-to-end tests: layout shift, no horizontal scroll at 390px, no duplicate IDs, and axe passes with off and with All.
+**Verification:** component test from the spec's Locale bullet. End-to-end tests: layout shift (measured as CLS, so shifts within 500ms of a click don't count; Chris decided this because the swatches and CMS panel grow the X-ray panel), no horizontal scroll at 390px, no duplicate IDs, and axe passes with off and with All.
 
 **Dependencies:** Tasks 9, 10
 
@@ -206,8 +206,8 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Size:** S
 
 ### Checkpoint 2: X-ray end to end
-- [ ] All checks pass, including end-to-end.
-- [ ] The homepage is still static in `next build` output.
+- [x] All checks pass, including end-to-end.
+- [x] The homepage is still static in `next build` output.
 - [ ] Chris tries every layer in dev.
 - [ ] Open the Phase 2 PR from `feat/stage-1-phase-2` for Chris to review and merge.
 

@@ -1,0 +1,59 @@
+.hero {
+  --hero-padding-start: clamp(3.5rem, 8vw, 6rem);
+  --xray-outline-offset: 8px;
+  --xray-tag-block-start: 12px;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 0px;
+
+  padding-block: var(--hero-padding-start) var(--space-section);
+}
+
+/* Anchors the locale tag to the headline, whatever its height. */
+.headlineWrap {
+  position: relative;
+}
+
+.headline {
+  margin: 0;
+  max-inline-size: 15em;
+  font: var(--type-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.intro {
+  margin-block: 32px 0;
+  max-inline-size: 60ch;
+  font: var(--type-body-lg);
+  color: var(--color-body);
+}
+
+/* Token chips (X-ray Tokens layer), placed by hand as in the mockup. */
+
+/* Just above the headline's first line. */
+.typeChip {
+  inset-block-start: calc(var(--hero-padding-start) - 26px);
+  inset-inline-start: 0;
+}
+
+/* Centered in the hero's bottom padding, which is space.section. */
+.spaceChip {
+  inset-block-end: calc(var(--space-section) / 2 - 10px);
+  inset-inline-start: 0;
+}
+
+/* Locale layer tag, just below the headline, clear of the type chip above it. */
+.localeTag {
+  composes: fadeIn from "../xray/xray.module.css";
+
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--layer-locale);
+  color: var(--color-paper);
+  font: var(--type-code);
+  white-space: nowrap;
+  pointer-events: none;
+}

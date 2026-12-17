@@ -1,0 +1,32 @@
+/*
+ * Components can place their outline and tag with these custom properties:
+ * --xray-outline-offset, --xray-tag-block-start, --xray-tag-inline-start,
+ * --xray-tag-inline-end. Custom properties inherit, so a frame nested in
+ * another frame must set all of them, or it picks up its parent's values.
+ */
+.frame {
+  position: relative;
+}
+
+/* The outline shows only while the tag is in the DOM. Outlines never shift layout. */
+.frame:has(> .tag) {
+  outline: 2px dashed var(--layer-components);
+  outline-offset: var(--xray-outline-offset, 0px);
+}
+
+.tag {
+  composes: fadeIn from "./xray.module.css";
+
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--xray-tag-block-start, 0px);
+  inset-inline-start: var(--xray-tag-inline-start, auto);
+  inset-inline-end: var(--xray-tag-inline-end, 0px);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--layer-components);
+  color: var(--color-paper);
+  font: var(--type-code);
+  white-space: nowrap;
+  pointer-events: none;
+}

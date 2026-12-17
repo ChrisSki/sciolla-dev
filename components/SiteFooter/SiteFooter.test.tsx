@@ -1,0 +1,33 @@
+import { render, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { SiteFooter } from "./SiteFooter";
+import { XrayProvider } from "@/components/xray/XrayProvider";
+
+const settings = {
+  name: "Chris Sciolla",
+  email: "chris@sciolla.dev",
+  githubUrl: "https://github.com/ChrisSki",
+  linkedinUrl: "https://linkedin.com/in/chris-sciolla",
+  repoUrl: "https://github.com/ChrisSki/sciolla-dev",
+  footerHeadline: "Let’s build something.",
+};
+
+test("the footer shows the headline and every way to get in touch", () => {
+  render(<SiteFooter settings={settings} />, { wrapper: XrayProvider });
+
+  expect(
+    screen.getByRole("heading", { name: "Let’s build something." }),
+  ).toBeVisible();
+  expect(
+    screen.getByRole("link", { name: "chris@sciolla.dev" }),
+  ).toHaveAttribute("href", "mailto:chris@sciolla.dev");
+  expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    settings.githubUrl,
+  );
+  expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+    "href",
+    settings.linkedinUrl,
+  );
+  expect(screen.getByText("Built with Next.js")).toBeVisible();
+});
