@@ -34,9 +34,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** Get the 2026-12-16 CV from the "Sciolla Dev" folder in Google Drive. Chris confirms it's the phone-free version before it goes in `public/`.
 
 **Acceptance criteria:**
-- [ ] Chris has confirmed the PDF has no phone number.
-- [ ] `public/chris-sciolla-cv.pdf` is served at `/chris-sciolla-cv.pdf`.
-- [ ] The CV's facts are extracted for use in Task 4's fixtures. This is working notes, not committed.
+- [x] Chris has confirmed the PDF has no phone number.
+- [x] `public/chris-sciolla-cv.pdf` is served at `/chris-sciolla-cv.pdf`.
+- [x] The CV's facts are available for Task 4's fixtures. The committed PDF is the source, so no separate notes file is kept.
 
 **Verification:** manual: open `/chris-sciolla-cv.pdf` in `npm run dev`.
 
