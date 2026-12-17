@@ -193,9 +193,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** The Locale layer, the All option, the 150ms fade with reduced-motion support, and a polite live region.
 
 **Acceptance criteria:**
-- [ ] Locale on: the hero headline is `pseudo(headline)`, with a purple tag explaining it.
-- [ ] All turns on every layer at once. Layers fade in over 150ms, or instantly under `prefers-reduced-motion`.
-- [ ] Changing the layer announces it once, for example "Components layer on".
+- [x] Locale on: the hero headline is `pseudo(headline)`, with a purple tag explaining it.
+- [x] All turns on every layer at once. Layers fade in over 150ms, or instantly under `prefers-reduced-motion`.
+- [x] Changing the layer announces it once, for example "Components layer on".
 
 **Verification:** component test from the spec's Locale bullet. End-to-end tests: layout shift (measured as CLS, so shifts within 500ms of a click don't count; Chris decided this because the swatches and CMS panel grow the X-ray panel), no horizontal scroll at 390px, no duplicate IDs, and axe passes with off and with All.
 
@@ -206,8 +206,8 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Size:** S
 
 ### Checkpoint 2: X-ray end to end
-- [ ] All checks pass, including end-to-end.
-- [ ] The homepage is still static in `next build` output.
+- [x] All checks pass, including end-to-end.
+- [x] The homepage is still static in `next build` output.
 - [ ] Chris tries every layer in dev.
 - [ ] Open the Phase 2 PR from `feat/stage-1-phase-2` for Chris to review and merge.
 

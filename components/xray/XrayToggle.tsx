@@ -1,14 +1,30 @@
 "use client";
 
+import { useState } from "react";
 import { t, uiLocale } from "@/lib/i18n";
 import { ContentPanel } from "./ContentPanel";
 import { TokenSwatches } from "./TokenSwatches";
 import { XrayFrame } from "./XrayFrame";
-import { LAYERS, useXray } from "./XrayProvider";
+import { LAYERS, useXray, type XrayLayer } from "./XrayProvider";
 import styles from "./XrayToggle.module.css";
+
+function announcement(layer: XrayLayer) {
+  if (layer === "off") return t(uiLocale, "xray.announce.off");
+  if (layer === "all") return t(uiLocale, "xray.announce.all");
+  return t(uiLocale, "xray.announce.on", {
+    layer: t(uiLocale, `xray.layer.${layer}`),
+  });
+}
 
 export function XrayToggle({ headline }: { headline: string }) {
   const { layer, setLayer } = useXray();
+  // Set only when a button is pressed, so a shared link loads silently.
+  const [status, setStatus] = useState("");
+
+  function choose(option: XrayLayer) {
+    setLayer(option);
+    setStatus(announcement(option));
+  }
 
   return (
     <XrayFrame name="XrayToggle" className={styles.panel}>
@@ -28,7 +44,7 @@ export function XrayToggle({ headline }: { headline: string }) {
             aria-pressed={layer === option}
             data-layer={option}
             className={styles.button}
-            onClick={() => setLayer(option)}
+            onClick={() => choose(option)}
           >
             <span className={styles.dot} aria-hidden="true" />
             {t(uiLocale, `xray.layer.${option}`)}
@@ -37,6 +53,9 @@ export function XrayToggle({ headline }: { headline: string }) {
       </div>
       <TokenSwatches />
       <ContentPanel headline={headline} />
+      <p role="status" className={styles.visuallyHidden}>
+        {status}
+      </p>
     </XrayFrame>
   );
 }

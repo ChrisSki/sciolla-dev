@@ -1,4 +1,6 @@
 .chip {
+  composes: fadeIn from "./xray.module.css";
+
   position: absolute;
   z-index: 1;
   padding: 4px 8px;

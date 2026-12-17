@@ -1,4 +1,6 @@
 .panel {
+  composes: fadeIn from "./xray.module.css";
+
   margin-block-start: 16px;
   padding: 16px;
   border: 1.5px solid var(--layer-content);

@@ -1,4 +1,6 @@
 .swatches {
+  composes: fadeIn from "./xray.module.css";
+
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

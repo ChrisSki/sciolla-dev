@@ -45,7 +45,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 - [x] Task 8: X-ray core and Components layer
 - [x] Task 9: Tokens layer
 - [x] Task 10: Content layer (editable headline)
-- [ ] Task 11: Locale layer, All, motion and announcements
+- [x] Task 11: Locale layer, All, motion and announcements
 
 ### Checkpoint 2: X-ray end to end
 

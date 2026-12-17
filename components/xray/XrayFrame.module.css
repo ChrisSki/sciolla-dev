@@ -15,6 +15,8 @@
 }
 
 .tag {
+  composes: fadeIn from "./xray.module.css";
+
   position: absolute;
   z-index: 1;
   inset-block-start: var(--xray-tag-block-start, 0px);

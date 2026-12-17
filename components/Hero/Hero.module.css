@@ -8,6 +8,11 @@
   padding-block: var(--hero-padding-start) var(--space-section);
 }
 
+/* Anchors the locale tag to the headline, whatever its height. */
+.headlineWrap {
+  position: relative;
+}
+
 .headline {
   margin: 0;
   max-inline-size: 15em;
@@ -34,4 +39,21 @@
 .spaceChip {
   inset-block-end: calc(var(--space-section) / 2 - 10px);
   inset-inline-start: 0;
+}
+
+/* Locale layer tag, just below the headline, clear of the type chip above it. */
+.localeTag {
+  composes: fadeIn from "../xray/xray.module.css";
+
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--layer-locale);
+  color: var(--color-paper);
+  font: var(--type-code);
+  white-space: nowrap;
+  pointer-events: none;
 }

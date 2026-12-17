@@ -213,3 +213,53 @@ test("clearing the headline field keeps the CMS headline on the page", async () 
     hero.headline,
   );
 });
+
+test("with Locale on, the headline is bracketed, accented and longer than the English", async () => {
+  const user = userEvent.setup();
+  renderPage();
+
+  await user.click(screen.getByRole("button", { name: "Locale" }));
+
+  const heading = screen.getByRole("heading", { level: 1 });
+  const text = heading.textContent ?? "";
+  expect(text.startsWith("[") && text.endsWith("]")).toBe(true);
+  expect(text).toMatch(/[åéîöü]/);
+  expect(text.length).toBeGreaterThan(hero.headline.length * 1.3);
+  expect(screen.getByText("locale: en-XA (pseudo) · +40% length")).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Off" }));
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(hero.headline);
+});
+
+test("All turns on every layer at once", async () => {
+  const user = userEvent.setup();
+  renderPage();
+
+  await user.click(screen.getByRole("button", { name: "All" }));
+
+  expect(screen.getByText("<Hero />")).toBeInTheDocument();
+  expect(screen.getByRole("list", { name: "Color tokens" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("textbox", { name: "Headline (preview only, not saved)" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^\[/);
+});
+
+test("changing the layer is announced once, and a shared link loads silently", async () => {
+  const user = userEvent.setup();
+  window.history.replaceState(null, "", "/?xray=tokens");
+  renderPage();
+
+  const status = screen.getByRole("status");
+  expect(status).toBeEmptyDOMElement();
+
+  await user.click(screen.getByRole("button", { name: "Components" }));
+  expect(status).toHaveTextContent("Components layer on");
+
+  await user.click(screen.getByRole("button", { name: "All" }));
+  expect(status).toHaveTextContent("All layers on");
+
+  await user.click(screen.getByRole("button", { name: "Off" }));
+  expect(status).toHaveTextContent("X-ray off");
+  expect(screen.getAllByRole("status")).toHaveLength(1);
+});
