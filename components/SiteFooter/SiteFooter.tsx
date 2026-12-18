@@ -1,5 +1,6 @@
 import type { SiteSettings } from "@/lib/content/types";
 import { t, uiLocale } from "@/lib/i18n";
+import { DeployHash } from "@/components/DeployArt/DeployHash";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./SiteFooter.module.css";
 
@@ -17,7 +18,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           {settings.email}
         </a>
         <div className={styles.meta}>
-          <p className={styles.builtWith}>{t(uiLocale, "footer.builtWith")}</p>
+          <p className={styles.builtWith}>
+            {t(uiLocale, "footer.builtWith")} · {t(uiLocale, "footer.deploy")}{" "}
+            <DeployHash className={styles.hash} />
+          </p>
           <ul className={styles.social}>
             <li>
               <a href={settings.githubUrl} className={styles.link}>

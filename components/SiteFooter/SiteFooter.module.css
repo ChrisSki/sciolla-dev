@@ -58,6 +58,10 @@
   margin: 0;
 }
 
+.hash {
+  font: var(--type-code);
+}
+
 .social {
   display: flex;
   gap: 24px;

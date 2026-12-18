@@ -26,7 +26,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 **Files:** `package.json`, `vitest.config.mts`, `vitest.setup.ts`, `app/page.test.tsx`, `playwright.config.ts`, `e2e/smoke.spec.ts`, `.env.example`, `.gitignore`
 
-**New dev dependencies (named in the spec):** vitest, @vitejs/plugin-react, vite-tsconfig-paths, jsdom, @testing-library/react, @testing-library/dom, @testing-library/user-event, @testing-library/jest-dom, @playwright/test, and @types/node bumped to 24 (per the bundled Next.js Vitest guide). `@axe-core/playwright` is added in Task 11 and `tsx` in Task 17, the first tasks that use them.
+**New dev dependencies (named in the spec):** vitest, @vitejs/plugin-react, vite-tsconfig-paths, jsdom, @testing-library/react, @testing-library/dom, @testing-library/user-event, @testing-library/jest-dom, @playwright/test, and @types/node bumped to 24 (per the bundled Next.js Vitest guide). `@axe-core/playwright` is added in Task 11. Task 17 runs its script with plain `node` (Node 22.18+ runs TypeScript natively), so `tsx` is not added.
 
 **Size:** M
 
@@ -210,8 +210,8 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 ### Checkpoint 2: X-ray end to end
 - [x] All checks pass, including end-to-end.
 - [x] The homepage is still static in `next build` output.
-- [ ] Chris tries every layer in dev.
-- [ ] Open the Phase 2 PR from `feat/stage-1-phase-2` for Chris to review and merge.
+- [x] Chris tries every layer in dev.
+- [x] Open the Phase 2 PR from `feat/stage-1-phase-2` for Chris to review and merge.
 
 ---
 
@@ -221,9 +221,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** The Selected work section with three CaseStudyCards from the CMS, each with a drawn illustration and a link to its case study section.
 
 **Acceptance criteria:**
-- [ ] Three cards in a wrapping row (`flex: 1 1 320px`), each with a 200px illustration panel, meta line, title and result.
-- [ ] The illustrations (components, contentModel, locales) are inline SVGs with `aria-hidden="true"`.
-- [ ] Each card links to `/work/hootsuite#<anchor>` and is wrapped in XrayFrame.
+- [x] Three cards in a wrapping row (`flex: 1 1 320px`), each with a 200px illustration panel, meta line, title and result.
+- [x] The illustrations (components, contentModel, locales) are inline SVGs with `aria-hidden="true"`.
+- [x] Each card links to `/work/hootsuite#<anchor>` and is wrapped in XrayFrame.
 
 **Verification:** component test: three cards render as links with the right hrefs.
 
@@ -237,9 +237,10 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** The Build log section with LogEntry rows, and the About section with the intro, ExperienceItems and the CV link.
 
 **Acceptance criteria:**
-- [ ] LogEntry shows the date (or `[DATE]`), title, two-line body and a "made with" pill. The section links to the repo.
-- [ ] About shows the intro and one ExperienceItem each for Hootsuite, AviationDNA and Guru, in the order `lib/content` returns them.
-- [ ] The CV link points at `/chris-sciolla-cv.pdf` with the `download` attribute.
+- [x] The section opens with an intro from the CMS (`page.buildLogIntro`).
+- [x] LogEntry shows the date (or `[DATE]`), title, two-line body and a "made with" pill. The section links to the repo.
+- [x] About shows the intro and one ExperienceItem each for Hootsuite, AviationDNA and Guru, in the order `lib/content` returns them.
+- [x] The CV link points at `/chris-sciolla-cv.pdf` with the `download` attribute.
 
 **Verification:** component tests. End-to-end: the About section lists each role, and the CV link returns a PDF.
 
@@ -253,15 +254,16 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** The Lab section with LabTile, and the slider tile.
 
 **Acceptance criteria:**
-- [ ] Lab lays out four tiles, two per row on desktop and stacked on phones (`flex: 1 1 520px`). LabTile frames carry `variant`.
-- [ ] A labelled native range input (0–100, default 50) clips the `aria-hidden` wireframe with `clip-path`, with a 2px split line.
-- [ ] The signup form doesn't submit anywhere and shows no fake success state.
+- [x] The section opens with an intro from the CMS (`page.labIntro`).
+- [x] Lab lays out four tiles, two per row on desktop and stacked on phones (`flex: 1 1 520px`). LabTile frames carry `variant`.
+- [x] A labelled native range input (0–100, default 50) clips the `aria-hidden` wireframe with `clip-path`, with a 2px split line.
+- [x] The signup form doesn't submit anywhere and shows no fake success state.
 
 **Verification:** component test: arrow keys on the slider change the wireframe's clip.
 
 **Dependencies:** Task 8
 
-**Files:** `components/Lab/*`, `components/LabTile/*`, `components/lab/DesignToLive/*`, `app/page.tsx`
+**Files:** `components/Lab/*`, `components/LabTile/*`, `components/DesignToLive/*`, `app/page.tsx`
 
 **Size:** M
 
@@ -269,31 +271,31 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** The same small card in en, de, en-XA and ar (RTL).
 
 **Acceptance criteria:**
-- [ ] Four cards with strings from `lib/i18n`, each with the right `lang`. The Arabic card has `dir="rtl"`.
-- [ ] The cards wrap (`flex: 1 1 200px`) and never overflow at 360px.
-- [ ] Only logical CSS properties are used.
+- [x] Four cards with strings from `lib/i18n`, each with the right `lang`. The Arabic card has `dir="rtl"`.
+- [x] The cards wrap (`flex: 1 1 200px`) and never overflow at 360px.
+- [x] Only logical CSS properties are used.
 
 **Verification:** component test: four cards, each with the expected `lang` and `dir`. End-to-end: no overflow at 360px.
 
 **Dependencies:** Tasks 5, 14
 
-**Files:** `components/lab/LocaleStress/*`
+**Files:** `components/LocaleStress/*`
 
 **Size:** S
 
-### Task 16: Chart tile (sample data)
+### Task 16: Chart tile (sample values)
 **Description:** Components-per-month bar chart with the mockup's sample values.
 
 **Acceptance criteria:**
-- [ ] Eight bars: the latest black, earlier ones gray, with values above and month labels below.
-- [ ] A visible "sample data" label.
-- [ ] `role="img"` with a text summary of the values.
+- [x] Eight bars: the latest black, earlier ones gray, with values above and month labels below.
+- [x] No visible "sample data" label (Chris's call, changed from the first plan).
+- [x] `role="img"` with a text summary of the values.
 
-**Verification:** component test: the accessible name includes the summary, and "sample data" is visible.
+**Verification:** component test: the accessible name includes the summary of values.
 
 **Dependencies:** Task 14
 
-**Files:** `components/lab/ComponentChart/*`, `components/lab/ComponentChart/sample-data.ts`
+**Files:** `components/ComponentChart/*`, `components/ComponentChart/sample-data.ts`
 
 **Size:** S
 
@@ -301,22 +303,22 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** A prebuild script captures the last 5 hashes. A seeded xorshift draws the 12 × 5 grid. "Next deploy" cycles the hashes, and the footer shows the current one.
 
 **Acceptance criteria:**
-- [ ] `scripts/deploy-info.ts` writes the current hash (`VERCEL_GIT_COMMIT_SHA`, then `git rev-parse HEAD`, then a fixed fallback) and up to 5 recent hashes. It runs in `prebuild` and before `dev`.
-- [ ] The same hash always draws the same grid, with no `Math.random()`.
-- [ ] "Next deploy" changes the hash shown in both the tile and the footer, through shared state.
+- [x] `scripts/deploy-info.ts` writes the current hash (`VERCEL_GIT_COMMIT_SHA`, then `git rev-parse HEAD`, then a fixed fallback) and up to 5 recent hashes. It runs before `dev`, `build`, `test` and `typecheck`, since the app imports the generated file.
+- [x] The same hash always draws the same grid, with no `Math.random()`.
+- [x] "Next deploy" changes the hash shown in both the tile and the footer, through shared state.
 
 **Verification:** unit test: the same hash gives an identical grid. Component test: Next deploy updates both hashes. End-to-end: no hydration warning.
 
 **Dependencies:** Tasks 7, 14
 
-**Files:** `scripts/deploy-info.ts`, `lib/deploy-art/xorshift.ts`, `lib/deploy-art/grid.test.ts`, `components/lab/DeployArt/*`, `package.json`
+**Files:** `scripts/deploy-info.ts` (+ test, + `scripts/package.json` marking it an ES module), `lib/deploy-art/xorshift.ts`, `lib/deploy-art/deploy-info.ts`, `lib/deploy-art/grid.test.ts`, `components/DeployArt/*`, `components/SiteFooter/*`, `app/layout.tsx`, `package.json`
 
 **Size:** M
 
 ### Checkpoint 3: Homepage complete
-- [ ] All checks pass.
-- [ ] End-to-end: the whole page works by keyboard alone.
-- [ ] Lighthouse mobile on a production build: performance 95+, accessibility 100.
+- [x] All checks pass.
+- [x] End-to-end: the whole page works by keyboard alone.
+- [x] Lighthouse mobile on a production build: performance 95+, accessibility 100.
 - [ ] Chris compares the page against all three artboards.
 - [ ] Open the Phase 3 PR from `feat/stage-1-phase-3` for Chris to review and merge.
 

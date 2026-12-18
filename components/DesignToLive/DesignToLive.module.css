@@ -1,0 +1,132 @@
+.stage {
+  position: relative;
+  block-size: 240px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-paper);
+}
+
+/* Both layers share one layout, so the wireframe lines up with the live form. */
+.live,
+.wireframe {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 28px;
+  text-align: center;
+}
+
+.headline {
+  margin: 0;
+  font: 600 1.625rem / 1.15 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  inline-size: 100%;
+  max-inline-size: 440px;
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--color-ink);
+  border-radius: 8px;
+  font: var(--type-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.button {
+  block-size: 44px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font: var(--type-meta);
+  cursor: pointer;
+}
+
+/*
+ * The comp: gray blocks on a 16px grid. Its clip-path (set inline from the
+ * slider) keeps it left of the split. Clicks pass through to the form.
+ */
+.wireframe {
+  pointer-events: none;
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.wireframe {
+  user-select: none;
+}
+
+.wireText {
+  color: transparent;
+  background: color-mix(in srgb, var(--color-muted) 40%, transparent);
+  box-decoration-break: clone;
+}
+
+.wireInput {
+  border: 1.5px dashed color-mix(in srgb, var(--color-muted) 70%, transparent);
+  background: transparent;
+}
+
+.wireButton {
+  display: inline-flex;
+  align-items: center;
+  color: transparent;
+  background: color-mix(in srgb, var(--color-muted) 70%, transparent);
+  cursor: default;
+}
+
+.splitLine {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 2px;
+  margin-inline-start: -1px;
+  background: var(--color-ink);
+  pointer-events: none;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 14px;
+  font: var(--type-meta);
+  color: var(--color-body);
+}
+
+.slider {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: 8px;
+  accent-color: var(--color-ink);
+  cursor: pointer;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

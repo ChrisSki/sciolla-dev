@@ -130,6 +130,8 @@ export async function getPage(
     seo: toSeo(fieldsOf(f.seo)),
     hero: toHero(fieldsOf(f.hero)),
     caseStudies: links(f, "caseStudies").map(toCaseStudy),
+    labIntro: text(f, "labIntro"),
+    buildLogIntro: text(f, "buildLogIntro"),
     aboutIntro: text(f, "aboutIntro"),
     experience: links(f, "experience").map(toExperience),
   };

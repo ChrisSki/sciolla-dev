@@ -2,9 +2,13 @@ import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test } from "vitest";
+import { DeployProvider } from "@/components/DeployArt/DeployProvider";
 import { Hero } from "@/components/Hero/Hero";
+import { SelectedWork } from "@/components/SelectedWork/SelectedWork";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
+import fixtures from "@/lib/content/fixtures.json";
+import type { CaseStudy } from "@/lib/content/types";
 import { XrayProvider } from "./XrayProvider";
 
 const hero = {
@@ -29,8 +33,11 @@ function renderPage() {
       <SiteNav name={settings.name} />
       <main>
         <Hero hero={hero} />
+        <SelectedWork caseStudies={fixtures.pages[0].caseStudies as CaseStudy[]} />
       </main>
-      <SiteFooter settings={settings} />
+      <DeployProvider hashes={["a3f9c21"]}>
+        <SiteFooter settings={settings} />
+      </DeployProvider>
     </XrayProvider>,
   );
 }

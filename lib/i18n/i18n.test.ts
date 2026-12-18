@@ -48,8 +48,8 @@ describe("t()", () => {
     expect(t("en", "xray.announce.on", { layer: "Tokens" })).toBe(
       "Tokens layer on",
     );
-    expect(t("en-XA", "footer.deploy", { hash: "a3f9c21" })).toContain(
-      "a3f9c21",
+    expect(t("en-XA", "lab.chart.summary", { values: "May 3" })).toContain(
+      "May 3",
     );
   });
 });

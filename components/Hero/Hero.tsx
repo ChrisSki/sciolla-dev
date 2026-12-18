@@ -15,10 +15,6 @@ export function Hero({ hero }: { hero: PageHero }) {
       />
       <p className={styles.intro}>{hero.intro}</p>
       <XrayToggle headline={hero.headline} />
-      <TokenChip
-        label="space.section · 64–112"
-        className={styles.spaceChip}
-      />
     </XrayFrame>
   );
 }
