@@ -36,6 +36,8 @@
   "lab.newsletter.title": "Notes on building for the web",
   "lab.newsletter.emailLabel": "Email",
   "lab.newsletter.subscribe": "Subscribe",
+  "lab.locale.title": "Locale stress test",
+  "lab.locale.description": "One card, four locales. The layout should hold in all of them.",
   "lab.locale.cardTitle": "Plan your week",
   "lab.locale.cardAction": "Get started",
   "lab.deploy.next": "Next deploy",

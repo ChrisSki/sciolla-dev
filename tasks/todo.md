@@ -271,9 +271,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** The same small card in en, de, en-XA and ar (RTL).
 
 **Acceptance criteria:**
-- [ ] Four cards with strings from `lib/i18n`, each with the right `lang`. The Arabic card has `dir="rtl"`.
-- [ ] The cards wrap (`flex: 1 1 200px`) and never overflow at 360px.
-- [ ] Only logical CSS properties are used.
+- [x] Four cards with strings from `lib/i18n`, each with the right `lang`. The Arabic card has `dir="rtl"`.
+- [x] The cards wrap (`flex: 1 1 200px`) and never overflow at 360px.
+- [x] Only logical CSS properties are used.
 
 **Verification:** component test: four cards, each with the expected `lang` and `dir`. End-to-end: no overflow at 360px.
 

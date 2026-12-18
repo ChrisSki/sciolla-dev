@@ -29,3 +29,24 @@ test("submitting the demo signup form doesn't leave the page", async ({ page }) 
   await expect(page).toHaveURL(/\/$/);
   await expect(lab.getByRole("textbox", { name: "Email" })).toHaveValue("me@example.com");
 });
+
+test("the locale cards wrap without overflowing at 360px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  const lab = page.getByRole("region", { name: "Lab" });
+  const tile = lab.getByRole("article").filter({ hasText: "Locale stress test" });
+  const cards = tile.getByRole("listitem");
+
+  await expect(cards).toHaveCount(4);
+  const tileBox = await tile.boundingBox();
+  for (const card of await cards.all()) {
+    const box = await card.boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(tileBox!.x);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(tileBox!.x + tileBox!.width);
+    // Nothing inside a card spills past its edge.
+    expect(await card.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+  ).toBe(true);
+});
