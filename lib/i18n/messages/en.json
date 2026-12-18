@@ -42,6 +42,9 @@
   "lab.chart.title": "This site, visualized",
   "lab.chart.description": "Components in the design system, by month, read from git history.",
   "lab.chart.summary": "Bar chart of design system components per month: {values}.",
+  "lab.deploy.title": "Deploy art",
+  "lab.deploy.description": "Seeded from the commit hash at build time. Every release gets its own pattern.",
+  "lab.deploy.commit": "commit",
   "lab.deploy.next": "Next deploy",
 
   "about.title": "About",
@@ -50,7 +53,7 @@
   "buildLog.repoLink": "See the commits",
   "buildLog.undated": "[DATE]",
   "footer.builtWith": "Built with Next.js",
-  "footer.deploy": "deploy {hash}",
+  "footer.deploy": "deploy",
   "footer.github": "GitHub",
   "footer.linkedin": "LinkedIn"
 }

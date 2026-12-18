@@ -26,7 +26,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 **Files:** `package.json`, `vitest.config.mts`, `vitest.setup.ts`, `app/page.test.tsx`, `playwright.config.ts`, `e2e/smoke.spec.ts`, `.env.example`, `.gitignore`
 
-**New dev dependencies (named in the spec):** vitest, @vitejs/plugin-react, vite-tsconfig-paths, jsdom, @testing-library/react, @testing-library/dom, @testing-library/user-event, @testing-library/jest-dom, @playwright/test, and @types/node bumped to 24 (per the bundled Next.js Vitest guide). `@axe-core/playwright` is added in Task 11 and `tsx` in Task 17, the first tasks that use them.
+**New dev dependencies (named in the spec):** vitest, @vitejs/plugin-react, vite-tsconfig-paths, jsdom, @testing-library/react, @testing-library/dom, @testing-library/user-event, @testing-library/jest-dom, @playwright/test, and @types/node bumped to 24 (per the bundled Next.js Vitest guide). `@axe-core/playwright` is added in Task 11. Task 17 runs its script with plain `node` (Node 22.18+ runs TypeScript natively), so `tsx` is not added.
 
 **Size:** M
 
@@ -255,7 +255,7 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 
 **Acceptance criteria:**
 - [x] The section opens with an intro from the CMS (`page.labIntro`).
-- [ ] Lab lays out four tiles, two per row on desktop and stacked on phones (`flex: 1 1 520px`). LabTile frames carry `variant`.
+- [x] Lab lays out four tiles, two per row on desktop and stacked on phones (`flex: 1 1 520px`). LabTile frames carry `variant`.
 - [x] A labelled native range input (0–100, default 50) clips the `aria-hidden` wireframe with `clip-path`, with a 2px split line.
 - [x] The signup form doesn't submit anywhere and shows no fake success state.
 
@@ -303,15 +303,15 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** A prebuild script captures the last 5 hashes. A seeded xorshift draws the 12 × 5 grid. "Next deploy" cycles the hashes, and the footer shows the current one.
 
 **Acceptance criteria:**
-- [ ] `scripts/deploy-info.ts` writes the current hash (`VERCEL_GIT_COMMIT_SHA`, then `git rev-parse HEAD`, then a fixed fallback) and up to 5 recent hashes. It runs in `prebuild` and before `dev`.
-- [ ] The same hash always draws the same grid, with no `Math.random()`.
-- [ ] "Next deploy" changes the hash shown in both the tile and the footer, through shared state.
+- [x] `scripts/deploy-info.ts` writes the current hash (`VERCEL_GIT_COMMIT_SHA`, then `git rev-parse HEAD`, then a fixed fallback) and up to 5 recent hashes. It runs before `dev`, `build`, `test` and `typecheck`, since the app imports the generated file.
+- [x] The same hash always draws the same grid, with no `Math.random()`.
+- [x] "Next deploy" changes the hash shown in both the tile and the footer, through shared state.
 
 **Verification:** unit test: the same hash gives an identical grid. Component test: Next deploy updates both hashes. End-to-end: no hydration warning.
 
 **Dependencies:** Tasks 7, 14
 
-**Files:** `scripts/deploy-info.ts`, `lib/deploy-art/xorshift.ts`, `lib/deploy-art/grid.test.ts`, `components/DeployArt/*`, `package.json`
+**Files:** `scripts/deploy-info.ts` (+ test, + `scripts/package.json` marking it an ES module), `lib/deploy-art/xorshift.ts`, `lib/deploy-art/deploy-info.ts`, `lib/deploy-art/grid.test.ts`, `components/DeployArt/*`, `components/SiteFooter/*`, `app/layout.tsx`, `package.json`
 
 **Size:** M
 

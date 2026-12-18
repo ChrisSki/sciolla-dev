@@ -1,7 +1,17 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { SiteFooter } from "./SiteFooter";
+import type { ReactNode } from "react";
+import { DeployProvider } from "@/components/DeployArt/DeployProvider";
 import { XrayProvider } from "@/components/xray/XrayProvider";
+
+function Providers({ children }: { children: ReactNode }) {
+  return (
+    <XrayProvider>
+      <DeployProvider hashes={["a3f9c21"]}>{children}</DeployProvider>
+    </XrayProvider>
+  );
+}
 
 const settings = {
   name: "Chris Sciolla",
@@ -13,7 +23,7 @@ const settings = {
 };
 
 test("the footer shows the headline and every way to get in touch", () => {
-  render(<SiteFooter settings={settings} />, { wrapper: XrayProvider });
+  render(<SiteFooter settings={settings} />, { wrapper: Providers });
 
   expect(
     screen.getByRole("heading", { name: "Let’s build something." }),
@@ -29,5 +39,7 @@ test("the footer shows the headline and every way to get in touch", () => {
     "href",
     settings.linkedinUrl,
   );
-  expect(screen.getByText("Built with Next.js")).toBeVisible();
+  expect(screen.getByRole("contentinfo")).toHaveTextContent(
+    "Built with Next.js · deploy a3f9c21",
+  );
 });
