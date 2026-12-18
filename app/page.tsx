@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/About/About";
 import { BuildLog } from "@/components/BuildLog/BuildLog";
 import { Hero } from "@/components/Hero/Hero";
@@ -7,6 +8,22 @@ import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
 import { getBuildLog, getHomePage, getSiteSettings } from "@/lib/content/client";
 import styles from "./page.module.css";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [settings, page] = await Promise.all([getSiteSettings(), getHomePage()]);
+  return {
+    title: page.seo.title,
+    description: page.seo.description,
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: settings.name,
+      title: page.seo.title,
+      description: page.seo.description,
+    },
+  };
+}
 
 export default async function Home() {
   const [settings, page, buildLog] = await Promise.all([

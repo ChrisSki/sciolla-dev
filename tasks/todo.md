@@ -117,11 +117,11 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Size:** XS
 
 ### Checkpoint 1: Foundation
-- [ ] All checks pass.
+- [x] All checks pass.
 - [x] Chris approves the fonts.
-- [ ] Chris reviews the fixture copy against the CV.
-- [ ] The Phase 1 PR has a working preview deploy.
-- [ ] Open the Phase 1 PR from `feat/stage-1-phase-1` for Chris to review and merge.
+- [x] Chris reviews the fixture copy against the CV.
+- [x] The Phase 1 PR has a working preview deploy.
+- [x] Open the Phase 1 PR from `feat/stage-1-phase-1` for Chris to review and merge.
 
 ---
 
@@ -319,8 +319,8 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 - [x] All checks pass.
 - [x] End-to-end: the whole page works by keyboard alone.
 - [x] Lighthouse mobile on a production build: performance 95+, accessibility 100.
-- [ ] Chris compares the page against all three artboards.
-- [ ] Open the Phase 3 PR from `feat/stage-1-phase-3` for Chris to review and merge.
+- [x] Chris compares the page against all three artboards.
+- [x] Open the Phase 3 PR from `feat/stage-1-phase-3` for Chris to review and merge.
 
 ---
 
@@ -330,9 +330,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** `/work/[slug]` renders a caseStudyPage from the CMS. Stage 1 prerenders `hootsuite`.
 
 **Acceptance criteria:**
-- [ ] `generateStaticParams` returns the CMS slugs. Unknown slugs call `notFound()`.
-- [ ] Sections render a heading with an `id` matching `anchor`, body paragraphs split on blank lines, and `[Chris: …]` placeholders where present.
-- [ ] Same SiteNav and SiteFooter. CV facts only, and no screenshots.
+- [x] `generateStaticParams` returns the CMS slugs. Unknown slugs call `notFound()`.
+- [x] Sections render a heading, with an `id` matching `anchor` on the section so the contents list can track it, body paragraphs split on blank lines, and `[Chris: …]` placeholders where present.
+- [x] Same SiteNav and SiteFooter. CV facts only, and no screenshots.
 
 **Verification:** component test for paragraph splitting. End-to-end: each case study anchor from the fixtures (`/work/hootsuite#<anchor>`) lands on its section. Clicking a homepage card through to its section is checked in Task 26, once Phases 3 and 4 are both merged.
 
@@ -346,9 +346,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** Five redrawn SVG diagrams (system, designSystem, contentModel, contentfulApps, localization), each with a title and a text description.
 
 **Acceptance criteria:**
-- [ ] Each diagram is an inline SVG with `role="img"`, `<title>` and `<desc>`. They are black and white, using tokens.
-- [ ] A section's `diagram` enum picks its diagram. A section without one renders no diagram.
-- [ ] The case study page passes axe.
+- [x] Each diagram is an inline SVG with `role="img"`, `<title>` and `<desc>`. They are black and white, using tokens.
+- [x] A section's `diagram` enum picks its diagram. A section without one renders no diagram.
+- [x] The case study page passes axe.
 
 **Verification:** component test: each enum renders an image with an accessible name. End-to-end: axe on `/work/hootsuite`.
 
@@ -362,9 +362,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** The site basics from the spec.
 
 **Acceptance criteria:**
-- [ ] `generateMetadata` on the homepage and case study page sets title, description and Open Graph from the `seo` entries.
-- [ ] `not-found.tsx` shows a short message and a link home. `app/icon.svg` exists.
-- [ ] `sitemap.xml` lists `/` and the case study pages. `robots.txt` disallows `/api/`. `llms.txt` lists the pages and summaries from the CMS.
+- [x] `generateMetadata` on the homepage and case study page sets title, description and Open Graph from the `seo` entries.
+- [x] `not-found.tsx` shows a short message and a link home. `app/icon.svg` exists.
+- [x] `sitemap.xml` lists `/` and the case study pages. `robots.txt` disallows `/api/`. `llms.txt` lists the pages and summaries from the CMS.
 
 **Verification:** end-to-end: unknown path returns 404 with the page, and sitemap, robots and llms.txt are served with the right content.
 
@@ -375,9 +375,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Size:** M
 
 ### Checkpoint 4: All pages
-- [ ] All checks pass, including end-to-end.
-- [ ] Chris reviews the case study page and its placeholders.
-- [ ] Open the Phase 4 PR from `feat/stage-1-phase-4` for Chris to review and merge.
+- [x] All checks pass, including end-to-end.
+- [x] Chris reviews the case study page and its placeholders.
+- [x] Open the Phase 4 PR from `feat/stage-1-phase-4` for Chris to review and merge.
 
 ---
 

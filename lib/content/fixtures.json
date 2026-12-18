@@ -80,6 +80,16 @@
       "slug": "hootsuite",
       "title": "The Hootsuite marketing site, as one system",
       "summary": "How a design system, a Contentful content model, custom editor apps and Smartling localization fit together behind one marketing site.",
+      "role": "Marketing Engineer (contract)",
+      "dates": "Mar 2024 – present",
+      "stack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "styled-components",
+        "Contentful",
+        "Smartling"
+      ],
       "seo": {
         "title": "Hootsuite marketing site case study · Chris Sciolla",
         "description": "How a design system, a Contentful content model, custom editor apps and Smartling localization work together behind one marketing site."
@@ -88,38 +98,44 @@
         {
           "heading": "Overview",
           "anchor": "overview",
-          "body": "Two brand domains and seven locales run from one codebase and one content source, so marketing can launch pages and locales without filing a ticket.\n\nThe pieces are a React design system, a Contentful content model, custom Contentful apps for editors and a localization system on Smartling. Each section below covers one of them.",
-          "diagram": "system"
+          "body": "Marketing launches pages and locales without filing a ticket, because the site and the system behind it are built together.\n\nThe pieces are a React design system, a Contentful content model, custom Contentful apps for editors and a localization system on Smartling. Each section below covers one of them.",
+          "diagram": "system",
+          "result": "Two brand domains and 7 locales run from one codebase and one content source."
         },
         {
           "heading": "Design system",
           "anchor": "design-system",
-          "body": "I own the in-house design system: 275+ React components written in TypeScript with styled-components.\n\nComponents are themed with tokens and providers, so two brand domains run from one codebase.\n\n[Chris: a design system tradeoff you made, and why.]",
-          "diagram": "designSystem"
+          "body": "I own the in-house design system: React components written in TypeScript with styled-components, themed with tokens and providers.\n\n[Chris: a design system tradeoff you made, and why.]",
+          "diagram": "designSystem",
+          "result": "275+ components, themed so two brand domains run from one codebase."
         },
         {
           "heading": "Content model",
           "anchor": "content-model",
-          "body": "I designed and maintain the Contentful content model behind the website: 135 content types.\n\nChanges to the model ship as content migrations scripted against the Contentful API.\n\n[Chris: a content modeling decision, and what it made possible.]",
-          "diagram": "contentModel"
+          "body": "I designed and maintain the Contentful content model behind the website.\n\nChanges to the model ship as content migrations scripted against the Contentful API.\n\n[Chris: a content modeling decision, and what it made possible.]",
+          "diagram": "contentModel",
+          "result": "135 content types behind one website."
         },
         {
           "heading": "Custom Contentful apps",
           "anchor": "contentful-apps",
-          "body": "I built custom Contentful apps that help marketers avoid validation and server errors, and keep published and draft entries clean.\n\nThey cut entry-cleanup ticket requests by 95%.",
-          "diagram": "contentfulApps"
+          "body": "I built custom Contentful apps that help marketers avoid validation and server errors, and keep published and draft entries clean.",
+          "diagram": "contentfulApps",
+          "result": "Entry-cleanup ticket requests fell by 95%."
         },
         {
           "heading": "Localization",
           "anchor": "localization",
-          "body": "I built the localization system on Smartling. The site ships in 7 locales from one content source.\n\n[Chris: how strings flow from the CMS to translators and back to the site.]",
-          "diagram": "localization"
+          "body": "I built the localization system on Smartling.\n\n[Chris: how strings flow from the CMS to translators and back to the site.]",
+          "diagram": "localization",
+          "result": "The site ships in 7 locales from one content source."
         },
         {
           "heading": "What’s next",
           "anchor": "whats-next",
           "body": "The site is moving from the Next.js Pages Router to the App Router.\n\nI also implemented the site’s AEO and GEO specs, so AI answer engines can crawl and cite it: an llms.txt index, per-bot AI crawler rules with Content Signals in robots.txt, and schema.org markup.",
-          "diagram": null
+          "diagram": null,
+          "result": null
         }
       ]
     }
