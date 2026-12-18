@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { SITE_URL } from "@/lib/site/url";
 import { SiteDocument } from "../site-document";
+import { DraftModeTools } from "./draft-mode-tools";
 
 // Pages set their own title, description and Open Graph from the CMS seo
 // entries. This is the base for their URLs and the fallback title (404).
@@ -10,5 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
-  return <SiteDocument>{children}</SiteDocument>;
+  return (
+    <SiteDocument>
+      {children}
+      {/* Reads Draft Mode at request time; renders nothing for visitors. */}
+      <Suspense fallback={null}>
+        <DraftModeTools />
+      </Suspense>
+    </SiteDocument>
+  );
 }

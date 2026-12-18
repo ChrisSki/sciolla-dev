@@ -2,8 +2,10 @@
 
 // Studio config, mounted at /studio by app/(studio)/studio/[[...tool]]/page.tsx.
 import { defineConfig } from "sanity";
+import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { dataset, projectId } from "./sanity/env";
+import { resolve } from "./sanity/presentation";
 import { schemaTypes } from "./sanity/schemaTypes";
 import { SINGLETON_TYPES, structure } from "./sanity/structure";
 
@@ -13,7 +15,19 @@ export default defineConfig({
   basePath: "/studio",
   projectId,
   dataset,
-  plugins: [structureTool({ structure })],
+  plugins: [
+    structureTool({ structure }),
+    // Previews the site in Draft Mode, same origin. See docs/visual-editing.md.
+    presentationTool({
+      resolve,
+      previewUrl: {
+        previewMode: {
+          enable: "/api/draft-mode/enable",
+          disable: "/api/draft-mode/disable",
+        },
+      },
+    }),
+  ],
   schema: {
     types: schemaTypes,
     // Nobody creates a second site settings document.

@@ -10,7 +10,10 @@ import { getBuildLog, getHomePage, getSiteSettings } from "@/lib/content/client"
 import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [settings, page] = await Promise.all([getSiteSettings(), getHomePage()]);
+  const [settings, page] = await Promise.all([
+    getSiteSettings({ stega: false }),
+    getHomePage({ stega: false }),
+  ]);
   return {
     title: page.seo.title,
     description: page.seo.description,

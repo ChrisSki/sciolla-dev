@@ -24,8 +24,8 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const [settings, page] = await Promise.all([
-    getSiteSettings(),
-    getCaseStudyPage(slug),
+    getSiteSettings({ stega: false }),
+    getCaseStudyPage(slug, { stega: false }),
   ]);
   if (!page) return {};
   const url = `/work/${page.slug}`;

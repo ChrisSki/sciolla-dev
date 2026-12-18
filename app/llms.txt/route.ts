@@ -10,11 +10,13 @@ import { buildLlmsTxt } from "@/lib/site/llms";
 // and refreshes when the content tag is revalidated.
 async function llmsTxt() {
   const [settings, home, slugs] = await Promise.all([
-    getSiteSettings(),
-    getHomePage(),
+    getSiteSettings({ stega: false }),
+    getHomePage({ stega: false }),
     getCaseStudySlugs(),
   ]);
-  const caseStudies = await Promise.all(slugs.map(getCaseStudyPage));
+  const caseStudies = await Promise.all(
+    slugs.map((slug) => getCaseStudyPage(slug, { stega: false })),
+  );
   return buildLlmsTxt(
     settings,
     home,

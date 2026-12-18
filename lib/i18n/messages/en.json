@@ -34,6 +34,9 @@
   "caseStudy.result": "Result",
   "caseStudy.backToWork": "Back to selected work",
 
+  "draft.label": "Draft preview",
+  "draft.body": "You’re seeing unpublished changes.",
+  "draft.exit": "Exit preview",
   "notFound.title": "This page doesn’t exist",
   "notFound.body": "The link may be old, or the address mistyped.",
   "notFound.home": "Go to the homepage",

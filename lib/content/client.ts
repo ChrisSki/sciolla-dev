@@ -1,7 +1,7 @@
 import { cacheTag } from "next/cache";
 import { draftMode } from "next/headers";
 import * as sanity from "./sanity";
-import type { SanityConfig } from "./sanity";
+import type { ReadOptions, SanityConfig } from "./sanity";
 import fixturesJson from "./fixtures.json";
 import type {
   BuildLogEntry,
@@ -71,22 +71,24 @@ async function currentSource(): Promise<Source> {
   return resolveSource(isEnabled);
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export async function getSiteSettings(
+  options?: ReadOptions,
+): Promise<SiteSettings> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = await currentSource();
   return source.kind === "sanity"
-    ? sanity.getSiteSettings(source.config)
+    ? sanity.getSiteSettings(source.config, options)
     : fixtures.siteSettings;
 }
 
-export async function getHomePage(): Promise<Page> {
+export async function getHomePage(options?: ReadOptions): Promise<Page> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = await currentSource();
   const page =
     source.kind === "sanity"
-      ? await sanity.getPage(source.config, "home")
+      ? await sanity.getPage(source.config, "home", options)
       : fixtures.pages.find((p) => p.slug === "home");
   if (!page) throw new Error('No page with slug "home"');
   return page;
@@ -103,12 +105,13 @@ export async function getBuildLog(): Promise<BuildLogEntry[]> {
 
 export async function getCaseStudyPage(
   slug: string,
+  options?: ReadOptions,
 ): Promise<CaseStudyPage | null> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = await currentSource();
   return source.kind === "sanity"
-    ? sanity.getCaseStudyPage(source.config, slug)
+    ? sanity.getCaseStudyPage(source.config, slug, options)
     : (fixtures.caseStudyPages.find((p) => p.slug === slug) ?? null);
 }
 
