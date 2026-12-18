@@ -51,7 +51,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 
 ### Phase 3: Rest of the homepage
 - [x] Task 12: Selected work (CaseStudyCard)
-- [ ] Task 13: Build log and About
+- [x] Task 13: Build log and About
 - [ ] Task 14: Lab section and design-to-live slider
 - [ ] Task 15: Locale stress test tile
 - [ ] Task 16: Chart tile (sample data)

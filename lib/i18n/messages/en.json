@@ -37,7 +37,9 @@
   "lab.locale.cardAction": "Get started",
   "lab.deploy.next": "Next deploy",
 
+  "about.title": "About",
   "about.downloadCv": "Download CV",
+  "buildLog.title": "Build log",
   "buildLog.repoLink": "See the commits",
   "buildLog.undated": "[DATE]",
   "footer.builtWith": "Built with Next.js",

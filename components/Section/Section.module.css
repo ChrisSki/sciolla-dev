@@ -1,0 +1,23 @@
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+  border-block-start: 1px solid var(--color-line);
+}
+
+.title {
+  margin: 0 0 48px;
+  font: var(--type-h2);
+  letter-spacing: var(--tracking-h2);
+}
+
+/* With an intro, the heading sits closer to it, and the intro takes the gap. */
+.title:has(+ .intro) {
+  margin-block-end: 16px;
+}
+
+.intro {
+  margin: 0 0 48px;
+  max-inline-size: 60ch;
+  font: var(--type-body-lg);
+  color: var(--color-body);
+}

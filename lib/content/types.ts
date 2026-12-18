@@ -58,6 +58,7 @@ export type Page = {
   seo: Seo;
   hero: PageHero;
   caseStudies: CaseStudy[];
+  buildLogIntro: string;
   aboutIntro: string;
   experience: Experience[];
 };

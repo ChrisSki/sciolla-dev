@@ -1,0 +1,47 @@
+.entry {
+  --xray-outline-offset: -2px;
+  --xray-tag-block-start: 4px;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 0px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  padding-block: 28px;
+  border-block-end: 1px solid var(--color-line);
+}
+
+.date {
+  flex: 0 0 120px;
+  font: var(--type-meta);
+  color: var(--color-muted);
+}
+
+.text {
+  flex: 1 1 480px;
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0 0 6px;
+  font: 600 1.125rem / 1.3 var(--font-sans);
+}
+
+.body {
+  margin: 0;
+  max-inline-size: 680px;
+  font: 400 0.9375rem / 1.6 var(--font-sans);
+  color: var(--color-body);
+}
+
+/* How the entry was made. Border only, so it reads as a label, not a button. */
+.madeWith {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font: var(--type-meta);
+  line-height: 1;
+}

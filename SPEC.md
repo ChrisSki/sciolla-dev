@@ -231,7 +231,7 @@ One page, top to bottom. These names are the tags the Components layer shows.
 | 5 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
 | 6 | Lab | Section titled "Lab". Four LabTiles, two per row on desktop, stacked on phones (each `flex: 1 1 520px`). |
 | 7 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
-| 8 | Build log | Section titled "Build log". LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
+| 8 | Build log | Section titled "Build log". A one-sentence intro from the CMS. LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
 | 9 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
 | 10 | SiteFooter | Black band: the footer headline from siteSettings ("Let’s build something."), email link, deploy hash and "Built with Next.js", GitHub and LinkedIn links. |
 
@@ -318,7 +318,7 @@ All copy except the Lab's fixed demo strings and UI chrome comes from the CMS. T
 |---|---|
 | siteSettings | name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline (all short text) |
 | seo | title (short text, max 70), description (long text, 50–170) |
-| page | slug (unique), seo (link), hero (link to pageHero), caseStudies (links), aboutIntro (long text), experience (links) |
+| page | slug (unique), seo (link), hero (link to pageHero), caseStudies (links), buildLogIntro (long text), aboutIntro (long text), experience (links) |
 | pageHero | headline (short text), intro (long text) |
 | caseStudy | company, year, title (short text), result (long text), illustration (enum: components, contentModel, locales), order (number), anchor (slug of its section on the case study page) |
 | experience | name, role, years (short text), body (long text), order (number) |

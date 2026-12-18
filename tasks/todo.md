@@ -235,9 +235,10 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** The Build log section with LogEntry rows, and the About section with the intro, ExperienceItems and the CV link.
 
 **Acceptance criteria:**
-- [ ] LogEntry shows the date (or `[DATE]`), title, two-line body and a "made with" pill. The section links to the repo.
-- [ ] About shows the intro and one ExperienceItem each for Hootsuite, AviationDNA and Guru, in `order`.
-- [ ] The CV link points at `/chris-sciolla-cv.pdf` with the `download` attribute.
+- [x] The section opens with an intro from the CMS (`page.buildLogIntro`).
+- [x] LogEntry shows the date (or `[DATE]`), title, two-line body and a "made with" pill. The section links to the repo.
+- [x] About shows the intro and one ExperienceItem each for Hootsuite, AviationDNA and Guru, in `order`.
+- [x] The CV link points at `/chris-sciolla-cv.pdf` with the `download` attribute.
 
 **Verification:** component tests. End-to-end: the About section lists each role, and the CV link returns a PDF.
 
