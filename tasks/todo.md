@@ -375,9 +375,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Size:** M
 
 ### Checkpoint 4: All pages
-- [ ] All checks pass, including end-to-end.
-- [ ] Chris reviews the case study page and its placeholders.
-- [ ] Open the Phase 4 PR from `feat/stage-1-phase-4` for Chris to review and merge.
+- [x] All checks pass, including end-to-end.
+- [x] Chris reviews the case study page and its placeholders.
+- [x] Open the Phase 4 PR from `feat/stage-1-phase-4` for Chris to review and merge.
 
 ---
 

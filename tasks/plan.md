@@ -61,9 +61,9 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 ### Checkpoint 3: Homepage complete
 
 ### Phase 4: Case study and site basics
-- [ ] Task 18: Case study page
-- [ ] Task 19: Case study diagrams
-- [ ] Task 20: Metadata, 404, favicon, sitemap, robots, llms.txt
+- [x] Task 18: Case study page
+- [x] Task 19: Case study diagrams
+- [x] Task 20: Metadata, 404, favicon, sitemap, robots, llms.txt
 
 ### Checkpoint 4: All pages
 
