@@ -346,9 +346,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** Five redrawn SVG diagrams (system, designSystem, contentModel, contentfulApps, localization), each with a title and a text description.
 
 **Acceptance criteria:**
-- [ ] Each diagram is an inline SVG with `role="img"`, `<title>` and `<desc>`. They are black and white, using tokens.
-- [ ] A section's `diagram` enum picks its diagram. A section without one renders no diagram.
-- [ ] The case study page passes axe.
+- [x] Each diagram is an inline SVG with `role="img"`, `<title>` and `<desc>`. They are black and white, using tokens.
+- [x] A section's `diagram` enum picks its diagram. A section without one renders no diagram.
+- [x] The case study page passes axe.
 
 **Verification:** component test: each enum renders an image with an accessible name. End-to-end: axe on `/work/hootsuite`.
 

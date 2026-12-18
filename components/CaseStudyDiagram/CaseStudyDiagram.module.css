@@ -1,0 +1,84 @@
+.diagram {
+  --xray-outline-offset: 4px;
+  --xray-tag-block-start: -11px;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 12px;
+
+  margin-block-start: 40px;
+}
+
+.figure {
+  margin: 0;
+}
+
+/* Same surface as the homepage card panels; wider than the text column. */
+.panel {
+  display: flex;
+  justify-content: center;
+  padding: clamp(16px, 5vw, 56px) clamp(12px, 4vw, 48px);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Phones: the panel runs edge to edge so the labels stay legible. */
+@media (max-width: 40rem) {
+  .panel {
+    margin-inline: calc(-1 * var(--space-gutter));
+    padding: 24px 8px;
+    border-radius: 0;
+  }
+}
+
+.svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  block-size: auto;
+  overflow: visible;
+}
+
+.caption {
+  margin-block-start: 12px;
+  font: var(--type-meta);
+  color: var(--color-muted);
+}
+
+/* Marks. currentColor is color.ink. */
+
+.box {
+  fill: var(--color-paper);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.dashed {
+  fill: none;
+  stroke-dasharray: 5 4;
+}
+
+.ink {
+  fill: currentColor;
+}
+
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.label {
+  fill: currentColor;
+  font: 500 15px var(--font-sans);
+}
+
+.small {
+  fill: currentColor;
+  font: 500 13px var(--font-sans);
+}
+
+.inverse {
+  fill: var(--color-paper);
+}

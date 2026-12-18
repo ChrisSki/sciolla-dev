@@ -1,5 +1,6 @@
 import { t, uiLocale } from "@/lib/i18n";
 import type { CaseStudySection as Section } from "@/lib/content/types";
+import { CaseStudyDiagram } from "@/components/CaseStudyDiagram/CaseStudyDiagram";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./CaseStudySection.module.css";
 
@@ -46,6 +47,7 @@ export function CaseStudySection({ section }: { section: Section }) {
           </p>
         ))}
       </div>
+      {section.diagram ? <CaseStudyDiagram kind={section.diagram} /> : null}
       {section.result ? (
         <p className={styles.result}>
           <span className={styles.resultLabel}>

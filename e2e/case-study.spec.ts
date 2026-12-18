@@ -58,6 +58,18 @@ test("the contents list jumps to a section, and the back link returns to the car
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeInViewport();
 });
 
+test("every diagram has a text alternative", async ({ page }) => {
+  await page.goto("/work/hootsuite");
+
+  const withDiagram = hootsuite.sections.filter((s) => s.diagram);
+  const images = page.getByRole("img");
+  await expect(images).toHaveCount(withDiagram.length);
+  for (const image of await images.all()) {
+    await expect(image).toHaveAccessibleName(/\S/);
+    await expect(image).toHaveAccessibleDescription(/\S/);
+  }
+});
+
 test("at 390px wide there's no horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/work/hootsuite?xray=all");

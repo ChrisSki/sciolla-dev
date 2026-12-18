@@ -28,7 +28,7 @@ describe("toParagraphs", () => {
   });
 });
 
-test("a reader sees the section's heading, each paragraph and the result", () => {
+test("a reader sees the section's heading, each paragraph, the diagram and the result", () => {
   render(<CaseStudySection section={section} />, { wrapper: XrayProvider });
 
   const region = screen.getByRole("region", { name: "Content model" });
@@ -40,6 +40,9 @@ test("a reader sees the section's heading, each paragraph and the result", () =>
 
   expect(within(region).getByText("I designed the content model.")).toBeVisible();
   expect(within(region).getByText("Changes ship as migrations.")).toBeVisible();
+  expect(
+    within(region).getByRole("img", { name: "Model changes ship as migrations" }),
+  ).toBeVisible();
   expect(region).toHaveTextContent("Result135 content types behind one website.");
 });
 
@@ -49,14 +52,15 @@ test("Chris's unfinished notes stay visible on the page", () => {
   expect(screen.getByText("[Chris: a content modeling decision.]")).toBeVisible();
 });
 
-test("a section without a result doesn't show the Result line", () => {
+test("a section without a diagram or result shows neither", () => {
   render(
     <CaseStudySection
-      section={{ ...section, result: null }}
+      section={{ ...section, diagram: null, result: null }}
     />,
     { wrapper: XrayProvider },
   );
 
   const region = screen.getByRole("region", { name: "Content model" });
+  expect(within(region).queryByRole("img")).toBeNull();
   expect(region).not.toHaveTextContent("Result");
 });
