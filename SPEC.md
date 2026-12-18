@@ -118,6 +118,7 @@ lib/
   content/                    → Typed Sanity client, GROQ queries, types, fixtures.json
   i18n/                       → messages/{en,de,ar}.json, pseudo.ts, getMessages
   deploy-art/                 → xorshift generator and grid builder
+  site/                       → Site URL and the llms.txt builder
 sanity/
   schemaTypes/                → Document and object types
   seed.ts

@@ -34,6 +34,10 @@
   "caseStudy.result": "Result",
   "caseStudy.backToWork": "Back to selected work",
 
+  "notFound.title": "This page doesn’t exist",
+  "notFound.body": "The link may be old, or the address mistyped.",
+  "notFound.home": "Go to the homepage",
+
   "lab.title": "Lab",
   "lab.slider.title": "Design to live",
   "lab.slider.description": "Drag to go from the static comp to the shipped component. The form is a demo and sends nothing.",

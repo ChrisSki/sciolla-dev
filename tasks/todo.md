@@ -362,9 +362,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** The site basics from the spec.
 
 **Acceptance criteria:**
-- [ ] `generateMetadata` on the homepage and case study page sets title, description and Open Graph from the `seo` entries.
-- [ ] `not-found.tsx` shows a short message and a link home. `app/icon.svg` exists.
-- [ ] `sitemap.xml` lists `/` and the case study pages. `robots.txt` disallows `/api/`. `llms.txt` lists the pages and summaries from the CMS.
+- [x] `generateMetadata` on the homepage and case study page sets title, description and Open Graph from the `seo` entries.
+- [x] `not-found.tsx` shows a short message and a link home. `app/icon.svg` exists.
+- [x] `sitemap.xml` lists `/` and the case study pages. `robots.txt` disallows `/api/`. `llms.txt` lists the pages and summaries from the CMS.
 
 **Verification:** end-to-end: unknown path returns 404 with the page, and sitemap, robots and llms.txt are served with the right content.
 

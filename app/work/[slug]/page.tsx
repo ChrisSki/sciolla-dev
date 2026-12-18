@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyContents } from "@/components/CaseStudyContents/CaseStudyContents";
@@ -16,6 +17,30 @@ import styles from "./page.module.css";
 export async function generateStaticParams() {
   const slugs = await getCaseStudySlugs();
   return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const [settings, page] = await Promise.all([
+    getSiteSettings(),
+    getCaseStudyPage(slug),
+  ]);
+  if (!page) return {};
+  const url = `/work/${page.slug}`;
+  return {
+    title: page.seo.title,
+    description: page.seo.description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      siteName: settings.name,
+      title: page.seo.title,
+      description: page.seo.description,
+    },
+  };
 }
 
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
