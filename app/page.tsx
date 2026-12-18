@@ -1,6 +1,7 @@
 import { About } from "@/components/About/About";
 import { BuildLog } from "@/components/BuildLog/BuildLog";
 import { Hero } from "@/components/Hero/Hero";
+import { Lab } from "@/components/Lab/Lab";
 import { SelectedWork } from "@/components/SelectedWork/SelectedWork";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
@@ -20,6 +21,7 @@ export default async function Home() {
       <main id="top" className={styles.main}>
         <Hero hero={page.hero} />
         <SelectedWork caseStudies={page.caseStudies} />
+        <Lab intro={page.labIntro} />
         <BuildLog
           intro={page.buildLogIntro}
           entries={buildLog}

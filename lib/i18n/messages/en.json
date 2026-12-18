@@ -26,9 +26,12 @@
 
   "work.title": "Selected work",
 
+  "lab.title": "Lab",
   "lab.sampleData": "sample data",
-  "lab.slider.label": "Comp to live",
+  "lab.slider.title": "Design to live",
+  "lab.slider.description": "Drag to go from the static comp to the shipped component. The form is a demo and sends nothing.",
   "lab.slider.comp": "comp",
+  "lab.slider.to": "to",
   "lab.slider.live": "live",
   "lab.newsletter.title": "Notes on building for the web",
   "lab.newsletter.emailLabel": "Email",

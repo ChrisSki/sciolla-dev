@@ -47,6 +47,7 @@
           "anchor": "localization"
         }
       ],
+      "labIntro": "Small working pieces about how front ends get made. Each one runs on this page.",
       "buildLogIntro": "How this site got built with Claude Code: what I asked for, what I threw out, what I rewrote by hand.",
       "aboutIntro": "Front-end engineer with 12+ years on marketing websites. I build the site and the system behind it: the component library, the content model, localization and the tools editors use, so marketing can launch pages and locales without filing a ticket. Most of my work is in React, Next.js and TypeScript on headless CMSs like Contentful.",
       "experience": [

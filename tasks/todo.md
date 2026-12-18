@@ -252,15 +252,16 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** The Lab section with LabTile, and the slider tile.
 
 **Acceptance criteria:**
+- [x] The section opens with an intro from the CMS (`page.labIntro`).
 - [ ] Lab lays out four tiles, two per row on desktop and stacked on phones (`flex: 1 1 520px`). LabTile frames carry `variant`.
-- [ ] A labelled native range input (0–100, default 50) clips the `aria-hidden` wireframe with `clip-path`, with a 2px split line.
-- [ ] The signup form doesn't submit anywhere and shows no fake success state.
+- [x] A labelled native range input (0–100, default 50) clips the `aria-hidden` wireframe with `clip-path`, with a 2px split line.
+- [x] The signup form doesn't submit anywhere and shows no fake success state.
 
 **Verification:** component test: arrow keys on the slider change the wireframe's clip.
 
 **Dependencies:** Task 8
 
-**Files:** `components/Lab/*`, `components/LabTile/*`, `components/lab/DesignToLive/*`, `app/page.tsx`
+**Files:** `components/Lab/*`, `components/LabTile/*`, `components/DesignToLive/*`, `app/page.tsx`
 
 **Size:** M
 
@@ -276,7 +277,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 **Dependencies:** Tasks 5, 14
 
-**Files:** `components/lab/LocaleStress/*`
+**Files:** `components/LocaleStress/*`
 
 **Size:** S
 
@@ -292,7 +293,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 **Dependencies:** Task 14
 
-**Files:** `components/lab/ComponentChart/*`, `components/lab/ComponentChart/sample-data.ts`
+**Files:** `components/ComponentChart/*`, `components/ComponentChart/sample-data.ts`
 
 **Size:** S
 
@@ -308,7 +309,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 **Dependencies:** Tasks 7, 14
 
-**Files:** `scripts/deploy-info.ts`, `lib/deploy-art/xorshift.ts`, `lib/deploy-art/grid.test.ts`, `components/lab/DeployArt/*`, `package.json`
+**Files:** `scripts/deploy-info.ts`, `lib/deploy-art/xorshift.ts`, `lib/deploy-art/grid.test.ts`, `components/DeployArt/*`, `package.json`
 
 **Size:** M
 

@@ -29,7 +29,7 @@
 
 .body {
   margin: 0;
-  max-inline-size: 680px;
+  max-inline-size: 65ch;
   font: 400 0.9375rem / 1.6 var(--font-sans);
   color: var(--color-body);
 }
