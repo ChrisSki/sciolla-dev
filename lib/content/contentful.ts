@@ -51,6 +51,14 @@ function optionalText(fields: Fields, key: string): string | null {
   return typeof value === "string" ? value : null;
 }
 
+function strings(fields: Fields, key: string): string[] {
+  const value = fields[key];
+  if (!Array.isArray(value) || !value.every((v) => typeof v === "string")) {
+    throw new Error(`Contentful: expected list of strings "${key}"`);
+  }
+  return value;
+}
+
 function num(fields: Fields, key: string): number {
   const value = fields[key];
   if (typeof value !== "number") {
@@ -97,6 +105,7 @@ const toSection = (f: Fields): CaseStudySection => ({
   anchor: text(f, "anchor"),
   body: text(f, "body"),
   diagram: optionalText(f, "diagram") as CaseStudySection["diagram"],
+  result: optionalText(f, "result"),
 });
 
 export async function getSiteSettings(
@@ -167,6 +176,9 @@ export async function getCaseStudyPage(
     slug: text(f, "slug"),
     title: text(f, "title"),
     summary: text(f, "summary"),
+    role: text(f, "role"),
+    dates: text(f, "dates"),
+    stack: strings(f, "stack"),
     seo: toSeo(fieldsOf(f.seo)),
     sections: links(f, "sections").map(toSection),
   };

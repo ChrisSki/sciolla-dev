@@ -1,0 +1,85 @@
+.header {
+  --xray-outline-offset: 8px;
+  --xray-tag-block-start: 12px;
+  --xray-tag-inline-start: auto;
+  --xray-tag-inline-end: 0px;
+
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(3rem, 7vw, 5rem);
+  border-block-end: 1px solid var(--color-line);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  font: var(--type-meta);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.back:hover .arrow {
+  translate: -3px 0;
+}
+
+.title {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  max-inline-size: 16em;
+  font: var(--type-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.summary {
+  margin: 28px 0 0;
+  max-inline-size: 60ch;
+  font: var(--type-body-lg);
+  color: var(--color-body);
+  text-wrap: pretty;
+}
+
+/* Three facts in a row on wide screens; each stacks label over value. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 24px 32px;
+  margin: clamp(2.5rem, 6vw, 3.5rem) 0 0;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--color-line);
+}
+
+.fact {
+  min-inline-size: 0;
+}
+
+.fact dt {
+  font: var(--type-meta);
+  color: var(--color-muted);
+}
+
+.fact dd {
+  margin: 6px 0 0;
+  font: var(--type-body);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}

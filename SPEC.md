@@ -241,7 +241,16 @@ One page, top to bottom. These names are the tags the Components layer shows.
 
 The three case study cards cover Chris's Hootsuite work: design system components in Next.js, content models in Contentful, and localization with Smartling.
 
-**Case study page** (`/work/[slug]`, Stage 1 ships `hootsuite`): the Hootsuite marketing platform as one system. Sections: overview, design system, content model, custom Contentful apps, localization, what's next. Each is written as problem, decisions, tradeoffs and result. Each section can carry a redrawn SVG diagram with a title and a text description. Same SiteNav and SiteFooter as the homepage.
+**Case study page** (`/work/[slug]`, Stage 1 ships `hootsuite`): the Hootsuite marketing platform as one system. Sections: overview, design system, content model, custom Contentful apps, localization, what's next. Each is written as problem, decisions, tradeoffs and result. Same SiteNav (its links point back to the homepage sections) and SiteFooter as the homepage. Components, top to bottom:
+
+| Component | Contents |
+|---|---|
+| CaseStudyHeader | Link back to Selected work, the title as the page's h1, the summary, and a facts list: role, dates, stack. From the CMS. |
+| CaseStudyContents | List of the section headings, linking to each section. A sticky rail beside the text on wide screens, inline under the header on phones. Highlights the section in view with CSS only (`scroll-target-group`, `:target-current`); browsers without it show a plain list. No JavaScript, so no `aria-current` for now (decided 2026-12-18). |
+| CaseStudySection | Heading with an `id` from `anchor`, body paragraphs, an optional diagram, and an optional result line. A paragraph that starts with `[Chris:` shows as a visibly unfinished note. |
+| CaseStudyDiagram | A redrawn black-and-white SVG in a figure: the title as a visible caption, `role="img"` with `<title>` and `<desc>`. Wider than the text column on wide screens. |
+
+The page ends with a link back to Selected work. No stats band, pull quote, code excerpt or prev/next links: the CV has nothing to fill them that the sections don't already say, and Hootsuite code is private.
 
 **404 page:** a short message and a link home.
 
@@ -324,13 +333,13 @@ Documents are what editors create and publish. Objects live inside a document; a
 |---|---|---|
 | siteSettings | document (singleton) | name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline (all string) |
 | page | document | slug (unique), seo (seo), hero (pageHero), caseStudies (array of caseStudy), labIntro (text), buildLogIntro (text), aboutIntro (text), experience (array of experience) |
-| caseStudyPage | document | slug (unique), title (string), summary (text), seo (seo), sections (array of caseStudySection) |
+| caseStudyPage | document | slug (unique), title (string), summary (text), role (string), dates (string), stack (array of string), seo (seo), sections (array of caseStudySection) |
 | buildLogEntry | document | date (date, optional: shows [DATE] until set), title (string), body (text), madeWith (string from a list: Claude Code, Claude Code + hand edits, Hand written) |
 | seo | object | title (string, max 70), description (text, 50–170) |
 | pageHero | object | headline (string), intro (text) |
 | caseStudy | object | company, year, title (string), result (text), illustration (string from a list: components, contentModel, locales), anchor (slug of its section on the case study page) |
 | experience | object | name, role, years (string), body (text) |
-| caseStudySection | object | heading (string), anchor (slug), body (text, paragraphs split by blank lines), diagram (string from a list: system, designSystem, contentModel, contentfulApps, localization; optional) |
+| caseStudySection | object | heading (string), anchor (slug), body (text, paragraphs split by blank lines), diagram (string from a list: system, designSystem, contentModel, contentfulApps, localization; optional), result (text, one sentence from the CV; optional) |
 
 Order comes from array position. `lib/content/types.ts` mirrors this table: Phase 5 removes the `order` fields that the Contentful model needed.
 

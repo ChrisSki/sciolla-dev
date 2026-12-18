@@ -77,12 +77,17 @@ export type CaseStudySection = {
   /** Paragraphs separated by blank lines. */
   body: string;
   diagram: CaseStudyDiagram | null;
+  /** One-sentence outcome from the CV, shown under the body. */
+  result: string | null;
 };
 
 export type CaseStudyPage = {
   slug: string;
   title: string;
   summary: string;
+  role: string;
+  dates: string;
+  stack: string[];
   seo: Seo;
   sections: CaseStudySection[];
 };

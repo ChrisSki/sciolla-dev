@@ -26,6 +26,14 @@
 
   "work.title": "Selected work",
 
+  "caseStudy.back": "Selected work",
+  "caseStudy.role": "Role",
+  "caseStudy.dates": "Dates",
+  "caseStudy.stack": "Stack",
+  "caseStudy.contents": "Contents",
+  "caseStudy.result": "Result",
+  "caseStudy.backToWork": "Back to selected work",
+
   "lab.title": "Lab",
   "lab.slider.title": "Design to live",
   "lab.slider.description": "Drag to go from the static comp to the shipped component. The form is a demo and sends nothing.",

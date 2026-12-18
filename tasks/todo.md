@@ -330,9 +330,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Description:** `/work/[slug]` renders a caseStudyPage from the CMS. Stage 1 prerenders `hootsuite`.
 
 **Acceptance criteria:**
-- [ ] `generateStaticParams` returns the CMS slugs. Unknown slugs call `notFound()`.
-- [ ] Sections render a heading with an `id` matching `anchor`, body paragraphs split on blank lines, and `[Chris: …]` placeholders where present.
-- [ ] Same SiteNav and SiteFooter. CV facts only, and no screenshots.
+- [x] `generateStaticParams` returns the CMS slugs. Unknown slugs call `notFound()`.
+- [x] Sections render a heading, with an `id` matching `anchor` on the section so the contents list can track it, body paragraphs split on blank lines, and `[Chris: …]` placeholders where present.
+- [x] Same SiteNav and SiteFooter. CV facts only, and no screenshots.
 
 **Verification:** component test for paragraph splitting. End-to-end: each case study anchor from the fixtures (`/work/hootsuite#<anchor>`) lands on its section. Clicking a homepage card through to its section is checked in Task 26, once Phases 3 and 4 are both merged.
 

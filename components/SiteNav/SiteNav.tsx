@@ -10,17 +10,29 @@ const LINKS: { href: string; label: MessageId }[] = [
   { href: "#contact", label: "nav.contact" },
 ];
 
-export function SiteNav({ name }: { name: string }) {
+/**
+ * The site's main nav. On the homepage its links are in-page (#work), which
+ * keeps ?xray= in the address. Elsewhere, pass onHomepage={false} so the links
+ * go back to the homepage's sections (/#work).
+ */
+export function SiteNav({
+  name,
+  onHomepage = true,
+}: {
+  name: string;
+  onHomepage?: boolean;
+}) {
+  const base = onHomepage ? "" : "/";
   return (
     <XrayFrame name="SiteNav" as="header" className={styles.header}>
       <nav className={styles.nav} aria-label={t(uiLocale, "nav.label")}>
-        <a href="#top" className={styles.name}>
+        <a href={onHomepage ? "#top" : "/"} className={styles.name}>
           {name}
         </a>
         <ul className={styles.links}>
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className={styles.link}>
+              <a href={`${base}${link.href}`} className={styles.link}>
                 {t(uiLocale, link.label)}
               </a>
             </li>
