@@ -24,6 +24,8 @@
   "xray.content.headlineLabel": "Headline (preview only, not saved)",
   "xray.locale.tag": "locale: en-XA (pseudo) · +40% length",
 
+  "work.title": "Selected work",
+
   "lab.sampleData": "sample data",
   "lab.slider.label": "Comp to live",
   "lab.slider.comp": "comp",

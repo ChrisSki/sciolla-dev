@@ -208,8 +208,8 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 ### Checkpoint 2: X-ray end to end
 - [x] All checks pass, including end-to-end.
 - [x] The homepage is still static in `next build` output.
-- [ ] Chris tries every layer in dev.
-- [ ] Open the Phase 2 PR from `feat/stage-1-phase-2` for Chris to review and merge.
+- [x] Chris tries every layer in dev.
+- [x] Open the Phase 2 PR from `feat/stage-1-phase-2` for Chris to review and merge.
 
 ---
 
@@ -219,9 +219,9 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Description:** The Selected work section with three CaseStudyCards from the CMS, each with a drawn illustration and a link to its case study section.
 
 **Acceptance criteria:**
-- [ ] Three cards in a wrapping row (`flex: 1 1 320px`), each with a 200px illustration panel, meta line, title and result.
-- [ ] The illustrations (components, contentModel, locales) are inline SVGs with `aria-hidden="true"`.
-- [ ] Each card links to `/work/hootsuite#<anchor>` and is wrapped in XrayFrame.
+- [x] Three cards in a wrapping row (`flex: 1 1 320px`), each with a 200px illustration panel, meta line, title and result.
+- [x] The illustrations (components, contentModel, locales) are inline SVGs with `aria-hidden="true"`.
+- [x] Each card links to `/work/hootsuite#<anchor>` and is wrapped in XrayFrame.
 
 **Verification:** component test: three cards render as links with the right hrefs.
 

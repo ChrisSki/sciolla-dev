@@ -1,0 +1,23 @@
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+  border-block-start: 1px solid var(--color-line);
+}
+
+.title {
+  margin: 0 0 48px;
+  font: var(--type-h2);
+  letter-spacing: var(--tracking-h2);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Token chip (X-ray Tokens layer): top-left of the section, in its top padding. */
+.spaceChip {
+  inset-block-start: 12px;
+  inset-inline-start: 0;
+}

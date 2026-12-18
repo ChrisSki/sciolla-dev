@@ -1,0 +1,120 @@
+.card {
+  --xray-outline-offset: 4px;
+  --xray-tag-block-start: -11px;
+  --xray-tag-inline-start: 12px;
+  --xray-tag-inline-end: auto;
+
+  flex: 1 1 320px;
+  min-inline-size: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+/* Border color only, so hover never shifts layout. */
+.card:has(.link:hover) {
+  border-color: var(--color-ink);
+}
+
+/* The focus ring goes on the card, since the link's hit area is the card. */
+.card:has(.link:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* The illustration panel. Its radius sits just inside the card's border. */
+.media {
+  display: block;
+  inline-size: 100%;
+  block-size: 200px;
+  padding: 28px;
+  box-sizing: border-box;
+  border-start-start-radius: calc(var(--radius-card) - 1px);
+  border-start-end-radius: calc(var(--radius-card) - 1px);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  overflow: visible;
+}
+
+.header {
+  padding: 24px 24px 0;
+}
+
+.meta {
+  margin: 0 0 8px;
+  font: var(--type-meta);
+  color: var(--color-muted);
+}
+
+.title {
+  margin: 0 0 10px;
+  font: 600 1.3125rem / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.card:has(.link:hover) .link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.result {
+  margin: 0;
+  padding: 0 24px 24px;
+  font: 400 0.9375rem / 1.55 var(--font-sans);
+  color: var(--color-body);
+}
+
+/* Illustration marks. currentColor is color.ink. */
+
+.ink {
+  fill: currentColor;
+}
+
+.stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.dashed {
+  stroke-dasharray: 5 4;
+}
+
+.gray {
+  fill: currentColor;
+  fill-opacity: 0.18;
+}
+
+.rule {
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.sans {
+  fill: currentColor;
+  font: 500 15px var(--font-sans);
+}
+
+/* Field names and locale codes are code and data, so they use monospace. */
+.mono {
+  fill: currentColor;
+  font: 400 12px var(--font-mono);
+}
+
+.inverse {
+  fill: var(--color-paper);
+}

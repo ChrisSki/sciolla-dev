@@ -35,12 +35,6 @@
   inset-inline-start: 0;
 }
 
-/* Centered in the hero's bottom padding, which is space.section. */
-.spaceChip {
-  inset-block-end: calc(var(--space-section) / 2 - 10px);
-  inset-inline-start: 0;
-}
-
 /* Locale layer tag, just below the headline, clear of the type chip above it. */
 .localeTag {
   composes: fadeIn from "../xray/xray.module.css";
