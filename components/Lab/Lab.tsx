@@ -1,4 +1,6 @@
 import { LabTile } from "@/components/LabTile/LabTile";
+import { ComponentChart } from "@/components/ComponentChart/ComponentChart";
+import { sampleData } from "@/components/ComponentChart/sample-data";
 import { DesignToLive } from "@/components/DesignToLive/DesignToLive";
 import { LocaleStress } from "@/components/LocaleStress/LocaleStress";
 import { Section } from "@/components/Section/Section";
@@ -22,6 +24,13 @@ export function Lab({ intro }: { intro: string }) {
           description={t(uiLocale, "lab.locale.description")}
         >
           <LocaleStress />
+        </LabTile>
+        <LabTile
+          variant="chart"
+          title={t(uiLocale, "lab.chart.title")}
+          description={t(uiLocale, "lab.chart.description")}
+        >
+          <ComponentChart data={sampleData} />
         </LabTile>
       </div>
     </Section>

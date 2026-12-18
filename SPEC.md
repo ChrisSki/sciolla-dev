@@ -33,7 +33,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 
 1. **Homepage:** SiteNav, Hero, XrayToggle, Selected work, Lab (all four tiles), Build log, About, SiteFooter.
 2. **X-ray system:** five layers plus All, mirrored in the URL.
-3. **Lab:** design-to-live slider, locale stress test, chart (sample data), deploy art.
+3. **Lab:** design-to-live slider, locale stress test, chart (sample values in Stage 1), deploy art.
 4. **Case study page** at `/work/hootsuite`, linked from each CaseStudyCard to its section.
 5. **Sanity operations:** schema as code with an embedded Studio at `/studio`, seed script, draft preview with Visual Editing, revalidate on publish.
 6. **Site basics:** metadata and Open Graph, sitemap, robots.txt, llms.txt, 404 page, favicon.
@@ -287,7 +287,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 
 ## Lab Pieces
 
-Each tile runs live on the page. Anything not wired to real data carries a visible "sample data" label.
+Each tile runs live on the page.
 
 **Design to live (slider)**
 - A real newsletter signup component sits under a wireframe version of the same layout (gray blocks on a 16px grid).
@@ -303,7 +303,7 @@ Each tile runs live on the page. Anything not wired to real data carries a visib
 
 **This site, visualized (chart)**
 - Bar chart of design system components per month for the last eight months. Latest month black, earlier months gray, value above each bar, month labels below.
-- Stage 1 shows the mockup's sample values with the "sample data" label (Chris's choice). Real data comes from `scripts/component-history.ts` in Stage 2.
+- Stage 1 shows the mockup's sample values, with no visible "sample data" label (Chris's choice). Real data comes from `scripts/component-history.ts` in Stage 2.
 - `role="img"` with a text summary of the values.
 
 **Deploy art (generative)**
@@ -334,7 +334,7 @@ Documents are what editors create and publish. Objects live inside a document; a
 
 Order comes from array position. `lib/content/types.ts` mirrors this table: Phase 5 removes the `order` fields that the Contentful model needed.
 
-**CMS vs message files:** editorial copy (headlines, intros, case studies, log entries, About, footer headline) lives in the CMS. UI chrome (nav labels, X-ray button labels and hints, aria labels, "sample data", Lab demo strings) lives in message files, so the pseudo-locale can be generated from `en` automatically.
+**CMS vs message files:** editorial copy (headlines, intros, case studies, log entries, About, footer headline) lives in the CMS. UI chrome (nav labels, X-ray button labels and hints, aria labels, Lab demo strings) lives in message files, so the pseudo-locale can be generated from `en` automatically.
 
 **Locales:** `en` (default), `de`, `ar`, `en-XA` (pseudo). Only `en` ships as a public site. The others feed the Lab's locale card and the dev-flag pseudo-locale.
 
@@ -377,7 +377,7 @@ Order comes from array position. `lib/content/types.ts` mirrors this table: Phas
 | Placeholder | Where |
 |---|---|
 | `[Chris: …]` notes | Three case study sections: a design system tradeoff, a content modeling decision, and how localization strings flow to translators and back |
-| "sample data" label | Chart tile, until the Stage 2 git-history script exists |
+| Sample chart values | Chart tile, until the Stage 2 git-history script exists |
 | `[DATE]` | Any build log entry without a confirmed date |
 
 ---
@@ -457,7 +457,7 @@ Stage 1 is done when every item below is true and the actual lint, typecheck, bu
 - [ ] All six X-ray buttons work, can be linked by URL, and match the X-ray artboard with All on.
 - [ ] No element is rendered twice to make an overlay, and there are no duplicate IDs.
 - [ ] The homepage is statically prerendered (`○` or partial prerender in `next build` output, not dynamic per request).
-- [ ] All four Lab tiles work, and the chart is labelled "sample data".
+- [ ] All four Lab tiles work.
 - [ ] Deploy art is seeded at build time and identical on server and client.
 - [ ] All copy outside the Lab demos and UI chrome comes from the CMS client, and the site builds with fixtures and no credentials.
 - [ ] Component and end-to-end tests pass.

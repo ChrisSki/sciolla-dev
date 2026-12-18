@@ -27,7 +27,6 @@
   "work.title": "Selected work",
 
   "lab.title": "Lab",
-  "lab.sampleData": "sample data",
   "lab.slider.title": "Design to live",
   "lab.slider.description": "Drag to go from the static comp to the shipped component. The form is a demo and sends nothing.",
   "lab.slider.comp": "comp",
@@ -40,6 +39,9 @@
   "lab.locale.description": "One card, four locales. The layout should hold in all of them.",
   "lab.locale.cardTitle": "Plan your week",
   "lab.locale.cardAction": "Get started",
+  "lab.chart.title": "This site, visualized",
+  "lab.chart.description": "Components in the design system, by month, read from git history.",
+  "lab.chart.summary": "Bar chart of design system components per month: {values}.",
   "lab.deploy.next": "Next deploy",
 
   "about.title": "About",

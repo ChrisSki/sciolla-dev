@@ -283,15 +283,15 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 
 **Size:** S
 
-### Task 16: Chart tile (sample data)
+### Task 16: Chart tile (sample values)
 **Description:** Components-per-month bar chart with the mockup's sample values.
 
 **Acceptance criteria:**
-- [ ] Eight bars: the latest black, earlier ones gray, with values above and month labels below.
-- [ ] A visible "sample data" label.
-- [ ] `role="img"` with a text summary of the values.
+- [x] Eight bars: the latest black, earlier ones gray, with values above and month labels below.
+- [x] No visible "sample data" label (Chris's call, changed from the first plan).
+- [x] `role="img"` with a text summary of the values.
 
-**Verification:** component test: the accessible name includes the summary, and "sample data" is visible.
+**Verification:** component test: the accessible name includes the summary of values.
 
 **Dependencies:** Task 14
 
