@@ -95,3 +95,8 @@ test("llms.txt indexes the pages with their summaries", async ({ request }) => {
     `[${hootsuite.title}](https://sciolla.dev/work/hootsuite): ${hootsuite.summary}`,
   );
 });
+
+test("the publish webhook only accepts POST", async ({ request }) => {
+  const response = await request.get("/api/revalidate");
+  expect(response.status()).toBe(405);
+});
