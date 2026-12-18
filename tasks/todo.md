@@ -117,11 +117,11 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Size:** XS
 
 ### Checkpoint 1: Foundation
-- [ ] All checks pass.
+- [x] All checks pass.
 - [x] Chris approves the fonts.
-- [ ] Chris reviews the fixture copy against the CV.
-- [ ] The Phase 1 PR has a working preview deploy.
-- [ ] Open the Phase 1 PR from `feat/stage-1-phase-1` for Chris to review and merge.
+- [x] Chris reviews the fixture copy against the CV.
+- [x] The Phase 1 PR has a working preview deploy.
+- [x] Open the Phase 1 PR from `feat/stage-1-phase-1` for Chris to review and merge.
 
 ---
 
@@ -319,8 +319,8 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 - [x] All checks pass.
 - [x] End-to-end: the whole page works by keyboard alone.
 - [x] Lighthouse mobile on a production build: performance 95+, accessibility 100.
-- [ ] Chris compares the page against all three artboards.
-- [ ] Open the Phase 3 PR from `feat/stage-1-phase-3` for Chris to review and merge.
+- [x] Chris compares the page against all three artboards.
+- [x] Open the Phase 3 PR from `feat/stage-1-phase-3` for Chris to review and merge.
 
 ---
 
