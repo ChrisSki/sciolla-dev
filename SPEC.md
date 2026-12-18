@@ -27,7 +27,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 - As a hiring manager, I can send a colleague a link like `/?xray=components` that opens with that layer on.
 - As a hiring manager, I can open the Hootsuite case study and read the problem, decisions, tradeoffs and results.
 - As a visitor using a keyboard, a screen reader or a phone, I can use everything on the page.
-- As Chris, I can publish in Contentful and see the live site update, and preview drafts before publishing.
+- As Chris, I can publish in Sanity Studio and see the live site update, and preview drafts on the page before publishing.
 
 ### Stage 1 scope
 
@@ -35,7 +35,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 2. **X-ray system:** five layers plus All, mirrored in the URL.
 3. **Lab:** design-to-live slider, locale stress test, chart (sample data), deploy art.
 4. **Case study page** at `/work/hootsuite`, linked from each CaseStudyCard to its section.
-5. **Contentful operations:** content model as scripted migrations, seed script, draft preview, revalidate on publish.
+5. **Sanity operations:** schema as code with an embedded Studio at `/studio`, seed script, draft preview with Visual Editing, revalidate on publish.
 6. **Site basics:** metadata and Open Graph, sitemap, robots.txt, llms.txt, 404 page, favicon.
 7. **Launch:** live on Vercel at sciolla.dev, with chris@sciolla.dev forwarding to Chris's inbox.
 
@@ -48,7 +48,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 | Framework | Next.js 16.5.2, App Router, `cacheComponents: true` and `partialPrefetching: true` (already set in `next.config.ts`) |
 | UI | React 19.3, TypeScript 5 (strict) |
 | Styling | CSS Modules plus global CSS custom properties for tokens. |
-| CMS | Contentful (space "Personal Site") behind a small typed client, with local JSON fixtures in the same shape |
+| CMS | Sanity (embedded Studio at `/studio`, `next-sanity`, GROQ) behind a small typed client, with local JSON fixtures in the same shape. Chosen over Contentful on 2026-12-18; see [SPEC-sanity.md](SPEC-sanity.md). |
 | i18n | Message files keyed by ID plus a pseudo-locale generator. No i18n library unless a need appears (ask first). |
 | Fonts | Schibsted Grotesk for all text, and IBM Plex Mono for code and data only. Picked with the Impeccable skill on 2026-12-17 (pairing A on the design canvas) and self-hosted through `next/font`. The type token sizes stay as specified. |
 | Unit and component tests | Vitest, Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), jsdom |
@@ -62,6 +62,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 - `'use cache'` plus `cacheTag()` replaces `unstable_cache`.
 - Request-time reads (`searchParams`, `cookies`, `draftMode`) make a route dynamic under Cache Components. Keep them out of the homepage's static shell.
 - Middleware is `proxy.ts`. It isn't needed in Stage 1.
+- Route segment `dynamic`, `dynamicParams`, `revalidate` and `fetchCache` are removed under Cache Components. Sanity's examples that export `dynamic` need adapting.
 
 ---
 
@@ -83,8 +84,7 @@ Typecheck: npm run typecheck              # tsc --noEmit
 Test:      npm test                       # vitest run
 Test watch: npm run test:watch            # vitest
 E2E:       npm run test:e2e               # playwright test (builds and starts the app)
-CMS model: npm run cms:migrate -- 001-content-model
-CMS seed:  npm run cms:seed               # fills an empty space with fixture content and publishes it
+CMS seed:  npm run cms:seed               # fills an empty dataset with fixture content, published
 ```
 
 "Done" for any task means `npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e` pass, with the real output reported.
@@ -103,9 +103,10 @@ app/
   not-found.tsx               → 404 page
   sitemap.ts, robots.ts       → sitemap.xml, robots.txt
   llms.txt/route.ts           → llms.txt built from CMS content
-  api/revalidate/route.ts     → Contentful publish webhook
-  api/draft/route.ts          → Enables Draft Mode
-  api/draft/disable/route.ts  → Exits Draft Mode
+  studio/[[...tool]]/page.tsx → Embedded Sanity Studio
+  api/revalidate/route.ts     → Sanity publish webhook
+  api/draft-mode/enable/route.ts  → Enables Draft Mode (next-sanity)
+  api/draft-mode/disable/route.ts → Exits Draft Mode
   icon.svg                    → Favicon
   tokens.css                  → Every design token as a CSS custom property
 components/
@@ -114,12 +115,13 @@ components/
   <Name>/<Name>.test.tsx      → Component tests next to the component
   xray/                       → XrayProvider, XrayFrame, XrayToggle, token chips
 lib/
-  content/                    → Typed Contentful client, types, fixtures.json
+  content/                    → Typed Sanity client, GROQ queries, types, fixtures.json
   i18n/                       → messages/{en,de,ar}.json, pseudo.ts, getMessages
   deploy-art/                 → xorshift generator and grid builder
-contentful/
-  migrations/001-content-model.ts
+sanity/
+  schemaTypes/                → Document and object types
   seed.ts
+sanity.config.ts              → Studio config: schema, structure, Presentation tool
 scripts/
   deploy-info.ts              → Build-time: current and recent commit hashes → generated JSON
 e2e/                          → Playwright specs
@@ -128,6 +130,8 @@ public/
 ```
 
 Generated files (deploy info JSON) are written at build time and git-ignored.
+
+In Phase 5, `app/` splits into `(site)` and `(studio)` route groups, each with its own root layout, so Studio doesn't get the site's fonts, global CSS or X-ray. The tree above shows routes, not groups.
 
 ---
 
@@ -139,7 +143,7 @@ Load the matching skill before writing or reviewing code, and follow it:
 
 - **React and Next.js code** (components, hooks, pages, layouts, data fetching, rendering, bundle size): the `vercel-react-best-practices` skill (`.agents/skills/vercel-react-best-practices`).
 - **HTML, CSS and browser-side code** (markup, styling, layout, browser APIs, accessibility, forms, motion, images, Core Web Vitals): the `modern-web-guidance` skill.
-- **Server-only code** (build scripts, route handlers, Contentful migrations and seed): no extra skill. Follow the bundled Next.js docs and the Contentful docs.
+- **Server-only code** (build scripts, route handlers, Sanity schema, queries and seed): no extra skill. Follow the bundled Next.js docs, the installed `next-sanity` docs and Sanity's docs.
 - **Design quality** for any UI work: the Impeccable skill's craft rules. Where they conflict with the mockup, Impeccable wins. This includes themed browser surfaces (text selection, focus ring, caret), `text-wrap: balance` on headings and `text-wrap: pretty` on body copy.
 - **Next.js APIs:** the bundled docs in `node_modules/next/dist/docs/` still decide how an API works in this version. If a skill's advice conflicts with them, the bundled docs win, and the conflict gets flagged to Chris.
 
@@ -150,7 +154,7 @@ Match what `create-next-app` set up: double quotes, semicolons, 2-space indent, 
 - Components: PascalCase folder and file. The `name` passed to XrayFrame is the component's exact name, so the overlay and the code always agree.
 - CSS: CSS Modules, camelCase class names. Every value comes from a token custom property. Use logical properties (`margin-inline`, `padding-inline`, `inset-inline-start`), never `left`/`right` for layout.
 - Server Components by default. `"use client"` only on the leaves that need state or events: XrayProvider, XrayToggle, Lab tiles, the editable headline.
-- Content is fetched in Server Components through `lib/content`. Components receive plain typed props, never Contentful SDK objects.
+- Content is fetched in Server Components through `lib/content`. Components receive plain typed props, never Sanity documents or client objects.
 
 ```tsx
 // components/Hero/Hero.tsx
@@ -260,7 +264,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 |---|---|
 | Components | A 2px dashed blue outline on each component's root, plus a small blue tag with its name, such as `<Hero />` or `<LabTile variant="chart" />`. |
 | Tokens | Orange chips next to the hero headline (type token) and section edges (spacing token). A row of color swatches with token names inside XrayToggle. |
-| Content | A teal panel inside XrayToggle showing the hero's CMS entry: content type, field names and types, and an editable headline field. Typing updates the headline on the page. Local preview state only; it never writes to the CMS. |
+| Content | A teal panel inside XrayToggle showing the hero's CMS entry: schema type, field names and types (Sanity's `string`, `text`), and an editable headline field. Typing updates the headline on the page. Local preview state only; it never writes to the CMS. |
 | Locale | The hero headline switches to the en-XA pseudo-locale, with a purple tag explaining it. |
 | All | Every layer at once. |
 
@@ -314,17 +318,21 @@ Each tile runs live on the page. Anything not wired to real data carries a visib
 
 All copy except the Lab's fixed demo strings and UI chrome comes from the CMS. The Content layer shows these same types and field names, so keep them in sync.
 
-| Content type | Fields |
-|---|---|
-| siteSettings | name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline (all short text) |
-| seo | title (short text, max 70), description (long text, 50–170) |
-| page | slug (unique), seo (link), hero (link to pageHero), caseStudies (links), labIntro (long text), buildLogIntro (long text), aboutIntro (long text), experience (links) |
-| pageHero | headline (short text), intro (long text) |
-| caseStudy | company, year, title (short text), result (long text), illustration (enum: components, contentModel, locales), order (number), anchor (slug of its section on the case study page) |
-| experience | name, role, years (short text), body (long text), order (number) |
-| buildLogEntry | date (date, optional: shows [DATE] until set), title (short text), body (long text), madeWith (enum: Claude Code, Claude Code + hand edits, Hand written) |
-| caseStudyPage | slug (unique), title (short text), summary (long text), seo (link), sections (links to caseStudySection) |
-| caseStudySection | heading (short text), anchor (slug), body (long text, paragraphs split by blank lines), diagram (enum: system, designSystem, contentModel, contentfulApps, localization; optional) |
+Documents are what editors create and publish. Objects live inside a document; an array of objects keeps the order editors drag them into.
+
+| Schema type | Kind | Fields |
+|---|---|---|
+| siteSettings | document (singleton) | name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline (all string) |
+| page | document | slug (unique), seo (seo), hero (pageHero), caseStudies (array of caseStudy), labIntro (text), buildLogIntro (text), aboutIntro (text), experience (array of experience) |
+| caseStudyPage | document | slug (unique), title (string), summary (text), seo (seo), sections (array of caseStudySection) |
+| buildLogEntry | document | date (date, optional: shows [DATE] until set), title (string), body (text), madeWith (string from a list: Claude Code, Claude Code + hand edits, Hand written) |
+| seo | object | title (string, max 70), description (text, 50–170) |
+| pageHero | object | headline (string), intro (text) |
+| caseStudy | object | company, year, title (string), result (text), illustration (string from a list: components, contentModel, locales), anchor (slug of its section on the case study page) |
+| experience | object | name, role, years (string), body (text) |
+| caseStudySection | object | heading (string), anchor (slug), body (text, paragraphs split by blank lines), diagram (string from a list: system, designSystem, contentModel, contentfulApps, localization; optional) |
+
+Order comes from array position. `lib/content/types.ts` mirrors this table: Phase 5 removes the `order` fields that the Contentful model needed.
 
 **CMS vs message files:** editorial copy (headlines, intros, case studies, log entries, About, footer headline) lives in the CMS. UI chrome (nav labels, X-ray button labels and hints, aria labels, "sample data", Lab demo strings) lives in message files, so the pseudo-locale can be generated from `en` automatically.
 
@@ -334,13 +342,14 @@ All copy except the Lab's fixed demo strings and UI chrome comes from the CMS. T
 
 ## CMS Operations
 
-- **Model as code:** `contentful/migrations/001-content-model.ts`, run with `npm run cms:migrate -- 001-content-model`. Later changes are new numbered migrations.
-- **Seed:** `npm run cms:seed` fills an empty space from `lib/content/fixtures.json` and publishes it. This includes the launch build log entries.
-- **Fixtures:** without Contentful credentials the site reads `lib/content/fixtures.json`, in the same shape, so it builds and tests offline. Tests always use fixtures. `CONTENT_SOURCE` overrides the choice: `fixtures` always reads fixtures (tests, and local work before the space is seeded), and `contentful` always reads Contentful and fails the build if credentials are missing (Vercel production, from launch).
+- **Model as code:** schema types in `sanity/schemaTypes/`, registered in `sanity.config.ts`, with the validations from the content model. Studio is embedded at `/studio`, disallowed in `robots.txt` and marked `noindex`. Later content changes use `sanity migration`.
+- **Seed:** `npm run cms:seed` writes `lib/content/fixtures.json` into an empty dataset in one transaction, with fixed document IDs, as published documents. It refuses to run on a non-empty dataset. This includes the launch build log entries.
+- **Fixtures:** without a Sanity project ID the site reads `lib/content/fixtures.json`, in the same shape, so it builds and tests offline. Tests always use fixtures. `CONTENT_SOURCE` overrides the choice: `fixtures` always reads fixtures (tests, and local work before the dataset is seeded), and `sanity` always reads Sanity and fails the build if the project ID or dataset is missing (Vercel production, from launch).
+- **Reads:** GROQ queries through `@sanity/client`, with projections that return the plain types in `lib/content/types.ts`. Published reads use the CDN and need no token: the dataset is public, like the site.
 - **Caching:** every CMS read runs in a `'use cache'` function tagged with one content tag (`content`).
-- **Revalidate on publish:** a Contentful webhook on publish and unpublish calls `POST /api/revalidate` with an `x-revalidate-secret` header. A matching secret calls `revalidateTag("content", { expire: 0 })`, so the next visit gets published content, not a stale copy. A wrong or missing secret returns 401 and revalidates nothing. The comparison is constant-time.
-- **Draft preview:** Contentful's preview URL opens `/api/draft?secret=…&path=/…`. A matching secret enables Draft Mode and redirects to `path`, which must be a relative path on this site (no open redirects). In Draft Mode, reads go to the Preview API and bypass the cache. A banner shows while preview is on, with an exit link.
-- **Secrets** (Vercel environment variables only, never in git): `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ACCESS_TOKEN`, `CONTENTFUL_PREVIEW_TOKEN`, `CONTENTFUL_MANAGEMENT_TOKEN` (migrations and seed only), `CONTENTFUL_PREVIEW_SECRET`, `REVALIDATE_SECRET`. Commit a `.env.example` with names only.
+- **Revalidate on publish:** a GROQ-powered Sanity webhook on publish and unpublish calls `POST /api/revalidate`. `parseBody` from `next-sanity/webhook` checks its signature against `SANITY_REVALIDATE_SECRET`. A valid signature calls `revalidateTag("content", { expire: 0 })`, so the next visit gets published content, not a stale copy. An invalid or missing signature returns 401 and revalidates nothing.
+- **Draft preview:** the Presentation tool in Studio shows the site in an iframe and opens `/api/draft-mode/enable`, built with `defineEnableDraftMode` from `next-sanity/draft-mode`, which checks the request against Studio's preview secret using a Viewer token. It must only redirect within this site: if the library doesn't guarantee that, the route adds the check. In Draft Mode, reads use the `drafts` perspective with stega encoding, and `<VisualEditing />` adds click-to-edit overlays. Both it and the draft banner (with an exit link to `/api/draft-mode/disable`) render inside a Suspense boundary, so pages keep their static shell. Stega is off for metadata, static params, `llms.txt` and anything compared as a string.
+- **Secrets and config** (Vercel environment variables only, never in git): `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` (public by design, Studio needs them in the browser), `SANITY_API_READ_TOKEN` (Viewer, for drafts), `SANITY_API_WRITE_TOKEN` (seed only, local), `SANITY_REVALIDATE_SECRET`. Commit a `.env.example` with names only.
 
 ---
 
@@ -386,8 +395,8 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 - Moving the design-to-live slider by keyboard changes how much of the wireframe shows.
 - The deploy art for a given hash is identical across two renders. Next deploy changes the hash shown in the tile and the footer.
 - The pseudo-locale function is deterministic and adds roughly 40% length.
-- The revalidate webhook: a matching secret revalidates; a wrong or missing secret returns 401 and doesn't.
-- The draft route rejects a wrong secret and refuses non-relative redirect paths.
+- The revalidate webhook: a valid signature revalidates; an invalid or missing one returns 401 and doesn't.
+- The draft-mode enable route rejects a request without a valid Studio preview secret, and the disable route exits Draft Mode.
 
 **End-to-end tests** (Playwright, against a production build):
 
@@ -399,11 +408,11 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 - No duplicate IDs with every layer on.
 - A case study card opens its section on `/work/hootsuite`. Case study diagrams have text alternatives.
 - Unknown paths show the 404 page.
-- `sitemap.xml`, `robots.txt` and `llms.txt` are served.
+- `sitemap.xml`, `robots.txt` and `llms.txt` are served, and `robots.txt` disallows `/studio`.
 - The About section lists each role, and the CV link downloads a PDF.
 - The build log shows entries and links to the repo.
 
-**Manual checks** (reported, not automated): Lighthouse mobile scores, visual comparison against the three artboards, translator review of German and Arabic, live publish and preview against the real Contentful space.
+**Manual checks** (reported, not automated): Lighthouse mobile scores, visual comparison against the three artboards, translator review of German and Arabic, live publish and preview against the real Sanity dataset, and that `/studio` doesn't change the homepage's First Load JS.
 
 ---
 
@@ -457,7 +466,7 @@ Stage 1 is done when every item below is true and the actual lint, typecheck, bu
 - [ ] Works from 360px to 1920px, with no horizontal scroll at 390px.
 - [ ] The Hootsuite case study page is live, uses CV facts only, and has no internal screenshots.
 - [ ] The About section and the phone-free CV download work.
-- [ ] Publishing in Contentful updates the live site, and draft preview shows unpublished content.
+- [ ] Publishing in Sanity Studio updates the live site, and draft preview shows unpublished content with click-to-edit overlays.
 - [ ] Sitemap, robots.txt, llms.txt, Open Graph tags, favicon and the 404 page are in place.
 - [ ] The site is live at sciolla.dev on Vercel, and mail to chris@sciolla.dev reaches Chris.
 
@@ -467,9 +476,9 @@ Stage 1 is done when every item below is true and the actual lint, typecheck, bu
 
 Stage 2, in this order. Each gets its own `SPEC-<slug>.md` at the repo root when it starts.
 
-1. **Interactive data explainer** on public FAA or aviation data: scroll-driven or explorable, keyboard accessible, data table alternative, reduced motion, text and settings in Contentful. Deferred because the topic isn't chosen: propose two or three and get Chris's pick first.
+1. **Interactive data explainer** on public FAA or aviation data: scroll-driven or explorable, keyboard accessible, data table alternative, reduced motion, text and settings in Sanity. Deferred because the topic isn't chosen: propose two or three and get Chris's pick first.
 2. **Generative piece tied to the design system**, such as Open Graph images drawn from the tokens. Deferred: not needed to apply.
-3. **Contentful editor tool**, such as a validation that blocks broken publishes, written up in the build log. Deferred: Stage 1 CMS ops come first.
+3. **Sanity Studio editor tool**, such as a custom input or a validation that blocks broken publishes, written up in the build log. Deferred: Stage 1 CMS ops come first.
 4. **Real chart data** from `scripts/component-history.ts`. Deferred: needs enough component history to be meaningful.
 5. **Second public locale.** Only if Chris wants it.
 6. **Polish:** view transitions, refined motion, dark mode if it fits, a final accessibility and performance audit.
@@ -489,6 +498,6 @@ None for Stage 1. Stage 2's chart script will need full git history on Vercel; d
 
 - **Translation review:** Chris has the German and Arabic strings checked by a translator before launch.
 - **Hero copy:** the mockup's headline and intro are used as-is for now.
-- **Build log entries:** the agent writes the launch entries during Stage 1, in the fixtures, and the seed publishes them. Each entry describes real Stage 1 work, and its date comes from the commits that did that work. Chris writes entries himself in Contentful after Stage 1.
+- **Build log entries:** the agent writes the launch entries during Stage 1, in the fixtures, and the seed publishes them. Each entry describes real Stage 1 work, and its date comes from the commits that did that work. Chris writes entries himself in Sanity Studio after Stage 1.
 - **Next deploy history:** the button cycles through the last 5 commit hashes.
-- **Contentful space:** the "Personal Site" space exists and is empty, so migration 001 and the seed can run against it.
+- **Sanity project:** Chris creates the project and an empty public `production` dataset before Phase 5, so the seed can run against it. (Replaces the earlier Contentful space, 2026-12-18.)
