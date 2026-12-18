@@ -316,9 +316,9 @@ _Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentf
 **Size:** M
 
 ### Checkpoint 3: Homepage complete
-- [ ] All checks pass.
-- [ ] End-to-end: the whole page works by keyboard alone.
-- [ ] Lighthouse mobile on a production build: performance 95+, accessibility 100.
+- [x] All checks pass.
+- [x] End-to-end: the whole page works by keyboard alone.
+- [x] Lighthouse mobile on a production build: performance 95+, accessibility 100.
 - [ ] Chris compares the page against all three artboards.
 - [ ] Open the Phase 3 PR from `feat/stage-1-phase-3` for Chris to review and merge.
 
