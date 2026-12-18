@@ -74,13 +74,14 @@ test("sitemap.xml lists the homepage and each case study", async ({ request }) =
   }
 });
 
-test("robots.txt keeps crawlers out of /api/ and points to the sitemap", async ({
+test("robots.txt keeps crawlers out of /api/ and /studio and points to the sitemap", async ({
   request,
 }) => {
   const response = await request.get("/robots.txt");
   expect(response.ok()).toBe(true);
   const text = await response.text();
   expect(text).toContain("Disallow: /api/");
+  expect(text).toContain("Disallow: /studio");
   expect(text).toContain("Sitemap: https://sciolla.dev/sitemap.xml");
 });
 

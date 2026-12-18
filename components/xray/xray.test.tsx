@@ -164,20 +164,20 @@ test("with Tokens on, the token chips and every color swatch show; with it off, 
   expect(screen.queryByRole("list", { name: "Color tokens" })).toBeNull();
 });
 
-test("with Content on, the hero's CMS entry shows its content type and fields", async () => {
+test("with Content on, the hero's CMS entry shows its schema type and fields", async () => {
   const user = userEvent.setup();
   renderPage();
 
   await user.click(screen.getByRole("button", { name: "Content" }));
 
-  expect(screen.getByText("content type: pageHero")).toBeInTheDocument();
+  expect(screen.getByText("schema type: pageHero")).toBeInTheDocument();
   expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
     "headline",
     "intro",
   ]);
   expect(screen.getAllByRole("definition").map((type) => type.textContent)).toEqual([
-    "Short text",
-    "Long text",
+    "string",
+    "text",
   ]);
 });
 

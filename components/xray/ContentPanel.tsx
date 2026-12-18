@@ -4,10 +4,10 @@ import { t, uiLocale } from "@/lib/i18n";
 import { isLayerOn, useXray } from "./XrayProvider";
 import styles from "./ContentPanel.module.css";
 
-/** The pageHero content type's fields, as the CMS defines them. */
+/** The pageHero schema type's fields, as sanity/schemaTypes defines them. */
 const FIELDS = [
-  { name: "headline", type: "Short text" },
-  { name: "intro", type: "Long text" },
+  { name: "headline", type: "string" },
+  { name: "intro", type: "text" },
 ] as const;
 
 /**

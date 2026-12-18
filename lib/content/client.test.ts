@@ -18,20 +18,22 @@ const {
 beforeEach(() => {
   draft.isEnabled = false;
   vi.unstubAllEnvs();
-  vi.stubEnv("CONTENTFUL_SPACE_ID", "");
-  vi.stubEnv("CONTENTFUL_ACCESS_TOKEN", "");
-  vi.stubEnv("CONTENTFUL_PREVIEW_TOKEN", "");
+  vi.stubEnv("NEXT_PUBLIC_SANITY_PROJECT_ID", "");
+  vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", "");
+  vi.stubEnv("SANITY_API_READ_TOKEN", "");
   vi.stubEnv("CONTENT_SOURCE", "");
 });
 
-describe("without Contentful credentials", () => {
+describe("without Sanity settings", () => {
   test("the homepage reads the fixtures, with cards and roles in order", async () => {
     const page = await getHomePage();
 
     expect(page.hero.headline).toBe(
       "I build interfaces, and the systems behind them.",
     );
-    expect(page.caseStudies.map((c) => c.order)).toEqual([1, 2, 3]);
+    expect(page.caseStudies.map((c) => c.anchor)).toEqual(
+      fixtures.pages[0].caseStudies.map((c) => c.anchor),
+    );
     expect(page.experience.map((e) => e.name)).toEqual([
       "Hootsuite",
       "AviationDNA",
@@ -52,49 +54,53 @@ describe("without Contentful credentials", () => {
 });
 
 describe("choosing the content source", () => {
-  test("with CONTENT_SOURCE=contentful, missing credentials fail loudly", () => {
-    const env = { CONTENT_SOURCE: "contentful" };
+  const sanityEnv = {
+    NEXT_PUBLIC_SANITY_PROJECT_ID: "project",
+    NEXT_PUBLIC_SANITY_DATASET: "production",
+    SANITY_API_READ_TOKEN: "viewer",
+  };
 
-    expect(() => resolveSource(false, env)).toThrow(
-      /CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN/,
+  test("with CONTENT_SOURCE=sanity, a missing project ID and dataset fail loudly", () => {
+    expect(() => resolveSource(false, { CONTENT_SOURCE: "sanity" })).toThrow(
+      /NEXT_PUBLIC_SANITY_PROJECT_ID and NEXT_PUBLIC_SANITY_DATASET/,
     );
   });
 
-  test("published reads use the delivery token and drafts use the preview token", () => {
-    const env = {
-      CONTENTFUL_SPACE_ID: "space",
-      CONTENTFUL_ACCESS_TOKEN: "delivery",
-      CONTENTFUL_PREVIEW_TOKEN: "preview",
-    };
-
-    expect(resolveSource(false, env)).toEqual({
-      kind: "contentful",
-      config: { space: "space", token: "delivery", preview: false },
+  test("published reads need no token, and drafts use the read token", () => {
+    expect(resolveSource(false, sanityEnv)).toEqual({
+      kind: "sanity",
+      config: { projectId: "project", dataset: "production", draft: false },
     });
+    expect(resolveSource(true, sanityEnv)).toEqual({
+      kind: "sanity",
+      config: {
+        projectId: "project",
+        dataset: "production",
+        draft: true,
+        token: "viewer",
+      },
+    });
+  });
+
+  test("CONTENT_SOURCE=fixtures uses fixtures even when Sanity is set up", () => {
+    expect(resolveSource(false, { ...sanityEnv, CONTENT_SOURCE: "fixtures" })).toEqual({
+      kind: "fixtures",
+    });
+  });
+
+  test("draft mode without a read token fails loudly when Sanity is required", () => {
+    const env = { ...sanityEnv, SANITY_API_READ_TOKEN: "", CONTENT_SOURCE: "sanity" };
+
+    expect(() => resolveSource(true, env)).toThrow(/SANITY_API_READ_TOKEN/);
+  });
+
+  test("draft mode without a read token shows published content when Sanity isn't required", () => {
+    const env = { ...sanityEnv, SANITY_API_READ_TOKEN: "" };
+
     expect(resolveSource(true, env)).toEqual({
-      kind: "contentful",
-      config: { space: "space", token: "preview", preview: true },
+      kind: "sanity",
+      config: { projectId: "project", dataset: "production", draft: false },
     });
-  });
-
-  test("CONTENT_SOURCE=fixtures uses fixtures even when credentials exist", () => {
-    const env = {
-      CONTENT_SOURCE: "fixtures",
-      CONTENTFUL_SPACE_ID: "space",
-      CONTENTFUL_ACCESS_TOKEN: "delivery",
-    };
-
-    expect(resolveSource(false, env)).toEqual({ kind: "fixtures" });
-  });
-
-  test("draft mode without a preview token fails loudly when Contentful is required", () => {
-    const env = {
-      CONTENT_SOURCE: "contentful",
-      CONTENTFUL_SPACE_ID: "space",
-      CONTENTFUL_ACCESS_TOKEN: "delivery",
-    };
-
-    expect(() => resolveSource(true, env)).toThrow(/CONTENTFUL_PREVIEW_TOKEN/);
   });
 });
 

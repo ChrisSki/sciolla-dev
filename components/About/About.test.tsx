@@ -5,9 +5,9 @@ import type { Experience } from "@/lib/content/types";
 import { About } from "./About";
 
 const experience: Experience[] = [
-  { name: "Hootsuite", role: "Marketing Engineer", years: "2024–present", body: "Design system.", order: 1 },
-  { name: "AviationDNA", role: "Founder", years: "2025–present", body: "A monorepo.", order: 2 },
-  { name: "Guru", role: "Growth Engineer", years: "2014–2023", body: "Marketing site.", order: 3 },
+  { name: "Hootsuite", role: "Marketing Engineer", years: "2024–present", body: "Design system." },
+  { name: "AviationDNA", role: "Founder", years: "2025–present", body: "A monorepo." },
+  { name: "Guru", role: "Growth Engineer", years: "2014–2023", body: "Marketing site." },
 ];
 
 test("About shows the intro, then each role in the order given, then the CV download", () => {
