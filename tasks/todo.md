@@ -2,7 +2,7 @@
 
 Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
-**Before writing code in any task:** load `vercel-react-best-practices` for React and Next.js code, and `modern-web-guidance` for HTML, CSS and browser-side code. Server-only code follows the bundled Next.js and Contentful docs (see SPEC.md, Coding guidance skills).
+**Before writing code in any task:** load `vercel-react-best-practices` for React and Next.js code, and `modern-web-guidance` for HTML, CSS and browser-side code. Server-only code follows the bundled Next.js docs, the installed `next-sanity` docs and Sanity's docs (see SPEC.md, Coding guidance skills).
 
 **Branches and PRs:** one branch and one PR per phase, `feat/stage-1-phase-<n>`. Each checkpoint ends with the phase's PR. PRs merge with a merge commit, never squash. From Task 6 on, every PR gets a Vercel preview deploy.
 
@@ -65,6 +65,8 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Size:** S
 
 ### Task 4: Typed content client with fixtures
+_Done before the CMS moved to Sanity (2026-12-18). Task 21 replaces its Contentful path._
+
 **Description:** `lib/content` exposes one function per read (`getHomePage()`, `getCaseStudyPage(slug)`, `getSiteSettings()`). It reads Contentful when credentials exist and `fixtures.json` otherwise. Every read is cached with the `content` tag.
 
 **Acceptance criteria:**
@@ -236,7 +238,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 **Acceptance criteria:**
 - [ ] LogEntry shows the date (or `[DATE]`), title, two-line body and a "made with" pill. The section links to the repo.
-- [ ] About shows the intro and one ExperienceItem each for Hootsuite, AviationDNA and Guru, in `order`.
+- [ ] About shows the intro and one ExperienceItem each for Hootsuite, AviationDNA and Guru, in the order `lib/content` returns them.
 - [ ] The CV link points at `/chris-sciolla-cv.pdf` with the `download` attribute.
 
 **Verification:** component tests. End-to-end: the About section lists each role, and the CV link returns a PDF.
@@ -377,61 +379,70 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 
 ---
 
-## Phase 5: Contentful operations
+## Phase 5: Sanity operations
 
-### Task 21: Content model migration and seed
-**Description:** Migration 001 creates every content type. The seed fills the empty space from the fixtures and publishes it.
+Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, the installed `next-sanity` docs, and the Cache Components skill in the next-sanity repo (`skills/sanity-live-cache-components`).
+
+### Task 21: Schema, Studio, Sanity reads and seed
+**Description:** Schema types as code, Studio embedded at `/studio` in its own route group, `lib/content` reading Sanity with GROQ, and a seed that fills the empty dataset from the fixtures. Contentful code and the `contentful` dependency go.
 
 **Acceptance criteria:**
-- [ ] `npm run cms:migrate -- 001-content-model` creates all nine types with the spec's validations (seo title max 70, description 50–170, unique slugs, enums).
-- [ ] `npm run cms:seed` creates and publishes every fixture entry, linked correctly, and refuses to run on a non-empty space.
-- [ ] With credentials in `.env.local`, the dev site renders the same content from Contentful as from fixtures.
+- [ ] `sanity/schemaTypes/` defines the four document types and five object types from the spec, with its validations (seo title max 70, description 50–170, unique slugs, option lists). `siteSettings` is a singleton in Studio's structure.
+- [ ] `app/` is split into `(site)` and `(studio)` route groups. `/studio` renders Studio without the site's fonts, global CSS or X-ray, is marked `noindex`, and `robots.txt` disallows it. No route segment `dynamic` export (removed under Cache Components).
+- [ ] `lib/content` reads Sanity with GROQ projections that return the existing types. `CONTENT_SOURCE` takes `fixtures` or `sanity`; `sanity` without a project ID or dataset throws. `lib/content/contentful.ts` and the `contentful` package are removed.
+- [ ] `order` is removed from `CaseStudy`, `Experience`, the fixtures and `lib/content`; arrays set order.
+- [ ] The X-ray Content panel says `schema type: pageHero` and lists field types `string` and `text`.
+- [ ] `npm run cms:seed` writes every fixture document in one transaction with fixed IDs, published, and refuses to run on a non-empty dataset.
+- [ ] With Sanity values in `.env.local`, the dev site renders the same content from Sanity as from fixtures.
+- [ ] `/` is still `○` in `next build`, and its First Load JS is unchanged by Studio.
 
-**Verification:** run both against the "Personal Site" space (asked first). Manual: compare the homepage with and without credentials.
+**Verification:** unit tests for `resolveSource` with Sanity variables and for the GROQ-to-type mapping on a sample response. Run the seed against the real dataset (asked first). Manual: compare the homepage with and without Sanity values, and open `/studio`.
 
-**Dependencies:** Task 4, plus credentials from Chris
+**Dependencies:** Phases 3 and 4 merged, plus the Sanity project from Chris
 
-**Files:** `contentful/migrations/001-content-model.ts`, `contentful/seed.ts`, `package.json`
+**Files:** `sanity.config.ts`, `sanity/schemaTypes/*`, `sanity/seed.ts`, `app/(site)/*`, `app/(studio)/studio/[[...tool]]/page.tsx`, `lib/content/*`, `components/xray/ContentPanel.tsx`, `lib/i18n/messages/en.json`, `.env.example`, `package.json`
 
-**New dev dependencies:** contentful-migration, contentful-management
+**New dependencies:** next-sanity, sanity, @sanity/client, styled-components (Studio peer)
 
-**Size:** M
+**Size:** L
 
 ### Task 22: Revalidate-on-publish webhook
-**Description:** `POST /api/revalidate` checks the secret and revalidates the `content` tag.
+**Description:** `POST /api/revalidate` checks the Sanity webhook signature and revalidates the `content` tag.
 
 **Acceptance criteria:**
-- [ ] A matching `x-revalidate-secret` calls `revalidateTag("content", { expire: 0 })` and returns 200.
-- [ ] A wrong or missing secret returns 401 and revalidates nothing. The comparison is constant-time.
+- [ ] A valid signature (`parseBody` from `next-sanity/webhook` with `SANITY_REVALIDATE_SECRET`) calls `revalidateTag("content", { expire: 0 })` and returns 200.
+- [ ] An invalid or missing signature returns 401 and revalidates nothing. A missing secret on the server returns 500.
 - [ ] Non-POST methods return 405.
 
-**Verification:** unit tests for matching, wrong and missing secrets, with `revalidateTag` mocked.
+**Verification:** unit tests for valid, invalid and missing signatures, with `revalidateTag` mocked and requests signed with a test secret.
 
-**Dependencies:** Task 4
+**Dependencies:** Task 21
 
-**Files:** `app/api/revalidate/route.ts`, `app/api/revalidate/route.test.ts`, `lib/secrets.ts`
+**Files:** `app/api/revalidate/route.ts`, `app/api/revalidate/route.test.ts`
 
 **Size:** S
 
-### Task 23: Draft preview
-**Description:** Enable and disable Draft Mode. Read the Preview API while it's on, and show a banner.
+### Task 23: Draft preview and Visual Editing
+**Description:** The Presentation tool in Studio previews the site in Draft Mode, with drafts and click-to-edit overlays.
 
 **Acceptance criteria:**
-- [ ] `/api/draft?secret=…&path=/…` with a matching secret enables Draft Mode and redirects to `path`. A non-relative `path` or wrong secret is rejected.
-- [ ] In Draft Mode, content comes from the Preview API, and a banner with an exit link shows.
-- [ ] `/api/draft/disable` turns it off and redirects home.
+- [ ] `/api/draft-mode/enable` uses `defineEnableDraftMode` with a Viewer token. A request without a valid Studio preview secret doesn't enable Draft Mode.
+- [ ] `/api/draft-mode/disable` exits Draft Mode and redirects home.
+- [ ] In Draft Mode, reads use the `drafts` perspective with stega, `<VisualEditing />` shows overlays, and a banner with an exit link shows. Both sit in a Suspense boundary, and `/` stays `○` in `next build`.
+- [ ] Stega is off for metadata, static params and `llms.txt`.
+- [ ] The Presentation tool resolves the homepage and the case study page from their documents.
 
-**Verification:** unit tests for secret and path checks. Manual: an unpublished edit shows in preview and not on the public page.
+**Verification:** unit test for the disable route. Manual: an unpublished edit shows in Presentation and not on the public page, and clicking a headline in preview opens its field in Studio.
 
-**Dependencies:** Tasks 4, 22
+**Dependencies:** Tasks 21, 22
 
-**Files:** `app/api/draft/route.ts`, `app/api/draft/disable/route.ts`, `app/api/draft/route.test.ts`, `components/DraftBanner/*`, `lib/content/client.ts`
+**Files:** `app/api/draft-mode/enable/route.ts`, `app/api/draft-mode/disable/route.ts`, `app/(site)/layout.tsx`, `components/DraftBanner/*`, `lib/content/*`, `sanity.config.ts`
 
 **Size:** M
 
 ### Checkpoint 5: Live CMS
 - [ ] All checks pass.
-- [ ] On the Phase 5 preview deploy, Chris publishes an edit and sees it after revalidation, and a draft shows in Draft Mode only. The Contentful webhook points at that preview URL for the test.
+- [ ] On the Phase 5 preview deploy, Chris publishes an edit in Studio and sees it after revalidation, and a draft shows in Presentation only. The Sanity webhook points at that preview URL for the test, and the preview origin is in the project's CORS origins.
 - [ ] Open the Phase 5 PR from `feat/stage-1-phase-5` for Chris to review and merge.
 
 ---
@@ -444,7 +455,7 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Acceptance criteria:**
 - [ ] Entries cover real Stage 1 milestones, dated from commit dates, and each `madeWith` is accurate.
 - [ ] Chris reviews the entries before they're published.
-- [ ] Entries are in the fixtures and published to Contentful.
+- [ ] Entries are in the fixtures and published to Sanity.
 
 **Verification:** component test still passes. Manual: entries show on the homepage.
 
@@ -455,12 +466,12 @@ Spec: [SPEC.md](../SPEC.md) · Plan: [tasks/plan.md](plan.md)
 **Size:** XS
 
 ### Task 25: Vercel, domain and email
-**Description:** Done with Chris; each step is asked first. The Vercel project already exists (Task 6). Set the production env vars including `CONTENT_SOURCE=contentful`, point sciolla.dev at Vercel through Cloudflare DNS, set up chris@sciolla.dev forwarding, and point the Contentful webhook and preview URL at production.
+**Description:** Done with Chris; each step is asked first. The Vercel project already exists (Task 6). Set the production env vars including `CONTENT_SOURCE=sanity`, point sciolla.dev at Vercel through Cloudflare DNS, set up chris@sciolla.dev forwarding, point the Sanity webhook at production, and add the production origin to the Sanity project's CORS origins (with credentials) and the Presentation tool.
 
 **Acceptance criteria:**
-- [ ] A production deploy at sciolla.dev renders Contentful content. The footer hash matches the deployed commit.
+- [ ] A production deploy at sciolla.dev renders Sanity content. The footer hash matches the deployed commit.
 - [ ] Mail to chris@sciolla.dev reaches Chris.
-- [ ] The Contentful publish webhook and preview URL point at production and work.
+- [ ] The Sanity publish webhook points at production, and Presentation previews production from `/studio`. Both work.
 
 **Verification:** `dig sciolla.dev`, a test email, and a publish/preview round trip on production.
 
