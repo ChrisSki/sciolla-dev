@@ -1,7 +1,7 @@
 import { cacheTag } from "next/cache";
 import { draftMode } from "next/headers";
-import * as contentful from "./contentful";
-import type { ContentfulConfig } from "./contentful";
+import * as sanity from "./sanity";
+import type { ReadOptions, SanityConfig } from "./sanity";
 import fixturesJson from "./fixtures.json";
 import type {
   BuildLogEntry,
@@ -16,42 +16,52 @@ export const CONTENT_TAG = "content";
 
 const fixtures = fixturesJson as ContentFixtures;
 
-type Source =
-  | { kind: "fixtures" }
-  | { kind: "contentful"; config: ContentfulConfig };
+type Source = { kind: "fixtures" } | { kind: "sanity"; config: SanityConfig };
 
 /**
  * CONTENT_SOURCE picks where content comes from:
- * - "fixtures": always fixtures (tests, and local work before the space is seeded).
- * - "contentful": always Contentful; missing credentials throw, so a
- *   misconfigured production deploy can't quietly ship fixture content.
- * - unset: Contentful when credentials exist, fixtures otherwise.
+ * - "fixtures": always fixtures (tests, and local work before the dataset is seeded).
+ * - "sanity": always Sanity; a missing project ID, dataset or (in Draft Mode)
+ *   read token throws, so a misconfigured production deploy can't quietly
+ *   ship fixture content.
+ * - unset: Sanity when the project ID and dataset exist, fixtures otherwise.
  */
 export function resolveSource(
-  preview: boolean,
+  draft: boolean,
   env: Record<string, string | undefined> = process.env,
 ): Source {
-  const tokenName = preview
-    ? "CONTENTFUL_PREVIEW_TOKEN"
-    : "CONTENTFUL_ACCESS_TOKEN";
-  const space = env.CONTENTFUL_SPACE_ID;
-  const token = env[tokenName];
-
   if (env.CONTENT_SOURCE === "fixtures") {
     return { kind: "fixtures" };
   }
-  if (space && token) {
-    return { kind: "contentful", config: { space, token, preview } };
-  }
-  if (env.CONTENT_SOURCE === "contentful") {
-    const missing = [!space && "CONTENTFUL_SPACE_ID", !token && tokenName]
-      .filter(Boolean)
-      .join(" and ");
+  const projectId = env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+  const dataset = env.NEXT_PUBLIC_SANITY_DATASET;
+  const token = env.SANITY_API_READ_TOKEN;
+  const required = env.CONTENT_SOURCE === "sanity";
+
+  const missing = [
+    !projectId && "NEXT_PUBLIC_SANITY_PROJECT_ID",
+    !dataset && "NEXT_PUBLIC_SANITY_DATASET",
+    draft && !token && "SANITY_API_READ_TOKEN",
+  ].filter(Boolean);
+  if (required && missing.length > 0) {
     throw new Error(
-      `CONTENT_SOURCE is "contentful" but ${missing} is not set.`,
+      `CONTENT_SOURCE is "sanity" but ${missing.join(" and ")} is not set.`,
     );
   }
-  return { kind: "fixtures" };
+  if (!projectId || !dataset) {
+    return { kind: "fixtures" };
+  }
+  // Without a read token, Draft Mode falls back to published content.
+  const readDrafts = draft && Boolean(token);
+  return {
+    kind: "sanity",
+    config: {
+      projectId,
+      dataset,
+      draft: readDrafts,
+      ...(readDrafts && { token }),
+    },
+  };
 }
 
 async function currentSource(): Promise<Source> {
@@ -61,51 +71,47 @@ async function currentSource(): Promise<Source> {
   return resolveSource(isEnabled);
 }
 
-const byOrder = <T extends { order: number }>(items: T[]) =>
-  items.toSorted((a, b) => a.order - b.order);
-
-export async function getSiteSettings(): Promise<SiteSettings> {
+export async function getSiteSettings(
+  options?: ReadOptions,
+): Promise<SiteSettings> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = await currentSource();
-  return source.kind === "contentful"
-    ? contentful.getSiteSettings(source.config)
+  return source.kind === "sanity"
+    ? sanity.getSiteSettings(source.config, options)
     : fixtures.siteSettings;
 }
 
-export async function getHomePage(): Promise<Page> {
+export async function getHomePage(options?: ReadOptions): Promise<Page> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = await currentSource();
   const page =
-    source.kind === "contentful"
-      ? await contentful.getPage(source.config, "home")
+    source.kind === "sanity"
+      ? await sanity.getPage(source.config, "home", options)
       : fixtures.pages.find((p) => p.slug === "home");
   if (!page) throw new Error('No page with slug "home"');
-  return {
-    ...page,
-    caseStudies: byOrder(page.caseStudies),
-    experience: byOrder(page.experience),
-  };
+  return page;
 }
 
 export async function getBuildLog(): Promise<BuildLogEntry[]> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = await currentSource();
-  return source.kind === "contentful"
-    ? contentful.getBuildLog(source.config)
+  return source.kind === "sanity"
+    ? sanity.getBuildLog(source.config)
     : fixtures.buildLog;
 }
 
 export async function getCaseStudyPage(
   slug: string,
+  options?: ReadOptions,
 ): Promise<CaseStudyPage | null> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = await currentSource();
-  return source.kind === "contentful"
-    ? contentful.getCaseStudyPage(source.config, slug)
+  return source.kind === "sanity"
+    ? sanity.getCaseStudyPage(source.config, slug, options)
     : (fixtures.caseStudyPages.find((p) => p.slug === slug) ?? null);
 }
 
@@ -114,7 +120,7 @@ export async function getCaseStudySlugs(): Promise<string[]> {
   "use cache";
   cacheTag(CONTENT_TAG);
   const source = resolveSource(false);
-  return source.kind === "contentful"
-    ? contentful.getCaseStudySlugs(source.config)
+  return source.kind === "sanity"
+    ? sanity.getCaseStudySlugs(source.config)
     : fixtures.caseStudyPages.map((p) => p.slug);
 }

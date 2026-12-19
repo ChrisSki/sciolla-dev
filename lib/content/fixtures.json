@@ -25,7 +25,6 @@
           "title": "Design system components in Next.js",
           "result": "275+ React components, themed with tokens and providers so two brand domains run from one codebase.",
           "illustration": "components",
-          "order": 1,
           "anchor": "design-system"
         },
         {
@@ -34,7 +33,6 @@
           "title": "Content models in Contentful",
           "result": "The content model behind the website: 135 content types, with migrations scripted against the Contentful API.",
           "illustration": "contentModel",
-          "order": 2,
           "anchor": "content-model"
         },
         {
@@ -43,7 +41,6 @@
           "title": "Localization with Smartling",
           "result": "A localization system on Smartling that ships the site in 7 locales from one content source.",
           "illustration": "locales",
-          "order": 3,
           "anchor": "localization"
         }
       ],
@@ -55,22 +52,19 @@
           "name": "Hootsuite",
           "role": "Marketing Engineer (contract)",
           "years": "2024–present",
-          "body": "I own the in-house design system and the Contentful content model behind the website, and I built the custom Contentful apps editors use. I also built the localization system on Smartling, implemented the site’s AEO and GEO specs, and am moving the site from the Next.js Pages Router to the App Router.",
-          "order": 1
+          "body": "I own the in-house design system and the Contentful content model behind the website, and I built the custom Contentful apps editors use. I also built the localization system on Smartling, implemented the site’s AEO and GEO specs, and am moving the site from the Next.js Pages Router to the App Router."
         },
         {
           "name": "AviationDNA",
           "role": "Founder and engineer",
           "years": "2025–present",
-          "body": "A TypeScript monorepo of React, Next.js and Astro apps that share one component library and design system, including real-time compliance dashboards built from FAA regulatory data.",
-          "order": 2
+          "body": "A TypeScript monorepo of React, Next.js and Astro apps that share one component library and design system, including real-time compliance dashboards built from FAA regulatory data."
         },
         {
           "name": "Guru",
           "role": "Senior Growth Marketing Engineer",
           "years": "2014–2023",
-          "body": "Built and ran the marketing site, landing pages and blog through Jekyll, Next.js and Astro. Migrated sites from HubSpot, Webflow and WordPress to headless CMSs, and started Guru’s first reusable component library as a founding product engineer.",
-          "order": 3
+          "body": "Built and ran the marketing site, landing pages and blog through Jekyll, Next.js and Astro. Migrated sites from HubSpot, Webflow and WordPress to headless CMSs, and started Guru’s first reusable component library as a founding product engineer."
         }
       ]
     }

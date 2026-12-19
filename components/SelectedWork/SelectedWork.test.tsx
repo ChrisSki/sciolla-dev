@@ -13,7 +13,6 @@ const caseStudies: CaseStudy[] = [
     title: "Design system components in Next.js",
     result: "275+ React components.",
     illustration: "components",
-    order: 1,
     anchor: "design-system",
   },
   {
@@ -22,7 +21,6 @@ const caseStudies: CaseStudy[] = [
     title: "Content models in Contentful",
     result: "135 content types.",
     illustration: "contentModel",
-    order: 2,
     anchor: "content-model",
   },
   {
@@ -31,7 +29,6 @@ const caseStudies: CaseStudy[] = [
     title: "Localization with Smartling",
     result: "7 locales from one content source.",
     illustration: "locales",
-    order: 3,
     anchor: "localization",
   },
 ];

@@ -9,5 +9,8 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules/**", ".next/**", "e2e/**"],
+    // next-sanity imports "next/headers", which plain Node can't resolve.
+    // Bundling it lets tests mock next/headers for it too.
+    server: { deps: { inline: ["next-sanity"] } },
   },
 });

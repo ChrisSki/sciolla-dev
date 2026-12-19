@@ -1,20 +1,17 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { DeployProvider } from "@/components/DeployArt/DeployProvider";
 import { XrayProvider } from "@/components/xray/XrayProvider";
 import { deployHashes } from "@/lib/deploy-art/deploy-info";
-import { SITE_URL } from "@/lib/site/url";
 import { mono, sans } from "./fonts";
 import "./tokens.css";
 import "./globals.css";
 
-// Pages set their own title, description and Open Graph from the CMS seo
-// entries. This is the base for their URLs and the fallback title (404).
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "Chris Sciolla",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * The site's <html> and <body>: fonts, tokens, global CSS and providers.
+ * Shared by the (site) root layout and global-not-found.tsx, which renders
+ * without any layout. Studio's root layout doesn't use it.
+ */
+export function SiteDocument({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>

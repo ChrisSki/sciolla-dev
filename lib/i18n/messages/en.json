@@ -20,7 +20,7 @@
   "xray.announce.off": "X-ray off",
   "xray.tokens.swatchesLabel": "Color tokens",
   "xray.content.entry": "CMS entry · hero",
-  "xray.content.type": "content type: pageHero",
+  "xray.content.type": "schema type: pageHero",
   "xray.content.headlineLabel": "Headline (preview only, not saved)",
   "xray.locale.tag": "locale: en-XA (pseudo) · +40% length",
 
@@ -34,6 +34,9 @@
   "caseStudy.result": "Result",
   "caseStudy.backToWork": "Back to selected work",
 
+  "draft.label": "Draft preview",
+  "draft.body": "You’re seeing unpublished changes.",
+  "draft.exit": "Exit preview",
   "notFound.title": "This page doesn’t exist",
   "notFound.body": "The link may be old, or the address mistyped.",
   "notFound.home": "Go to the homepage",

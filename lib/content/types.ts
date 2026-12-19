@@ -1,5 +1,5 @@
-// Plain content types, field for field with the Contentful model in SPEC.md.
-// Components only ever see these, never Contentful SDK objects.
+// Plain content types, field for field with the Sanity schema in SPEC.md.
+// Components only ever see these, never Sanity documents or client types.
 
 export type SiteSettings = {
   name: string;
@@ -28,7 +28,6 @@ export type CaseStudy = {
   title: string;
   result: string;
   illustration: CaseStudyIllustration;
-  order: number;
   anchor: string;
 };
 
@@ -37,7 +36,6 @@ export type Experience = {
   role: string;
   years: string;
   body: string;
-  order: number;
 };
 
 export type BuildLogMadeWith =
