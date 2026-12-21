@@ -1,34 +1,36 @@
 # Draft preview and Visual Editing
 
-Editors preview unpublished changes in Studio's Presentation tool (`/studio/presentation`). It shows the site in an iframe in Draft Mode, with a banner and click-to-edit overlays. Visitors never download any of that code.
+Editors preview unpublished changes in Studio's Presentation tool (`/studio/presentation`). It shows the site in an iframe in Draft Mode, with click-to-edit overlays. The setup follows Sanity's guide for Next.js Cache Components: `defineLive`, `sanityFetch`, `<SanityLive />` and `<VisualEditing />` from next-sanity.
 
 ## How a preview works
 
 1. Presentation opens `/api/draft-mode/enable` with a short-lived preview secret. `defineEnableDraftMode` from `next-sanity/draft-mode` checks it against the dataset using the Viewer token (`SANITY_API_READ_TOKEN`). A wrong or missing secret gets a 401, and Draft Mode stays off.
 2. The route turns Draft Mode on and redirects to the previewed path. Only a path on this site is accepted: the library keeps only the pathname, and the route refuses one that would become a protocol-relative URL (`//other-site`).
-3. In Draft Mode, Next re-runs the `'use cache'` reads in `lib/content/client.ts` on every request. They read the `drafts` perspective with the token, skipping the CDN.
-4. Stega encodes each visible text field's Studio location as invisible characters, so the overlays know which field to open. Only the editorial text fields listed in `STEGA_FIELDS` (`lib/content/sanity.ts`) are encoded. Anchors, URLs, option values and dates are left alone, because the site uses them as IDs, links and lookup keys. Metadata and `llms.txt` read with `{ stega: false }`.
-5. **Exit preview** in the banner posts to `/api/draft-mode/disable`, which clears the cookie and redirects home.
+3. Each page reads `draftMode()`. For visitors it renders with `PUBLISHED` (published content, no stega) and is prerendered. In Draft Mode it renders inside `<Suspense>`, where `getDraftFetchOptions()` (`lib/content/live.ts`) resolves the perspective (`drafts`, unless Studio picked another) and turns stega on. Those options are passed into the `'use cache'` reads in `lib/content/client.ts`, as Sanity's guide asks: request-time values are resolved outside the cache.
+4. The reads call `sanityFetch`, which uses the Viewer token for drafts and tags each result for Sanity Live.
+5. Stega encodes each visible text field's Studio location as invisible characters, so the overlays know which field to open. Only the editorial text fields listed in `STEGA_FIELDS` (`lib/content/live.ts`) are encoded. Anchors, URLs, option values and dates are left alone, because the site uses them as IDs, links and lookup keys. Metadata and `llms.txt` always read with stega off.
+6. `<SanityLive includeDrafts />` listens for content changes. In Draft Mode it refreshes the page when a draft changes, so edits in Studio show in the preview without a reload.
+7. The draft banner shows only outside Presentation, as Sanity's docs do for the exit control. Its **Exit preview** posts to `/api/draft-mode/disable`, which clears the cookie and redirects home. Inside Presentation that would cut Studio's connection to the page, so `useIsPresentationTool()` hides the banner there.
 
-## Keeping it off visitors' pages
+## Published content
 
-The site layout renders the draft tools inside `<Suspense>`, so pages keep their static shell (`○` in `next build`).
+- `<SanityLive />` runs for every visitor. When published content changes, it revalidates the cache tags `sanityFetch` set.
+- The publish webhook (`/api/revalidate`) still revalidates the `content` tag on every publish. It doesn't depend on a visitor having the site open.
+- `next.config.ts` sets `cacheLife: { default: sanity }` (a year), as Sanity's guide does, because both of those revalidate on demand.
 
-| Piece | How it stays out of public pages |
+## What visitors download
+
+The site layout renders `SanityTools` (`app/(site)/sanity-tools.tsx`) inside `<Suspense>`, so pages keep their static shell (`○` in `next build`). It renders `<SanityLive />` for everyone. In Draft Mode only, it imports `draft-mode-ui.tsx` with `await import()`.
+
+| Piece | For visitors |
 |---|---|
-| `DraftModeTools` (`app/(site)/draft-mode-tools.tsx`) | Reads `draftMode()` and returns `null` when it's off. It imports `draft-mode-ui.tsx` with `await import()` only when it's on. |
-| Visual Editing | `visual-editing-loader.tsx` loads `visual-editing.tsx` (next-sanity's client component plus this site's handlers) with `React.lazy`, so the code downloads only when it renders. Don't use the `VisualEditing` export from `next-sanity/visual-editing` here: its `next/dynamic` wrapper ends up in every visitor's layout chunk (about 1.6 kB gzipped). |
+| `<SanityLive />` | Loads. This is the cost of Sanity's setup: about 1.5 kB gzipped plus a connection to Sanity's live API. |
+| `<VisualEditing />` from `next-sanity/visual-editing` | Its `next/dynamic` wrapper loads (a few hundred bytes). The overlays load only in Draft Mode. |
+| Banner's Presentation check | `useIsPresentationTool()` from `next-sanity/hooks` brings in Visual Editing's client code (about 230 kB gzipped). Imported directly, it lands in every visitor's layout bundle. `lazy-hide-in-presentation.tsx` loads it with `React.lazy`, so it downloads only in Draft Mode. |
 | Draft banner styles | `DraftBanner` puts its CSS in a React `<style>` tag, which React adds to the page only when the banner renders. A CSS Module imported under the site layout would ship to every visitor (an extra 0.4 kB file). |
-| Studio | Lives in the `(studio)` route group, with its own root layout. |
+| Studio | Lives in the `(studio)` route group, with its own root layout, so `<SanityLive />` never runs there (Sanity's advice for an embedded Studio). |
 
-`app/(site)/visual-editing.tsx` gives Visual Editing these handlers:
-
-- **`refresh`** re-renders the page with `router.refresh()` after a save in Studio. Without it, next-sanity ignores saves and logs a `console.debug` saying so. On production, draft edits never reached the Presentation preview until this was added.
-- **`onPerspectiveChange`** and **`onVariantChange`** tell Presentation the page handles those changes itself. Presentation then keeps the frame's URL as it is instead of reloading the frame. The perspective stays `drafts` unless someone picks "published" or a release in Studio, so this rarely matters. next-sanity's own server `VisualEditing` passes both for the same reason.
-
-Draft reads always use the `drafts` perspective, so each handler just re-renders the page. next-sanity's own perspective server actions aren't used: they're marked internal and outside semver.
-
-## Measured (gzipped, local production build, 2026-12-18)
+## Measured (gzipped, local production build)
 
 | Homepage | JS | CSS |
 |---|---|---|
@@ -37,9 +39,13 @@ Draft reads always use the `drafts` perspective, so each handler just re-renders
 | With draft preview, as first built | 181.9 kB | 5.9 kB |
 | With the Presentation handlers (2026-12-19) | 181.7 kB | 5.9 kB |
 | With next-sanity's `VisualEditing` and a CSS Module banner (rejected) | 183.5 kB | 6.3 kB |
+| Sanity's setup: `SanityLive`, `VisualEditing`, lazy Presentation check (2026-12-20) | 183.4 kB | 5.9 kB |
+| Same, with `useIsPresentationTool` imported directly (rejected) | 408.9 kB | 8.7 kB |
 
-The 0.6 kB over the original baseline comes from splitting the app into two root layouts. It contains no Sanity code.
+The 2026-12-20 rows use a different measuring method from the earlier ones (KiB of each page's scripts, gzip default level), so compare them with each other. Measured the same way, `main` before this change was 181.6 kB.
 
-In Draft Mode the homepage loads 23 scripts instead of 9: those are the Visual Editing code, fetched only then.
+`e2e/draft-mode.spec.ts` checks that `/` and `/work/hootsuite` load no Visual Editing or Studio code and no banner styles. It catches the large regressions. Small size changes only show up by measuring.
 
-`e2e/draft-mode.spec.ts` checks that `/` and `/work/hootsuite` load no Visual Editing or Studio code and no banner styles. It catches the large regressions. Small size changes, like the rejected wrapper above, only show up by measuring.
+## Testing locally
+
+Depending on `.env.local`, local runs may read fixtures, and fixtures never carry stega. To check click-to-edit locally, run the production build with `CONTENT_SOURCE=sanity`.

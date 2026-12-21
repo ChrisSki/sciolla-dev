@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CaseStudyContents } from "@/components/CaseStudyContents/CaseStudyContents";
 import { CaseStudyHeader } from "@/components/CaseStudyHeader/CaseStudyHeader";
 import { CaseStudySection } from "@/components/CaseStudySection/CaseStudySection";
@@ -12,6 +14,7 @@ import {
   getCaseStudySlugs,
   getSiteSettings,
 } from "@/lib/content/client";
+import { getDraftFetchOptions, PUBLISHED, type FetchOptions } from "@/lib/content/live";
 import styles from "./page.module.css";
 
 export async function generateStaticParams() {
@@ -23,9 +26,12 @@ export async function generateMetadata({
   params,
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const { isEnabled } = await draftMode();
+  // Metadata is plain text: never stega.
+  const fetch = isEnabled ? { ...(await getDraftFetchOptions()), stega: false } : PUBLISHED;
   const [settings, page] = await Promise.all([
-    getSiteSettings({ stega: false }),
-    getCaseStudyPage(slug, { stega: false }),
+    getSiteSettings(fetch),
+    getCaseStudyPage(slug, fetch),
   ]);
   if (!page) return {};
   const url = `/work/${page.slug}`;
@@ -43,11 +49,30 @@ export async function generateMetadata({
   };
 }
 
+// Same pattern as the homepage: published and prerendered for visitors,
+// Studio's options resolved inside Suspense in Draft Mode.
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
+  const { isEnabled } = await draftMode();
+  if (isEnabled) {
+    return (
+      <Suspense fallback={null}>
+        <DraftCaseStudy params={params} />
+      </Suspense>
+    );
+  }
   const { slug } = await params;
+  return CaseStudyContent({ slug, fetch: PUBLISHED });
+}
+
+async function DraftCaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) {
+  const { slug } = await params;
+  return <CaseStudyContent slug={slug} fetch={await getDraftFetchOptions()} />;
+}
+
+async function CaseStudyContent({ slug, fetch }: { slug: string; fetch: FetchOptions }) {
   const [settings, page] = await Promise.all([
-    getSiteSettings(),
-    getCaseStudyPage(slug),
+    getSiteSettings(fetch),
+    getCaseStudyPage(slug, fetch),
   ]);
   if (!page) notFound();
 

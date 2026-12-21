@@ -1,5 +1,6 @@
 import { createClient, defineQuery } from "next-sanity";
 import { apiVersion } from "@/sanity/env";
+import { live, PUBLISHED, type FetchOptions } from "./live";
 import type {
   BuildLogEntry,
   CaseStudyIllustration,
@@ -8,14 +9,6 @@ import type {
   Page,
   SiteSettings,
 } from "./types";
-
-export type SanityConfig = {
-  projectId: string;
-  dataset: string;
-  /** Draft Mode: read drafts with the Viewer token, skipping the CDN. */
-  draft: boolean;
-  token?: string;
-};
 
 // Projections return the shapes in ./types. Sanity leaves out fields that are
 // null or missing, so the mappers below fill in nulls and check the rest.
@@ -161,60 +154,6 @@ export function toCaseStudyPage(raw: Raw): CaseStudyPage {
 }
 
 /**
- * In Draft Mode, stega hides each field's Studio location in the text, so
- * Visual Editing can open it on click. Only visible editorial text is
- * encoded: never anchors, URLs, option values or dates, which the site uses
- * as IDs, links and lookup keys.
- */
-const STEGA_FIELDS = new Set([
-  "aboutIntro",
-  "body",
-  "buildLogIntro",
-  "company",
-  "dates",
-  "footerHeadline",
-  "heading",
-  "headline",
-  "intro",
-  "labIntro",
-  "name",
-  "result",
-  "role",
-  "summary",
-  "title",
-  "year",
-  "years",
-]);
-
-/** Options for a read. stega: false for metadata, llms.txt and other plain text. */
-export type ReadOptions = { stega?: boolean };
-
-function clientFor(config: SanityConfig, { stega = true }: ReadOptions = {}) {
-  return createClient({
-    projectId: config.projectId,
-    dataset: config.dataset,
-    apiVersion,
-    // Published reads come from the CDN and need no token: the dataset is
-    // public, like the site.
-    useCdn: !config.draft,
-    perspective: config.draft ? "drafts" : "published",
-    token: config.draft ? config.token : undefined,
-    stega: {
-      enabled: config.draft && stega,
-      studioUrl: "/studio",
-      filter: (props) => {
-        const field = props.sourcePath.at(-1);
-        return (
-          typeof field === "string" &&
-          STEGA_FIELDS.has(field) &&
-          props.filterDefault(props)
-        );
-      },
-    },
-  });
-}
-
-/**
  * The client Studio's Presentation tool is checked against when it opens a
  * preview: the Viewer token reads the preview secret. Null without Sanity.
  */
@@ -226,31 +165,34 @@ export function previewClient(env: Record<string, string | undefined> = process.
   return createClient({ projectId, dataset, apiVersion, useCdn: false, token });
 }
 
-export async function getSiteSettings(config: SanityConfig, options?: ReadOptions) {
-  const raw = await clientFor(config, options).fetch<Raw | null>(siteSettingsQuery);
+/** Runs a query through Sanity Live's sanityFetch. Call it inside 'use cache'. */
+async function fetchQuery<T>(query: string, fetch: FetchOptions, params?: Record<string, string>) {
+  if (!live) throw new Error("Sanity: no project ID or dataset");
+  const { data } = await live.sanityFetch({ query, params, ...fetch });
+  return data as T;
+}
+
+export async function getSiteSettings(fetch: FetchOptions) {
+  const raw = await fetchQuery<Raw | null>(siteSettingsQuery, fetch);
   if (!raw) throw new Error("Sanity: no siteSettings document");
   return toSiteSettings(raw);
 }
 
-export async function getPage(config: SanityConfig, slug: string, options?: ReadOptions) {
-  const raw = await clientFor(config, options).fetch<Raw | null>(pageQuery, { slug });
+export async function getPage(fetch: FetchOptions, slug: string) {
+  const raw = await fetchQuery<Raw | null>(pageQuery, fetch, { slug });
   return raw ? toPage(raw) : null;
 }
 
-export async function getBuildLog(config: SanityConfig, options?: ReadOptions) {
-  const raw = await clientFor(config, options).fetch<Raw[]>(buildLogQuery);
+export async function getBuildLog(fetch: FetchOptions) {
+  const raw = await fetchQuery<Raw[]>(buildLogQuery, fetch);
   return raw.map(toBuildLogEntry);
 }
 
-export async function getCaseStudyPage(
-  config: SanityConfig,
-  slug: string,
-  options?: ReadOptions,
-) {
-  const raw = await clientFor(config, options).fetch<Raw | null>(caseStudyPageQuery, { slug });
+export async function getCaseStudyPage(fetch: FetchOptions, slug: string) {
+  const raw = await fetchQuery<Raw | null>(caseStudyPageQuery, fetch, { slug });
   return raw ? toCaseStudyPage(raw) : null;
 }
 
-export async function getCaseStudySlugs(config: SanityConfig) {
-  return clientFor(config, { stega: false }).fetch<string[]>(caseStudySlugsQuery);
+export async function getCaseStudySlugs() {
+  return fetchQuery<string[]>(caseStudySlugsQuery, PUBLISHED);
 }
