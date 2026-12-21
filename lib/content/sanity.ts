@@ -32,7 +32,7 @@ const pageQuery = defineQuery(
   }`,
 );
 
-// Newest first. Fixed seed IDs break ties between entries on the same date.
+// Newest first. Document IDs break ties between entries on the same date.
 const buildLogQuery = defineQuery(
   `*[_type == "buildLogEntry"] | order(date desc, _id asc){
     date, title, body, madeWith

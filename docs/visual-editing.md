@@ -48,4 +48,4 @@ The 2026-12-20 rows use a different measuring method from the earlier ones (KiB 
 
 ## Testing locally
 
-Depending on `.env.local`, local runs may read fixtures, and fixtures never carry stega. To check click-to-edit locally, run the production build with `CONTENT_SOURCE=sanity`.
+Local runs read Sanity unless `CONTENT_SOURCE=fixtures` is set, and fixtures never carry stega. To check click-to-edit locally, make sure `CONTENT_SOURCE` isn't `fixtures`.

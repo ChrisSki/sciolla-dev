@@ -444,7 +444,7 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 
 ### Checkpoint 5: Live CMS
 - [x] All checks pass.
-- [ ] On production, Chris publishes an edit in Studio and sees it on the public page, and a draft edit shows in Presentation without a reload and not on the public page. (Planned for the Phase 5 preview deploy, but preview URLs sit behind Vercel's login and aren't in Sanity's CORS origins, so the test moved to production.)
+- [x] On production, Chris publishes an edit in Studio and sees it on the public page, and a draft edit shows in Presentation without a reload and not on the public page. (Planned for the Phase 5 preview deploy, but preview URLs sit behind Vercel's login and aren't in Sanity's CORS origins, so the test moved to production.)
 - [x] Open the Phase 5 PR from `feat/stage-1-phase-5` for Chris to review and merge. Follow-ups: PR #7 (Presentation refresh) and PR #8 (Sanity's Cache Components setup).
 
 ---
@@ -452,28 +452,29 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 ## Phase 6: Launch
 
 ### Task 24: Build log entries
-**Description:** Write the launch build log entries from real Stage 1 work, dated from the commits that did it, and seed them.
+**Description:** Write the launch build log entries from real Stage 1 work, dated from the commits that did it, and import them into Sanity with `sanity dataset import --missing`. The seed script is removed: the dataset holds real content, and fixtures become test data that isn't kept in sync with Sanity.
 
 **Acceptance criteria:**
-- [ ] Entries cover real Stage 1 milestones, dated from commit dates, and each `madeWith` is accurate.
-- [ ] Chris reviews the entries before they're published.
-- [ ] Entries are in the fixtures and published to Sanity.
+- [x] Entries cover real Stage 1 milestones, dated from commit dates, and each `madeWith` is accurate.
+- [x] Chris reviews the entries before they're published.
+- [x] Entries are published to Sanity. The fixtures keep their three entries as test data.
+- [x] The seed script, its test, the `cms:seed` npm script and the direct `@sanity/client` dependency are removed.
 
 **Verification:** component test still passes. Manual: entries show on the homepage.
 
 **Dependencies:** Tasks 13, 21
 
-**Files:** `lib/content/fixtures.json`
+**Files:** `sanity/seed.ts`, `sanity/seed.test.ts`, `package.json`, `.env.example`, SPEC.md
 
 **Size:** XS
 
 ### Task 25: Vercel, domain and email
-**Description:** Done with Chris; each step is asked first. The Vercel project already exists (Task 6). Set the production env vars including `CONTENT_SOURCE=sanity`, point sciolla.dev at Vercel through Cloudflare DNS, set up chris@sciolla.dev forwarding, point the Sanity webhook at production, and add the production origin to the Sanity project's CORS origins (with credentials) and the Presentation tool.
+**Description:** Done with Chris; each step is asked first. The Vercel project already exists (Task 6). Check the production env vars, point sciolla.dev at Vercel through Cloudflare DNS, set up chris@sciolla.dev forwarding, point the Sanity webhook at production, and add the production origin to the Sanity project's CORS origins (with credentials) and the Presentation tool.
 
 **Acceptance criteria:**
-- [ ] A production deploy at sciolla.dev renders Sanity content. The footer hash matches the deployed commit.
-- [ ] Mail to chris@sciolla.dev reaches Chris.
-- [ ] The Sanity publish webhook points at production, and Presentation previews production from `/studio`. Both work.
+- [x] A production deploy at sciolla.dev renders Sanity content. The footer hash matches the deployed commit.
+- [x] Mail to chris@sciolla.dev reaches Chris.
+- [x] The Sanity publish webhook points at production, and Presentation previews production from `/studio`. Both work.
 
 **Verification:** `dig sciolla.dev`, a test email, and a publish/preview round trip on production.
 
@@ -487,9 +488,9 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Description:** Run every success criterion in SPEC.md against production.
 
 **Acceptance criteria:**
-- [ ] Every SPEC.md success criterion is checked, with its result recorded.
-- [ ] Lighthouse mobile on production: performance 95+, accessibility 100.
-- [ ] The translator's German and Arabic corrections are applied.
+- [x] Every SPEC.md success criterion is checked, with its result recorded.
+- [x] Lighthouse mobile on production: performance 95+, accessibility 100.
+- [ ] The translator's German and Arabic corrections are applied. Open at launch: the translations aren't back yet.
 
 **Verification:** the full check suite plus Lighthouse reports.
 
@@ -499,8 +500,19 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 
 **Size:** S
 
+**Results (2026-12-21, production at `6d28bf5`):**
+- Local: lint, typecheck, 100 unit tests, `next build` (`/` is `○`) and 43 end-to-end tests pass. The build prints a known warning: the CSS parser doesn't recognize `:target-current` in the case study contents list. It doesn't fail the build.
+- Lighthouse mobile on `/` and `/work/hootsuite`: 100 for performance, accessibility, best practices and SEO. LCP 1.0 s, CLS 0.
+- The 43 end-to-end tests also pass against https://sciolla.dev: X-ray, keyboard, Lab tiles, deploy art hydration, sections, CV download, case study, metadata, 404, favicon, sitemap, robots.txt, llms.txt, axe.
+- Extra production checks pass: each of the six X-ray layers opens from `?xray=` with its button pressed and no console errors or warnings; no horizontal scroll at 360, 390, 768, 1024, 1440 and 1920px on `/` and `/work/hootsuite`, with X-ray off and all on.
+- Builds with `CONTENT_SOURCE=fixtures` and no `.env.local`.
+- The live case study text matches the CV-checked fixture copy exactly, and its only images are the five SVG diagrams.
+- Domain, email, and publish and preview on production: checked with Chris in Task 25.
+- Chris confirmed click-to-edit overlays show in Presentation on production.
+- Chris compared production screenshots at 1440px, at 390px, and with X-ray all on against the mockup artboards: they match.
+
 ### Checkpoint 6: Stage 1 complete
-- [ ] All SPEC.md success criteria are met and reported.
-- [ ] SPEC.md is updated with anything that changed during the build.
+- [x] All SPEC.md success criteria are met and reported.
+- [x] SPEC.md is updated with anything that changed during the build.
 - [ ] Open the Phase 6 PR from `feat/stage-1-phase-6` for Chris to review and merge.
 
