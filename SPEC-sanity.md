@@ -1,6 +1,6 @@
 # Change spec: Sanity instead of Contentful
 
-Status: proposed 2026-12-18. Chris chose Sanity, the embedded Studio and array ordering; the other decisions are proposals for his review. [SPEC.md](SPEC.md) is updated to match; this file records what changed and why.
+Status: adopted. Proposed 2026-12-18 and built in Phase 5. Chris chose Sanity, the embedded Studio and array ordering. [SPEC.md](SPEC.md) is updated to match; this file records what changed and why.
 
 ## Why
 
@@ -19,7 +19,7 @@ The Hootsuite case study doesn't change: that work really was Contentful, so its
 |---|---|
 | Studio | Embedded in this app at `/studio`. Same-origin preview, so Draft Mode cookies work in every browser without third-party cookie access. `/studio` is disallowed in `robots.txt` and marked `noindex`. |
 | Studio isolation | Studio must not get the site's layout chrome (fonts, `globals.css`, XrayProvider, the draft banner). Phase 5 splits `app/` into `(site)` and `(studio)` route groups, each with its own root layout. This moves `app/layout.tsx` and `app/page.tsx`, so Phase 5 starts after Phases 3 and 4 merge. |
-| Reads | `@sanity/client` `fetch` with GROQ, inside the existing `'use cache'` functions tagged `content`. Projections return the plain types in `lib/content/types.ts`, so components don't change. Not `defineLive`/`<SanityLive />` in Stage 1: the webhook already keeps the site fresh, and live updates can be added later. |
+| Reads | `@sanity/client` `fetch` with GROQ, inside the existing `'use cache'` functions tagged `content`. Projections return the plain types in `lib/content/types.ts`, so components don't change. Changed in PR #8: reads now use `defineLive` with `sanityFetch` and `<SanityLive />`, Sanity's setup for Cache Components, so Presentation refreshes on draft edits. The webhook stays. See [docs/visual-editing.md](docs/visual-editing.md). |
 | Ordering | Arrays in the parent document set order (case studies, experience, case study sections), so editors drag to reorder. `order` is removed from `CaseStudy`, `Experience`, the fixtures and `lib/content` in Phase 5. |
 | Draft preview | `defineEnableDraftMode` from `next-sanity/draft-mode` at `/api/draft-mode/enable` replaces the hand-written `/api/draft` secret check: the Presentation tool proves the request with a Viewer token. `/api/draft-mode/disable` stays hand-written. Draft reads use the `drafts` perspective, with stega encoding so `<VisualEditing />` can map text to fields. |
 | Revalidate | A GROQ-powered webhook on publish and unpublish calls `POST /api/revalidate`. `parseBody` from `next-sanity/webhook` checks the signature. A valid one calls `revalidateTag("content", { expire: 0 })`; an invalid or missing one returns 401. |

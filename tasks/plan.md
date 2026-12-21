@@ -20,8 +20,8 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 
 - **Content flows one way.** Server Components call `lib/content`, which returns plain typed objects. Components never see Sanity documents or client types. Tests and local dev use `fixtures.json` through the same functions.
 - **Missing credentials fail loudly once the site is live.** Without a Sanity project ID the client reads fixtures. When `CONTENT_SOURCE=sanity` is set, a missing project ID or dataset throws instead, so a misconfigured deploy can't quietly ship fixture content. The flag is set on Vercel production at launch (Task 25). It isn't keyed to `VERCEL_ENV=production`: once Vercel is linked in Phase 1, every merge to `main` makes a production deploy, and those would fail until Phase 5 adds credentials.
-- **Sanity, with an embedded Studio.** Chosen over Contentful on 2026-12-18, before Phase 5 started; see [SPEC-sanity.md](../SPEC-sanity.md). Reads are GROQ through `@sanity/client` inside the same cached functions. Studio lives at `/studio` in its own route group, so it doesn't get the site's layout. Draft preview uses next-sanity's `defineEnableDraftMode` and `<VisualEditing />`; the webhook signature is checked with `parseBody`.
-- **One cache tag.** Every CMS read is a `'use cache'` function with `cacheTag("content")`. Draft Mode is read inside the cached function with `draftMode()`, which the bundled docs allow. In Draft Mode, Next re-runs cached functions on every request, so preview needs no special cache path.
+- **Sanity, with an embedded Studio.** Chosen over Contentful on 2026-12-18, before Phase 5 started; see [SPEC-sanity.md](../SPEC-sanity.md). Reads are GROQ through next-sanity's `defineLive` and `sanityFetch` inside the same cached functions, with `<SanityLive />` in the site layout. Studio lives at `/studio` in its own route group, so it doesn't get the site's layout. Draft preview uses next-sanity's `defineEnableDraftMode` and `<VisualEditing />`; the webhook signature is checked with `parseBody`.
+- **One cache tag.** Every CMS read is a `'use cache'` function with `cacheTag("content")`. Pages read Draft Mode outside the cache and pass the perspective and stega in as arguments, following Sanity's Cache Components setup (PR #8). See [docs/visual-editing.md](../docs/visual-editing.md).
 - **X-ray state lives in the browser only.** `XrayProvider` reads `?xray=` with `useSyncExternalStore`, server snapshot `off`. It doesn't use `useSearchParams`: under Cache Components that would need a Suspense boundary and pull the hero out of the static shell. It writes the URL with `history.replaceState`.
 - **`XrayFrame` is the only way a component joins X-ray.** It renders the component's real root element (`as` prop), so nothing is duplicated. Tags are absolutely positioned children, and outlines use `outline`, so toggling a layer never shifts layout.
 - **Deploy info is generated before build.** `scripts/deploy-info.ts` runs in a `prebuild` npm script. It writes `lib/deploy-art/deploy-info.generated.json` (git-ignored) with the current hash and the last 5 hashes. Pages import the JSON, so there's nothing to compute at runtime.
@@ -68,9 +68,9 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 ### Checkpoint 4: All pages
 
 ### Phase 5: Sanity operations
-- [ ] Task 21: Schema, Studio, Sanity reads and seed
-- [ ] Task 22: Revalidate-on-publish webhook
-- [ ] Task 23: Draft preview and Visual Editing
+- [x] Task 21: Schema, Studio, Sanity reads and seed
+- [x] Task 22: Revalidate-on-publish webhook
+- [x] Task 23: Draft preview and Visual Editing
 
 ### Checkpoint 5: Live CMS
 
@@ -108,4 +108,4 @@ Phase 5 (Sanity operations, Tasks 21–23) waits for both. It moves `app/layout.
 
 ## Open Questions
 
-1. **Sanity project.** Tasks 21–23 need a Sanity project with an empty public `production` dataset, and its project ID and tokens (Viewer read token, write token for the seed) in `.env.local` (git-ignored). Can you create those before Phase 5? The Contentful values in `.env.local` can go then.
+1. ~~**Sanity project.**~~ Resolved: the project and dataset exist and Phase 5 reads from them.
