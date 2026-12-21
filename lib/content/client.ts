@@ -1,7 +1,6 @@
 import { cacheTag } from "next/cache";
-import { draftMode } from "next/headers";
 import * as sanity from "./sanity";
-import type { ReadOptions, SanityConfig } from "./sanity";
+import { PUBLISHED, type FetchOptions } from "./live";
 import fixturesJson from "./fixtures.json";
 import type {
   BuildLogEntry,
@@ -16,7 +15,7 @@ export const CONTENT_TAG = "content";
 
 const fixtures = fixturesJson as ContentFixtures;
 
-type Source = { kind: "fixtures" } | { kind: "sanity"; config: SanityConfig };
+type Source = "fixtures" | "sanity";
 
 /**
  * CONTENT_SOURCE picks where content comes from:
@@ -25,93 +24,77 @@ type Source = { kind: "fixtures" } | { kind: "sanity"; config: SanityConfig };
  *   read token throws, so a misconfigured production deploy can't quietly
  *   ship fixture content.
  * - unset: Sanity when the project ID and dataset exist, fixtures otherwise.
+ *
+ * Returns the source and the options to read it with: without a read token,
+ * Draft Mode falls back to published content.
  */
 export function resolveSource(
-  draft: boolean,
+  fetch: FetchOptions,
   env: Record<string, string | undefined> = process.env,
-): Source {
+): { source: Source; fetch: FetchOptions } {
   if (env.CONTENT_SOURCE === "fixtures") {
-    return { kind: "fixtures" };
+    return { source: "fixtures", fetch };
   }
-  const projectId = env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  const dataset = env.NEXT_PUBLIC_SANITY_DATASET;
-  const token = env.SANITY_API_READ_TOKEN;
-  const required = env.CONTENT_SOURCE === "sanity";
-
+  const draft = fetch.perspective !== "published";
   const missing = [
-    !projectId && "NEXT_PUBLIC_SANITY_PROJECT_ID",
-    !dataset && "NEXT_PUBLIC_SANITY_DATASET",
-    draft && !token && "SANITY_API_READ_TOKEN",
+    !env.NEXT_PUBLIC_SANITY_PROJECT_ID && "NEXT_PUBLIC_SANITY_PROJECT_ID",
+    !env.NEXT_PUBLIC_SANITY_DATASET && "NEXT_PUBLIC_SANITY_DATASET",
+    draft && !env.SANITY_API_READ_TOKEN && "SANITY_API_READ_TOKEN",
   ].filter(Boolean);
-  if (required && missing.length > 0) {
+  if (env.CONTENT_SOURCE === "sanity" && missing.length > 0) {
     throw new Error(
       `CONTENT_SOURCE is "sanity" but ${missing.join(" and ")} is not set.`,
     );
   }
-  if (!projectId || !dataset) {
-    return { kind: "fixtures" };
+  if (!env.NEXT_PUBLIC_SANITY_PROJECT_ID || !env.NEXT_PUBLIC_SANITY_DATASET) {
+    return { source: "fixtures", fetch };
   }
-  // Without a read token, Draft Mode falls back to published content.
-  const readDrafts = draft && Boolean(token);
   return {
-    kind: "sanity",
-    config: {
-      projectId,
-      dataset,
-      draft: readDrafts,
-      ...(readDrafts && { token }),
-    },
+    source: "sanity",
+    fetch: draft && !env.SANITY_API_READ_TOKEN ? { ...fetch, perspective: "published" } : fetch,
   };
 }
 
-async function currentSource(): Promise<Source> {
-  // Readable inside 'use cache'. In Draft Mode, Next re-runs cached
-  // functions on every request instead of caching them.
-  const { isEnabled } = await draftMode();
-  return resolveSource(isEnabled);
-}
+// Each getter is the one 'use cache' boundary for its read. Request-time
+// values (Draft Mode, Studio's perspective) are resolved outside it and passed
+// in, as Sanity's Cache Components guide asks. CONTENT_TAG lets the publish
+// webhook revalidate everything; sanityFetch adds Sanity Live's own tags.
 
-export async function getSiteSettings(
-  options?: ReadOptions,
-): Promise<SiteSettings> {
+export async function getSiteSettings(options: FetchOptions): Promise<SiteSettings> {
   "use cache";
   cacheTag(CONTENT_TAG);
-  const source = await currentSource();
-  return source.kind === "sanity"
-    ? sanity.getSiteSettings(source.config, options)
-    : fixtures.siteSettings;
+  const { source, fetch } = resolveSource(options);
+  return source === "sanity" ? sanity.getSiteSettings(fetch) : fixtures.siteSettings;
 }
 
-export async function getHomePage(options?: ReadOptions): Promise<Page> {
+export async function getHomePage(options: FetchOptions): Promise<Page> {
   "use cache";
   cacheTag(CONTENT_TAG);
-  const source = await currentSource();
+  const { source, fetch } = resolveSource(options);
   const page =
-    source.kind === "sanity"
-      ? await sanity.getPage(source.config, "home", options)
+    source === "sanity"
+      ? await sanity.getPage(fetch, "home")
       : fixtures.pages.find((p) => p.slug === "home");
   if (!page) throw new Error('No page with slug "home"');
   return page;
 }
 
-export async function getBuildLog(): Promise<BuildLogEntry[]> {
+export async function getBuildLog(options: FetchOptions): Promise<BuildLogEntry[]> {
   "use cache";
   cacheTag(CONTENT_TAG);
-  const source = await currentSource();
-  return source.kind === "sanity"
-    ? sanity.getBuildLog(source.config)
-    : fixtures.buildLog;
+  const { source, fetch } = resolveSource(options);
+  return source === "sanity" ? sanity.getBuildLog(fetch) : fixtures.buildLog;
 }
 
 export async function getCaseStudyPage(
   slug: string,
-  options?: ReadOptions,
+  options: FetchOptions,
 ): Promise<CaseStudyPage | null> {
   "use cache";
   cacheTag(CONTENT_TAG);
-  const source = await currentSource();
-  return source.kind === "sanity"
-    ? sanity.getCaseStudyPage(source.config, slug, options)
+  const { source, fetch } = resolveSource(options);
+  return source === "sanity"
+    ? sanity.getCaseStudyPage(fetch, slug)
     : (fixtures.caseStudyPages.find((p) => p.slug === slug) ?? null);
 }
 
@@ -119,8 +102,8 @@ export async function getCaseStudyPage(
 export async function getCaseStudySlugs(): Promise<string[]> {
   "use cache";
   cacheTag(CONTENT_TAG);
-  const source = resolveSource(false);
-  return source.kind === "sanity"
-    ? sanity.getCaseStudySlugs(source.config)
+  const { source } = resolveSource(PUBLISHED);
+  return source === "sanity"
+    ? sanity.getCaseStudySlugs()
     : fixtures.caseStudyPages.map((p) => p.slug);
 }

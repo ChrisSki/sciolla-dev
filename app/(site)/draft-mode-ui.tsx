@@ -1,12 +1,16 @@
+import { VisualEditing } from "next-sanity/visual-editing";
 import { DraftBanner } from "@/components/DraftBanner/DraftBanner";
-import { VisualEditingLoader } from "./visual-editing-loader";
+import { LazyHideInPresentation } from "./lazy-hide-in-presentation";
 
-/** Loaded by DraftModeTools only when Draft Mode is on. */
+/** Loaded by SanityTools only when Draft Mode is on. */
 export function DraftModeUi() {
   return (
     <>
-      <DraftBanner />
-      <VisualEditingLoader />
+      <VisualEditing />
+      {/* Inside Studio, exiting would cut Presentation's connection. */}
+      <LazyHideInPresentation>
+        <DraftBanner />
+      </LazyHideInPresentation>
     </>
   );
 }

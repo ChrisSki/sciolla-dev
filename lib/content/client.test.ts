@@ -1,10 +1,9 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import fixtures from "./fixtures.json";
 
-const draft = vi.hoisted(() => ({ isEnabled: false }));
-
 vi.mock("next/cache", () => ({ cacheTag: vi.fn() }));
-vi.mock("next/headers", () => ({ draftMode: async () => draft }));
+
+const { PUBLISHED } = await import("./live");
 
 const {
   getBuildLog,
@@ -16,7 +15,6 @@ const {
 } = await import("./client");
 
 beforeEach(() => {
-  draft.isEnabled = false;
   vi.unstubAllEnvs();
   vi.stubEnv("NEXT_PUBLIC_SANITY_PROJECT_ID", "");
   vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", "");
@@ -26,7 +24,7 @@ beforeEach(() => {
 
 describe("without Sanity settings", () => {
   test("the homepage reads the fixtures, with cards and roles in order", async () => {
-    const page = await getHomePage();
+    const page = await getHomePage(PUBLISHED);
 
     expect(page.hero.headline).toBe(
       "I build interfaces, and the systems behind them.",
@@ -42,14 +40,14 @@ describe("without Sanity settings", () => {
   });
 
   test("site settings, build log and the case study page come from fixtures", async () => {
-    expect((await getSiteSettings()).email).toBe("chris@sciolla.dev");
-    expect((await getBuildLog()).length).toBeGreaterThan(0);
-    expect((await getCaseStudyPage("hootsuite"))?.title).toBeTruthy();
+    expect((await getSiteSettings(PUBLISHED)).email).toBe("chris@sciolla.dev");
+    expect((await getBuildLog(PUBLISHED)).length).toBeGreaterThan(0);
+    expect((await getCaseStudyPage("hootsuite", PUBLISHED))?.title).toBeTruthy();
     expect(await getCaseStudySlugs()).toEqual(["hootsuite"]);
   });
 
   test("an unknown case study slug returns nothing", async () => {
-    expect(await getCaseStudyPage("not-a-page")).toBeNull();
+    expect(await getCaseStudyPage("not-a-page", PUBLISHED)).toBeNull();
   });
 });
 
@@ -59,47 +57,37 @@ describe("choosing the content source", () => {
     NEXT_PUBLIC_SANITY_DATASET: "production",
     SANITY_API_READ_TOKEN: "viewer",
   };
+  const DRAFTS = { perspective: "drafts", stega: true } as const;
 
   test("with CONTENT_SOURCE=sanity, a missing project ID and dataset fail loudly", () => {
-    expect(() => resolveSource(false, { CONTENT_SOURCE: "sanity" })).toThrow(
+    expect(() => resolveSource(PUBLISHED, { CONTENT_SOURCE: "sanity" })).toThrow(
       /NEXT_PUBLIC_SANITY_PROJECT_ID and NEXT_PUBLIC_SANITY_DATASET/,
     );
   });
 
-  test("published reads need no token, and drafts use the read token", () => {
-    expect(resolveSource(false, sanityEnv)).toEqual({
-      kind: "sanity",
-      config: { projectId: "project", dataset: "production", draft: false },
-    });
-    expect(resolveSource(true, sanityEnv)).toEqual({
-      kind: "sanity",
-      config: {
-        projectId: "project",
-        dataset: "production",
-        draft: true,
-        token: "viewer",
-      },
-    });
+  test("published reads and drafts both come from Sanity when it's set up", () => {
+    expect(resolveSource(PUBLISHED, sanityEnv)).toEqual({ source: "sanity", fetch: PUBLISHED });
+    expect(resolveSource(DRAFTS, sanityEnv)).toEqual({ source: "sanity", fetch: DRAFTS });
   });
 
   test("CONTENT_SOURCE=fixtures uses fixtures even when Sanity is set up", () => {
-    expect(resolveSource(false, { ...sanityEnv, CONTENT_SOURCE: "fixtures" })).toEqual({
-      kind: "fixtures",
-    });
+    expect(resolveSource(PUBLISHED, { ...sanityEnv, CONTENT_SOURCE: "fixtures" }).source).toBe(
+      "fixtures",
+    );
   });
 
   test("draft mode without a read token fails loudly when Sanity is required", () => {
     const env = { ...sanityEnv, SANITY_API_READ_TOKEN: "", CONTENT_SOURCE: "sanity" };
 
-    expect(() => resolveSource(true, env)).toThrow(/SANITY_API_READ_TOKEN/);
+    expect(() => resolveSource(DRAFTS, env)).toThrow(/SANITY_API_READ_TOKEN/);
   });
 
   test("draft mode without a read token shows published content when Sanity isn't required", () => {
     const env = { ...sanityEnv, SANITY_API_READ_TOKEN: "" };
 
-    expect(resolveSource(true, env)).toEqual({
-      kind: "sanity",
-      config: { projectId: "project", dataset: "production", draft: false },
+    expect(resolveSource(DRAFTS, env)).toEqual({
+      source: "sanity",
+      fetch: { perspective: "published", stega: true },
     });
   });
 });
