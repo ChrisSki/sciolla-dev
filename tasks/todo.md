@@ -389,14 +389,14 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Description:** Schema types as code, Studio embedded at `/studio` in its own route group, `lib/content` reading Sanity with GROQ, and a seed that fills the empty dataset from the fixtures. Contentful code and the `contentful` dependency go.
 
 **Acceptance criteria:**
-- [ ] `sanity/schemaTypes/` defines the four document types and five object types from the spec, with its validations (seo title max 70, description 50–170, unique slugs, option lists). `siteSettings` is a singleton in Studio's structure.
-- [ ] `app/` is split into `(site)` and `(studio)` route groups. `/studio` renders Studio without the site's fonts, global CSS or X-ray, is marked `noindex`, and `robots.txt` disallows it. No route segment `dynamic` export (removed under Cache Components).
-- [ ] `lib/content` reads Sanity with GROQ projections that return the existing types. `CONTENT_SOURCE` takes `fixtures` or `sanity`; `sanity` without a project ID or dataset throws. `lib/content/contentful.ts` and the `contentful` package are removed.
-- [ ] `order` is removed from `CaseStudy`, `Experience`, the fixtures and `lib/content`; arrays set order.
-- [ ] The X-ray Content panel says `schema type: pageHero` and lists field types `string` and `text`.
-- [ ] `npm run cms:seed` writes every fixture document in one transaction with fixed IDs, published, and refuses to run on a non-empty dataset.
-- [ ] With Sanity values in `.env.local`, the dev site renders the same content from Sanity as from fixtures.
-- [ ] `/` is still `○` in `next build`, and its First Load JS is unchanged by Studio.
+- [x] `sanity/schemaTypes/` defines the four document types and five object types from the spec, with its validations (seo title max 70, description 50–170, unique slugs, option lists). `siteSettings` is a singleton in Studio's structure.
+- [x] `app/` is split into `(site)` and `(studio)` route groups. `/studio` renders Studio without the site's fonts, global CSS or X-ray, is marked `noindex`, and `robots.txt` disallows it. No route segment `dynamic` export (removed under Cache Components).
+- [x] `lib/content` reads Sanity with GROQ projections that return the existing types. `CONTENT_SOURCE` takes `fixtures` or `sanity`; `sanity` without a project ID or dataset throws. `lib/content/contentful.ts` and the `contentful` package are removed.
+- [x] `order` is removed from `CaseStudy`, `Experience`, the fixtures and `lib/content`; arrays set order.
+- [x] The X-ray Content panel says `schema type: pageHero` and lists field types `string` and `text`.
+- [x] `npm run cms:seed` writes every fixture document in one transaction with fixed IDs, published, and refuses to run on a non-empty dataset.
+- [x] With Sanity values in `.env.local`, the dev site renders the same content from Sanity as from fixtures.
+- [x] `/` is still `○` in `next build`, and its First Load JS is unchanged by Studio.
 
 **Verification:** unit tests for `resolveSource` with Sanity variables and for the GROQ-to-type mapping on a sample response. Run the seed against the real dataset (asked first). Manual: compare the homepage with and without Sanity values, and open `/studio`.
 
@@ -412,9 +412,9 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Description:** `POST /api/revalidate` checks the Sanity webhook signature and revalidates the `content` tag.
 
 **Acceptance criteria:**
-- [ ] A valid signature (`parseBody` from `next-sanity/webhook` with `SANITY_REVALIDATE_SECRET`) calls `revalidateTag("content", { expire: 0 })` and returns 200.
-- [ ] An invalid or missing signature returns 401 and revalidates nothing. A missing secret on the server returns 500.
-- [ ] Non-POST methods return 405.
+- [x] A valid signature (`parseBody` from `next-sanity/webhook` with `SANITY_REVALIDATE_SECRET`) calls `revalidateTag("content", { expire: 0 })` and returns 200.
+- [x] An invalid or missing signature returns 401 and revalidates nothing. A missing secret on the server returns 500.
+- [x] Non-POST methods return 405.
 
 **Verification:** unit tests for valid, invalid and missing signatures, with `revalidateTag` mocked and requests signed with a test secret.
 
@@ -428,11 +428,11 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Description:** The Presentation tool in Studio previews the site in Draft Mode, with drafts and click-to-edit overlays.
 
 **Acceptance criteria:**
-- [ ] `/api/draft-mode/enable` uses `defineEnableDraftMode` with a Viewer token. A request without a valid Studio preview secret doesn't enable Draft Mode.
-- [ ] `/api/draft-mode/disable` exits Draft Mode and redirects home.
-- [ ] In Draft Mode, reads use the `drafts` perspective with stega, `<VisualEditing />` shows overlays, and a banner with an exit link shows. Both sit in a Suspense boundary, and `/` stays `○` in `next build`.
-- [ ] Stega is off for metadata, static params and `llms.txt`.
-- [ ] The Presentation tool resolves the homepage and the case study page from their documents.
+- [x] `/api/draft-mode/enable` uses `defineEnableDraftMode` with a Viewer token. A request without a valid Studio preview secret doesn't enable Draft Mode.
+- [x] `/api/draft-mode/disable` exits Draft Mode and redirects home.
+- [x] In Draft Mode, reads use the `drafts` perspective with stega, `<VisualEditing />` shows overlays, and a banner with an exit button shows outside Presentation. Both sit in a Suspense boundary, and `/` stays `○` in `next build`.
+- [x] Stega is off for metadata, static params and `llms.txt`.
+- [x] The Presentation tool resolves the homepage and the case study page from their documents.
 
 **Verification:** unit test for the disable route. Manual: an unpublished edit shows in Presentation and not on the public page, and clicking a headline in preview opens its field in Studio.
 
@@ -443,9 +443,9 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Size:** M
 
 ### Checkpoint 5: Live CMS
-- [ ] All checks pass.
-- [ ] On the Phase 5 preview deploy, Chris publishes an edit in Studio and sees it after revalidation, and a draft shows in Presentation only. The Sanity webhook points at that preview URL for the test, and the preview origin is in the project's CORS origins.
-- [ ] Open the Phase 5 PR from `feat/stage-1-phase-5` for Chris to review and merge.
+- [x] All checks pass.
+- [ ] On production, Chris publishes an edit in Studio and sees it on the public page, and a draft edit shows in Presentation without a reload and not on the public page. (Planned for the Phase 5 preview deploy, but preview URLs sit behind Vercel's login and aren't in Sanity's CORS origins, so the test moved to production.)
+- [x] Open the Phase 5 PR from `feat/stage-1-phase-5` for Chris to review and merge. Follow-ups: PR #7 (Presentation refresh) and PR #8 (Sanity's Cache Components setup).
 
 ---
 
