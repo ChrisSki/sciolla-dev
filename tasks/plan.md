@@ -76,7 +76,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 
 ### Phase 6: Launch
 - [x] Task 24: Build log entries
-- [ ] Task 25: Vercel, domain and email
+- [x] Task 25: Vercel, domain and email
 - [ ] Task 26: Launch audit
 
 ### Checkpoint 6: Stage 1 complete

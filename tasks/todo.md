@@ -444,7 +444,7 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 
 ### Checkpoint 5: Live CMS
 - [x] All checks pass.
-- [ ] On production, Chris publishes an edit in Studio and sees it on the public page, and a draft edit shows in Presentation without a reload and not on the public page. (Planned for the Phase 5 preview deploy, but preview URLs sit behind Vercel's login and aren't in Sanity's CORS origins, so the test moved to production.)
+- [x] On production, Chris publishes an edit in Studio and sees it on the public page, and a draft edit shows in Presentation without a reload and not on the public page. (Planned for the Phase 5 preview deploy, but preview URLs sit behind Vercel's login and aren't in Sanity's CORS origins, so the test moved to production.)
 - [x] Open the Phase 5 PR from `feat/stage-1-phase-5` for Chris to review and merge. Follow-ups: PR #7 (Presentation refresh) and PR #8 (Sanity's Cache Components setup).
 
 ---
@@ -472,9 +472,9 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Description:** Done with Chris; each step is asked first. The Vercel project already exists (Task 6). Check the production env vars, point sciolla.dev at Vercel through Cloudflare DNS, set up chris@sciolla.dev forwarding, point the Sanity webhook at production, and add the production origin to the Sanity project's CORS origins (with credentials) and the Presentation tool.
 
 **Acceptance criteria:**
-- [ ] A production deploy at sciolla.dev renders Sanity content. The footer hash matches the deployed commit.
-- [ ] Mail to chris@sciolla.dev reaches Chris.
-- [ ] The Sanity publish webhook points at production, and Presentation previews production from `/studio`. Both work.
+- [x] A production deploy at sciolla.dev renders Sanity content. The footer hash matches the deployed commit.
+- [x] Mail to chris@sciolla.dev reaches Chris.
+- [x] The Sanity publish webhook points at production, and Presentation previews production from `/studio`. Both work.
 
 **Verification:** `dig sciolla.dev`, a test email, and a publish/preview round trip on production.
 
