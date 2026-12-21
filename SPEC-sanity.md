@@ -27,7 +27,7 @@ The Hootsuite case study doesn't change: that work really was Contentful, so its
 | Seed | `npm run cms:seed` writes the fixtures into an empty dataset in one transaction with fixed document IDs, using a write token. It refuses to run on a non-empty dataset. Removed in Phase 6, once the dataset held real content. |
 | Types | Hand-written `lib/content/types.ts` stays the contract. `sanity typegen` is not adopted in Stage 1, to keep one source of truth while fixtures exist. |
 | X-ray Content panel | Uses Sanity's terms: `schema type: pageHero`, with field types `string` and `text`. Changed in Phase 5 with the rest of the CMS code. |
-| Environment | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (public by design: Studio needs them in the browser), `SANITY_API_READ_TOKEN` (Viewer, draft reads), `SANITY_API_WRITE_TOKEN` (seed only, local; dropped with the seed in Phase 6), `SANITY_REVALIDATE_SECRET`. `CONTENT_SOURCE` takes `fixtures` or `sanity`. |
+| Environment | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (public by design: Studio needs them in the browser), `SANITY_API_READ_TOKEN` (Viewer, draft reads), `SANITY_API_WRITE_TOKEN` (seed only, local; dropped with the seed in Phase 6), `SANITY_REVALIDATE_SECRET`. `CONTENT_SOURCE` takes `fixtures` or `sanity`; Phase 6 made Sanity the default, so only `fixtures` remains. |
 
 ## Things to verify in Phase 5, before building on them
 

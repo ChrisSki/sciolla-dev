@@ -18,12 +18,9 @@ const fixtures = fixturesJson as ContentFixtures;
 type Source = "fixtures" | "sanity";
 
 /**
- * CONTENT_SOURCE picks where content comes from:
- * - "fixtures": always fixtures (tests, and offline work).
- * - "sanity": always Sanity; a missing project ID, dataset or (in Draft Mode)
- *   read token throws, so a misconfigured production deploy can't quietly
- *   ship fixture content.
- * - unset: Sanity when the project ID and dataset exist, fixtures otherwise.
+ * Content comes from Sanity unless CONTENT_SOURCE is "fixtures" (tests, and
+ * offline work). A missing project ID or dataset throws, so a misconfigured
+ * deploy fails instead of quietly shipping fixture content.
  *
  * Returns the source and the options to read it with: without a read token,
  * Draft Mode falls back to published content.
@@ -35,20 +32,16 @@ export function resolveSource(
   if (env.CONTENT_SOURCE === "fixtures") {
     return { source: "fixtures", fetch };
   }
-  const draft = fetch.perspective !== "published";
   const missing = [
     !env.NEXT_PUBLIC_SANITY_PROJECT_ID && "NEXT_PUBLIC_SANITY_PROJECT_ID",
     !env.NEXT_PUBLIC_SANITY_DATASET && "NEXT_PUBLIC_SANITY_DATASET",
-    draft && !env.SANITY_API_READ_TOKEN && "SANITY_API_READ_TOKEN",
   ].filter(Boolean);
-  if (env.CONTENT_SOURCE === "sanity" && missing.length > 0) {
+  if (missing.length > 0) {
     throw new Error(
-      `CONTENT_SOURCE is "sanity" but ${missing.join(" and ")} is not set.`,
+      `${missing.join(" and ")} ${missing.length > 1 ? "are" : "is"} not set. Run \`vercel env pull .env.local\`, or set CONTENT_SOURCE=fixtures to use test content.`,
     );
   }
-  if (!env.NEXT_PUBLIC_SANITY_PROJECT_ID || !env.NEXT_PUBLIC_SANITY_DATASET) {
-    return { source: "fixtures", fetch };
-  }
+  const draft = fetch.perspective !== "published";
   return {
     source: "sanity",
     fetch: draft && !env.SANITY_API_READ_TOKEN ? { ...fetch, perspective: "published" } : fetch,

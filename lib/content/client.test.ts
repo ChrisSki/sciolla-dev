@@ -19,10 +19,10 @@ beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_SANITY_PROJECT_ID", "");
   vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", "");
   vi.stubEnv("SANITY_API_READ_TOKEN", "");
-  vi.stubEnv("CONTENT_SOURCE", "");
+  vi.stubEnv("CONTENT_SOURCE", "fixtures");
 });
 
-describe("without Sanity settings", () => {
+describe("with CONTENT_SOURCE=fixtures", () => {
   test("the homepage reads the fixtures, with cards and roles in order", async () => {
     const page = await getHomePage(PUBLISHED);
 
@@ -59,10 +59,16 @@ describe("choosing the content source", () => {
   };
   const DRAFTS = { perspective: "drafts", stega: true } as const;
 
-  test("with CONTENT_SOURCE=sanity, a missing project ID and dataset fail loudly", () => {
-    expect(() => resolveSource(PUBLISHED, { CONTENT_SOURCE: "sanity" })).toThrow(
+  test("a missing project ID and dataset fail loudly instead of falling back to fixtures", () => {
+    expect(() => resolveSource(PUBLISHED, {})).toThrow(
       /NEXT_PUBLIC_SANITY_PROJECT_ID and NEXT_PUBLIC_SANITY_DATASET/,
     );
+  });
+
+  test("a missing dataset alone also fails", () => {
+    const env = { ...sanityEnv, NEXT_PUBLIC_SANITY_DATASET: "" };
+
+    expect(() => resolveSource(PUBLISHED, env)).toThrow(/NEXT_PUBLIC_SANITY_DATASET/);
   });
 
   test("published reads and drafts both come from Sanity when it's set up", () => {
@@ -76,13 +82,7 @@ describe("choosing the content source", () => {
     );
   });
 
-  test("draft mode without a read token fails loudly when Sanity is required", () => {
-    const env = { ...sanityEnv, SANITY_API_READ_TOKEN: "", CONTENT_SOURCE: "sanity" };
-
-    expect(() => resolveSource(DRAFTS, env)).toThrow(/SANITY_API_READ_TOKEN/);
-  });
-
-  test("draft mode without a read token shows published content when Sanity isn't required", () => {
+  test("draft mode without a read token shows published content", () => {
     const env = { ...sanityEnv, SANITY_API_READ_TOKEN: "" };
 
     expect(resolveSource(DRAFTS, env)).toEqual({

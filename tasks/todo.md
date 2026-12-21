@@ -469,7 +469,7 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Size:** XS
 
 ### Task 25: Vercel, domain and email
-**Description:** Done with Chris; each step is asked first. The Vercel project already exists (Task 6). Set the production env vars including `CONTENT_SOURCE=sanity`, point sciolla.dev at Vercel through Cloudflare DNS, set up chris@sciolla.dev forwarding, point the Sanity webhook at production, and add the production origin to the Sanity project's CORS origins (with credentials) and the Presentation tool.
+**Description:** Done with Chris; each step is asked first. The Vercel project already exists (Task 6). Check the production env vars, point sciolla.dev at Vercel through Cloudflare DNS, set up chris@sciolla.dev forwarding, point the Sanity webhook at production, and add the production origin to the Sanity project's CORS origins (with credentials) and the Presentation tool.
 
 **Acceptance criteria:**
 - [ ] A production deploy at sciolla.dev renders Sanity content. The footer hash matches the deployed commit.
