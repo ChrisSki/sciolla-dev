@@ -488,9 +488,9 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Description:** Run every success criterion in SPEC.md against production.
 
 **Acceptance criteria:**
-- [ ] Every SPEC.md success criterion is checked, with its result recorded.
-- [ ] Lighthouse mobile on production: performance 95+, accessibility 100.
-- [ ] The translator's German and Arabic corrections are applied.
+- [x] Every SPEC.md success criterion is checked, with its result recorded.
+- [x] Lighthouse mobile on production: performance 95+, accessibility 100.
+- [ ] The translator's German and Arabic corrections are applied. Open at launch: the translations aren't back yet.
 
 **Verification:** the full check suite plus Lighthouse reports.
 
@@ -500,8 +500,19 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 
 **Size:** S
 
+**Results (2026-12-21, production at `6d28bf5`):**
+- Local: lint, typecheck, 100 unit tests, `next build` (`/` is `○`) and 43 end-to-end tests pass. The build prints a known warning: the CSS parser doesn't recognize `:target-current` in the case study contents list. It doesn't fail the build.
+- Lighthouse mobile on `/` and `/work/hootsuite`: 100 for performance, accessibility, best practices and SEO. LCP 1.0 s, CLS 0.
+- The 43 end-to-end tests also pass against https://sciolla.dev: X-ray, keyboard, Lab tiles, deploy art hydration, sections, CV download, case study, metadata, 404, favicon, sitemap, robots.txt, llms.txt, axe.
+- Extra production checks pass: each of the six X-ray layers opens from `?xray=` with its button pressed and no console errors or warnings; no horizontal scroll at 360, 390, 768, 1024, 1440 and 1920px on `/` and `/work/hootsuite`, with X-ray off and all on.
+- Builds with `CONTENT_SOURCE=fixtures` and no `.env.local`.
+- The live case study text matches the CV-checked fixture copy exactly, and its only images are the five SVG diagrams.
+- Domain, email, and publish and preview on production: checked with Chris in Task 25.
+- Chris confirmed click-to-edit overlays show in Presentation on production.
+- Chris compared production screenshots at 1440px, at 390px, and with X-ray all on against the mockup artboards: they match.
+
 ### Checkpoint 6: Stage 1 complete
-- [ ] All SPEC.md success criteria are met and reported.
-- [ ] SPEC.md is updated with anything that changed during the build.
+- [x] All SPEC.md success criteria are met and reported.
+- [x] SPEC.md is updated with anything that changed during the build.
 - [ ] Open the Phase 6 PR from `feat/stage-1-phase-6` for Chris to review and merge.
 

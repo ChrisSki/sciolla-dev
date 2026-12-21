@@ -462,22 +462,22 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 
 Stage 1 is done when every item below is true and the actual lint, typecheck, build and test results have been reported.
 
-- [ ] The default view matches the Homepage artboard at 1440px and the phone artboard at 390px in layout, spacing and type sizes. By decision it differs in font families, has no eyebrow or section numbers, and uses monospace for code and data only.
-- [ ] All six X-ray buttons work, can be linked by URL, and match the X-ray artboard with All on.
-- [ ] No element is rendered twice to make an overlay, and there are no duplicate IDs.
-- [ ] The homepage is statically prerendered (`○` or partial prerender in `next build` output, not dynamic per request).
-- [ ] All four Lab tiles work.
-- [ ] Deploy art is seeded at build time and identical on server and client.
-- [ ] All copy outside the Lab demos and UI chrome comes from the CMS client, and the site builds with fixtures and no credentials.
-- [ ] Component and end-to-end tests pass.
-- [ ] Lighthouse mobile: performance 95+, accessibility 100.
-- [ ] No console errors or hydration warnings.
-- [ ] Works from 360px to 1920px, with no horizontal scroll at 390px.
-- [ ] The Hootsuite case study page is live, uses CV facts only, and has no internal screenshots.
-- [ ] The About section and the phone-free CV download work.
-- [ ] Publishing in Sanity Studio updates the live site, and draft preview shows unpublished content with click-to-edit overlays.
-- [ ] Sitemap, robots.txt, llms.txt, Open Graph tags, favicon and the 404 page are in place.
-- [ ] The site is live at sciolla.dev on Vercel, and mail to chris@sciolla.dev reaches Chris.
+- [x] The default view matches the Homepage artboard at 1440px and the phone artboard at 390px in layout, spacing and type sizes. By decision it differs in font families, has no eyebrow or section numbers, and uses monospace for code and data only.
+- [x] All six X-ray buttons work, can be linked by URL, and match the X-ray artboard with All on.
+- [x] No element is rendered twice to make an overlay, and there are no duplicate IDs.
+- [x] The homepage is statically prerendered (`○` or partial prerender in `next build` output, not dynamic per request).
+- [x] All four Lab tiles work.
+- [x] Deploy art is seeded at build time and identical on server and client.
+- [x] All copy outside the Lab demos and UI chrome comes from the CMS client, and the site builds with `CONTENT_SOURCE=fixtures` and no credentials.
+- [x] Component and end-to-end tests pass.
+- [x] Lighthouse mobile: performance 95+, accessibility 100.
+- [x] No console errors or hydration warnings.
+- [x] Works from 360px to 1920px, with no horizontal scroll at 390px.
+- [x] The Hootsuite case study page is live, uses CV facts only, and has no internal screenshots.
+- [x] The About section and the phone-free CV download work.
+- [x] Publishing in Sanity Studio updates the live site, and draft preview shows unpublished content with click-to-edit overlays.
+- [x] Sitemap, robots.txt, llms.txt, Open Graph tags, favicon and the 404 page are in place.
+- [x] The site is live at sciolla.dev on Vercel, and mail to chris@sciolla.dev reaches Chris.
 
 ---
 
