@@ -24,10 +24,10 @@ The Hootsuite case study doesn't change: that work really was Contentful, so its
 | Draft preview | `defineEnableDraftMode` from `next-sanity/draft-mode` at `/api/draft-mode/enable` replaces the hand-written `/api/draft` secret check: the Presentation tool proves the request with a Viewer token. `/api/draft-mode/disable` stays hand-written. Draft reads use the `drafts` perspective, with stega encoding so `<VisualEditing />` can map text to fields. |
 | Revalidate | A GROQ-powered webhook on publish and unpublish calls `POST /api/revalidate`. `parseBody` from `next-sanity/webhook` checks the signature. A valid one calls `revalidateTag("content", { expire: 0 })`; an invalid or missing one returns 401. |
 | Model as code | Schema types in `sanity/schemaTypes/`, validations in the schema (seo title max 70, description 50–170, unique slugs, option lists). No numbered migrations in Stage 1; later content changes use `sanity migration`. |
-| Seed | `npm run cms:seed` writes the fixtures into an empty dataset in one transaction with fixed document IDs, using a write token. It refuses to run on a non-empty dataset. |
+| Seed | `npm run cms:seed` writes the fixtures into an empty dataset in one transaction with fixed document IDs, using a write token. It refuses to run on a non-empty dataset. Removed in Phase 6, once the dataset held real content. |
 | Types | Hand-written `lib/content/types.ts` stays the contract. `sanity typegen` is not adopted in Stage 1, to keep one source of truth while fixtures exist. |
 | X-ray Content panel | Uses Sanity's terms: `schema type: pageHero`, with field types `string` and `text`. Changed in Phase 5 with the rest of the CMS code. |
-| Environment | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (public by design: Studio needs them in the browser), `SANITY_API_READ_TOKEN` (Viewer, draft reads), `SANITY_API_WRITE_TOKEN` (seed only, local), `SANITY_REVALIDATE_SECRET`. `CONTENT_SOURCE` takes `fixtures` or `sanity`. |
+| Environment | `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (public by design: Studio needs them in the browser), `SANITY_API_READ_TOKEN` (Viewer, draft reads), `SANITY_API_WRITE_TOKEN` (seed only, local; dropped with the seed in Phase 6), `SANITY_REVALIDATE_SECRET`. `CONTENT_SOURCE` takes `fixtures` or `sanity`. |
 
 ## Things to verify in Phase 5, before building on them
 

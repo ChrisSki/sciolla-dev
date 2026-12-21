@@ -35,7 +35,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 2. **X-ray system:** five layers plus All, mirrored in the URL.
 3. **Lab:** design-to-live slider, locale stress test, chart (sample values in Stage 1), deploy art.
 4. **Case study page** at `/work/hootsuite`, linked from each CaseStudyCard to its section.
-5. **Sanity operations:** schema as code with an embedded Studio at `/studio`, seed script, draft preview with Visual Editing, revalidate on publish.
+5. **Sanity operations:** schema as code with an embedded Studio at `/studio`, draft preview with Visual Editing, revalidate on publish.
 6. **Site basics:** metadata and Open Graph, sitemap, robots.txt, llms.txt, 404 page, favicon.
 7. **Launch:** live on Vercel at sciolla.dev, with chris@sciolla.dev forwarding to Chris's inbox.
 
@@ -84,7 +84,6 @@ Typecheck: npm run typecheck              # tsc --noEmit
 Test:      npm test                       # vitest run
 Test watch: npm run test:watch            # vitest
 E2E:       npm run test:e2e               # playwright test (builds and starts the app)
-CMS seed:  npm run cms:seed               # fills an empty dataset with fixture content, published
 ```
 
 "Done" for any task means `npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e` pass, with the real output reported.
@@ -121,8 +120,8 @@ lib/
   site/                       → Site URL and the llms.txt builder
 sanity/
   schemaTypes/                → Document and object types
-  seed.ts
 sanity.config.ts              → Studio config: schema, structure, Presentation tool
+sanity.cli.ts                 → Sanity CLI config (dataset import, migrations)
 scripts/
   deploy-info.ts              → Build-time: current and recent commit hashes → generated JSON
 e2e/                          → Playwright specs
@@ -144,7 +143,7 @@ Load the matching skill before writing or reviewing code, and follow it:
 
 - **React and Next.js code** (components, hooks, pages, layouts, data fetching, rendering, bundle size): the `vercel-react-best-practices` skill (`.agents/skills/vercel-react-best-practices`).
 - **HTML, CSS and browser-side code** (markup, styling, layout, browser APIs, accessibility, forms, motion, images, Core Web Vitals): the `modern-web-guidance` skill.
-- **Server-only code** (build scripts, route handlers, Sanity schema, queries and seed): no extra skill. Follow the bundled Next.js docs, the installed `next-sanity` docs and Sanity's docs.
+- **Server-only code** (build scripts, route handlers, Sanity schema and queries): no extra skill. Follow the bundled Next.js docs, the installed `next-sanity` docs and Sanity's docs.
 - **Design quality** for any UI work: the Impeccable skill's craft rules. Where they conflict with the mockup, Impeccable wins. This includes themed browser surfaces (text selection, focus ring, caret), `text-wrap: balance` on headings and `text-wrap: pretty` on body copy.
 - **Next.js APIs:** the bundled docs in `node_modules/next/dist/docs/` still decide how an API works in this version. If a skill's advice conflicts with them, the bundled docs win, and the conflict gets flagged to Chris.
 
@@ -353,13 +352,13 @@ Order comes from array position. `lib/content/types.ts` mirrors this table: Phas
 ## CMS Operations
 
 - **Model as code:** schema types in `sanity/schemaTypes/`, registered in `sanity.config.ts`, with the validations from the content model. Studio is embedded at `/studio`, disallowed in `robots.txt` and marked `noindex`. Later content changes use `sanity migration`.
-- **Seed:** `npm run cms:seed` writes `lib/content/fixtures.json` into an empty dataset in one transaction, with fixed document IDs, as published documents. It refuses to run on a non-empty dataset. This includes the launch build log entries.
-- **Fixtures:** without a Sanity project ID the site reads `lib/content/fixtures.json`, in the same shape, so it builds and tests offline. Tests always use fixtures. `CONTENT_SOURCE` overrides the choice: `fixtures` always reads fixtures (tests, and local work before the dataset is seeded), and `sanity` always reads Sanity and fails the build if the project ID or dataset is missing (Vercel production, from launch).
+- **Content lives in Sanity.** The dataset was filled once from the fixtures in Phase 5. The seed script was removed in Phase 6: content is edited in Studio, and one-off bulk adds use `sanity dataset import --missing`, which skips document IDs that already exist.
+- **Fixtures:** `lib/content/fixtures.json` is test data in the same shape as Sanity content, not a copy of it, and isn't kept in sync. Without a Sanity project ID the site reads it, so it builds and tests offline. Tests always use fixtures. `CONTENT_SOURCE` overrides the choice: `fixtures` always reads fixtures (tests, and offline work), and `sanity` always reads Sanity and fails the build if the project ID or dataset is missing (Vercel production, from launch).
 - **Reads:** GROQ queries through `@sanity/client`, with projections that return the plain types in `lib/content/types.ts`. Published reads use the CDN and need no token: the dataset is public, like the site.
 - **Caching:** every CMS read runs in a `'use cache'` function tagged with one content tag (`content`).
 - **Revalidate on publish:** a GROQ-powered Sanity webhook on publish and unpublish calls `POST /api/revalidate`. `parseBody` from `next-sanity/webhook` checks its signature against `SANITY_REVALIDATE_SECRET`. A valid signature calls `revalidateTag("content", { expire: 0 })`, so the next visit gets published content, not a stale copy. An invalid or missing signature returns 401 and revalidates nothing.
 - **Draft preview:** the Presentation tool in Studio shows the site in an iframe and opens `/api/draft-mode/enable`, built with `defineEnableDraftMode` from `next-sanity/draft-mode`, which checks the request against Studio's preview secret using a Viewer token. It must only redirect within this site: if the library doesn't guarantee that, the route adds the check. Content reads follow Sanity's setup for Cache Components: `defineLive` with `sanityFetch`, and `<SanityLive />` in the site layout, which refreshes the preview when drafts change and revalidates published content. Pages resolve Draft Mode outside `'use cache'` and pass the perspective and stega into the cached reads. In Draft Mode, reads use the `drafts` perspective with stega encoding, and `<VisualEditing />` adds click-to-edit overlays. The draft banner (with an exit button that posts to `/api/draft-mode/disable`) is hidden inside Presentation, where exiting would cut Studio's connection. These render inside a Suspense boundary, so pages keep their static shell. Visitors download `<SanityLive />` (about 1.5 kB gzipped) but none of the overlay or banner code or CSS. Stega is off for metadata, static params, `llms.txt` and anything used as an ID, link or lookup key. See [docs/visual-editing.md](docs/visual-editing.md).
-- **Secrets and config** (Vercel environment variables only, never in git): `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` (public by design, Studio needs them in the browser), `SANITY_API_READ_TOKEN` (Viewer, for drafts), `SANITY_API_WRITE_TOKEN` (seed only, local), `SANITY_REVALIDATE_SECRET`. Commit a `.env.example` with names only.
+- **Secrets and config** (Vercel environment variables only, never in git): `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` (public by design, Studio needs them in the browser), `SANITY_API_READ_TOKEN` (Viewer, for drafts), `SANITY_REVALIDATE_SECRET`. Commit a `.env.example` with names only.
 
 ---
 
@@ -508,6 +507,6 @@ None for Stage 1. Stage 2's chart script will need full git history on Vercel; d
 
 - **Translation review:** Chris has the German and Arabic strings checked by a translator before launch.
 - **Hero copy:** the mockup's headline and intro are used as-is for now.
-- **Build log entries:** the agent writes the launch entries during Stage 1, in the fixtures, and the seed publishes them. Each entry describes real Stage 1 work, and its date comes from the commits that did that work. Chris writes entries himself in Sanity Studio after Stage 1.
+- **Build log entries:** the agent writes the launch entries during Stage 1 and imports them into Sanity with `sanity dataset import --missing` (changed in Phase 6, when the seed was removed). Each entry describes real Stage 1 work, and its date comes from the commits that did that work. Chris writes entries himself in Sanity Studio after Stage 1.
 - **Next deploy history:** the button cycles through the last 5 commit hashes.
 - **Sanity project:** Chris creates the project and an empty public `production` dataset before Phase 5, so the seed can run against it. (Replaces the earlier Contentful space, 2026-12-18.)

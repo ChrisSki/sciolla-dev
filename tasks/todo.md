@@ -452,18 +452,19 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 ## Phase 6: Launch
 
 ### Task 24: Build log entries
-**Description:** Write the launch build log entries from real Stage 1 work, dated from the commits that did it, and seed them.
+**Description:** Write the launch build log entries from real Stage 1 work, dated from the commits that did it, and import them into Sanity with `sanity dataset import --missing`. The seed script is removed: the dataset holds real content, and fixtures become test data that isn't kept in sync with Sanity.
 
 **Acceptance criteria:**
-- [ ] Entries cover real Stage 1 milestones, dated from commit dates, and each `madeWith` is accurate.
-- [ ] Chris reviews the entries before they're published.
-- [ ] Entries are in the fixtures and published to Sanity.
+- [x] Entries cover real Stage 1 milestones, dated from commit dates, and each `madeWith` is accurate.
+- [x] Chris reviews the entries before they're published.
+- [x] Entries are published to Sanity. The fixtures keep their three entries as test data.
+- [x] The seed script, its test, the `cms:seed` npm script and the direct `@sanity/client` dependency are removed.
 
 **Verification:** component test still passes. Manual: entries show on the homepage.
 
 **Dependencies:** Tasks 13, 21
 
-**Files:** `lib/content/fixtures.json`
+**Files:** `sanity/seed.ts`, `sanity/seed.test.ts`, `package.json`, `.env.example`, SPEC.md
 
 **Size:** XS
 

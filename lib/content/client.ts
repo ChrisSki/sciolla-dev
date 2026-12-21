@@ -19,7 +19,7 @@ type Source = "fixtures" | "sanity";
 
 /**
  * CONTENT_SOURCE picks where content comes from:
- * - "fixtures": always fixtures (tests, and local work before the dataset is seeded).
+ * - "fixtures": always fixtures (tests, and offline work).
  * - "sanity": always Sanity; a missing project ID, dataset or (in Draft Mode)
  *   read token throws, so a misconfigured production deploy can't quietly
  *   ship fixture content.

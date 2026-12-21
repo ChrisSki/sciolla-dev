@@ -75,7 +75,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 ### Checkpoint 5: Live CMS
 
 ### Phase 6: Launch
-- [ ] Task 24: Build log entries
+- [x] Task 24: Build log entries
 - [ ] Task 25: Vercel, domain and email
 - [ ] Task 26: Launch audit
 
@@ -99,7 +99,7 @@ Phase 5 (Sanity operations, Tasks 21–23) waits for both. It moves `app/layout.
 | X-ray causes a hydration mismatch or layout shift | High | Built early (Task 8). End-to-end tests for hydration warnings, layout shift and duplicate IDs run at Checkpoint 2. |
 | Something makes the homepage dynamic (`searchParams`, `cookies`, uncached fetch) | Med | `next build` output is checked at every checkpoint. The homepage must not be `ƒ` (dynamic). |
 | New fonts hurt Lighthouse performance or CLS | Med | Fonts go through `next/font`, which self-hosts them and adjusts fallback metrics. Subset and limit weights. Lighthouse runs at Checkpoint 3, not just at launch. |
-| Fixtures and the Sanity schema drift apart | Med | The schema (Task 21) is written from `lib/content/types.ts`. The seed pushes `fixtures.json` and Studio validates it, so a mismatch shows up in the seed. |
+| Fixtures and the Sanity schema drift apart | Med | The schema (Task 21) is written from `lib/content/types.ts`. The seed pushed `fixtures.json` once and Studio validated it. After the seed's removal in Phase 6, fixtures are test data and only TypeScript keeps them in shape. |
 | Embedded Studio or draft mode makes the homepage dynamic or heavier | Med | Studio lives in its own route group. Draft-only UI sits in a Suspense boundary. Checkpoint 5 checks `next build` (`○` for `/`) and the homepage's First Load JS. |
 | A misconfigured deploy silently serves fixture content | Med | Production builds throw on missing credentials (see Architecture Decisions). |
 | German or Arabic strings are wrong | Low | Chris's translator reviews them in Task 26, before launch. |
