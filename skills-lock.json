@@ -105,6 +105,13 @@
       "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "cd6468b3fa292d0c1625ebf275e0221d14858b77",
+      "computedHash": "b8aa2b17eacffd2d44122e1fe104c456d1998e3a8272a8ad33329980e9b2113a",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "incremental-implementation": {
       "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
       "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa",
