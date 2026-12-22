@@ -24,7 +24,7 @@ test.each([
   const wrong: number[] = [];
   // Every frame at 60 a second.
   for (let t = 0; t <= END; t += 1000 / 60) {
-    const frame = sceneAt(model, 1, t);
+    const frame = sceneAt(model, t);
     const camera = cameraFor(frame, size);
     const drawn = backToFront(frame.boxes, camera);
     const slab = drawn.findIndex((box) => box.look === "slab");

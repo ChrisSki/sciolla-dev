@@ -48,6 +48,8 @@ const THICK = 0.2;
 /** How far below the plank the next version is built, before it's uploaded. */
 const GAP = 0.9;
 const FLIGHT = 700;
+/** The slab tips up to show its underside, as the first files set off. */
+const LIFT = 800;
 /** Into the live beat, the moment the new version takes over. */
 export const SWAP = 560;
 
@@ -135,9 +137,9 @@ export function buildModel({ files, bundles }: DeployRecording): Model {
     });
   });
   tiles.sort((a, b) => a.order - b.order);
-  const window = LENGTH.code - FLIGHT - 200;
+  const window = LENGTH.code - LIFT - 400;
   tiles.forEach((tile, i) => {
-    tile.arrives = FLIGHT + (i / (tiles.length - 1)) * window;
+    tile.arrives = LIFT + 200 + (i / (tiles.length - 1)) * window;
   });
 
   return { slots, files: tiles, plank, pagesAt: slots[0].x };
@@ -159,41 +161,36 @@ function place(slot: Slot, side: 1 | -1, from: number, to: number, grow = 1, dx 
   };
 }
 
-/**
- * The picture at playback time `t` (ms). `tip` is how far the hold has tipped
- * the slab up before the replay starts, 0 to 1.
- */
-export function sceneAt(model: Model, tip: number, t: number): Frame {
+/** The picture at playback time `t` (ms). */
+export function sceneAt(model: Model, t: number): Frame {
   const { slots, plank } = model;
   const boxes: Box[] = [{ min: [-plank[0], -plank[1], -plank[2]], max: plank, look: "slab", alpha: 1 }];
   const fliers: Flier[] = [];
   const done = t >= END;
 
   // The camera.
-  const lifted = inOut(clamp(tip));
   const playing = t > 0;
   const S = START;
   const REST = { tilt: 0, turn: 1, zoom: 1.08, y: 0.9 };
   const BUILD = { tilt: -56, turn: 0.7, zoom: 0.94, y: -0.5 };
   const close: [number, number] = [model.pagesAt, -2];
   const focusOn = track([[S.pages, 0], [S.pages + 800, 1], [S.upload, 1], [S.upload + 900, 0]], t);
-  const pose = playing
-    ? {
-        tilt: track(
-          [[S.pages, BUILD.tilt], [S.pages + 800, -74], [S.upload, -74], [S.upload + 900, BUILD.tilt],
-           [S.live - 450, BUILD.tilt], [S.live, -48], [S.live + 950, -184], [S.live + 1250, -180]], t),
-        turn: track([[S.pages, BUILD.turn], [S.pages + 800, 0.35], [S.upload, 0.35], [S.live, 0], [S.live + 1000, -REST.turn]], t),
-        zoom: track(
-          [[S.pages, BUILD.zoom], [S.pages + 800, 1.5], [S.upload, 1.5], [S.upload + 900, BUILD.zoom],
-           [S.live, BUILD.zoom], [S.live + 1000, REST.zoom]], t),
-        focus: [close[0] * focusOn, lerp(track([[S.live, BUILD.y], [S.live + 1000, -REST.y]], t), close[1], focusOn)] as [number, number],
-      }
-    : {
-        tilt: lerp(REST.tilt, BUILD.tilt, lifted),
-        turn: lerp(REST.turn, BUILD.turn, lifted),
-        zoom: lerp(REST.zoom, BUILD.zoom, lifted),
-        focus: [0, lerp(REST.y, BUILD.y, lifted)] as [number, number],
-      };
+  const pose = {
+    tilt: track(
+      [[0, REST.tilt], [LIFT, BUILD.tilt], [S.pages, BUILD.tilt], [S.pages + 800, -74], [S.upload, -74],
+       [S.upload + 900, BUILD.tilt], [S.live - 450, BUILD.tilt], [S.live, -48], [S.live + 950, -184],
+       [S.live + 1250, -180]], t),
+    turn: track(
+      [[0, REST.turn], [LIFT, BUILD.turn], [S.pages, BUILD.turn], [S.pages + 800, 0.35], [S.upload, 0.35],
+       [S.live, 0], [S.live + 1000, -REST.turn]], t),
+    zoom: track(
+      [[0, REST.zoom], [LIFT, BUILD.zoom], [S.pages, BUILD.zoom], [S.pages + 800, 1.5], [S.upload, 1.5],
+       [S.upload + 900, BUILD.zoom], [S.live, BUILD.zoom], [S.live + 1000, REST.zoom]], t),
+    focus: [
+      close[0] * focusOn,
+      lerp(track([[0, REST.y], [LIFT, BUILD.y], [S.live, BUILD.y], [S.live + 1000, -REST.y]], t), close[1], focusOn),
+    ] as [number, number],
+  };
 
   // The version on top: live until the swap, then it empties and falls away.
   const sinceSwap = t - S.live - SWAP;

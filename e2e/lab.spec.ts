@@ -69,14 +69,6 @@ async function openWithClock(page: Page) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** Presses the mouse on the button and keeps it down for `ms`. */
-async function pressFor(page: Page, button: Locator, ms: number) {
-  await button.scrollIntoViewIfNeeded();
-  await button.hover();
-  await page.mouse.down();
-  await page.clock.runFor(ms);
-}
-
 const pixels = (picture: Locator) =>
   picture.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
 
@@ -95,7 +87,7 @@ const looksLike = (picture: Locator, before: string) =>
     return a.every((value, i) => Math.abs(value - b[i]) <= 24);
   }, before);
 
-test("holding the button ships a version, and the next hold starts over", async ({ page }) => {
+test("one press ships a version, and the next press starts over", async ({ page }) => {
   // A production build reports hydration mismatches as minified React errors
   // (#418, #423, #425) without the word "hydration", so any error fails.
   const problems: string[] = [];
@@ -109,47 +101,41 @@ test("holding the button ships a version, and the next hold starts over", async 
   await expect(tile).toContainText("0.0 s");
   const before = await pixels(picture);
 
-  await pressFor(page, button, 1200);
-  await page.mouse.up();
-  // Letting go after it takes off doesn't pause it.
+  await button.click();
   await expect(button).toHaveText("Pause");
   await expect(tile).toContainText("101 source files");
 
   await page.clock.runFor(16_000);
   await expect(tile).toContainText("Zero downtime");
   await expect(tile).toContainText("16.4 s");
-  await expect(button).toHaveText("Hold to ship");
+  await expect(button).toHaveText("Ship it");
   // The new version now stands where the old one did.
   expect(await looksLike(picture, before)).toBe(true);
 
-  await pressFor(page, button, 1200);
-  await page.mouse.up();
+  await button.click();
   await expect(button).toHaveText("Pause");
   await expect(tile).toContainText("101 source files");
   expect(problems).toEqual([]);
 });
 
-test("letting go early ships nothing", async ({ page }) => {
+test("on a touchscreen, a tap ships and another pauses", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
   await openWithClock(page);
-  const { tile, button, picture } = deployReplay(page);
-  const before = await pixels(picture);
+  const { button } = deployReplay(page);
 
-  await pressFor(page, button, 300);
-  expect(await looksLike(picture, before)).toBe(false);
-  await page.mouse.up();
-  await page.clock.runFor(2000);
-
-  await expect(button).toHaveText("Hold to ship");
-  await expect(tile).toContainText("0.0 s");
-  expect(await looksLike(picture, before)).toBe(true);
+  await button.tap();
+  await expect(button).toHaveText("Pause");
+  await button.tap();
+  await expect(button).toHaveText("Play");
+  await context.close();
 });
 
 test("the replay pauses, scrubs by keyboard and plays on from there", async ({ page }) => {
   await openWithClock(page);
   const { tile, button, timeline } = deployReplay(page);
-  await pressFor(page, button, 1200);
-  await page.mouse.up();
-  await page.clock.runFor(50);
+  await button.click();
+  await page.clock.runFor(1000);
   await button.click();
   await expect(button).toHaveText("Play");
 
@@ -167,7 +153,7 @@ test("the replay pauses, scrubs by keyboard and plays on from there", async ({ p
   await expect(tile).toContainText("Zero downtime");
 });
 
-test("with reduced motion, one press ships and each stage is a still", async ({ page }) => {
+test("with reduced motion, each stage is a still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openWithClock(page);
   const { tile, button, timeline, picture } = deployReplay(page);

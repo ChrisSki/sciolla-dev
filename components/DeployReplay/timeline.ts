@@ -6,7 +6,7 @@ export const BEATS = ["code", "compile", "check", "pages", "upload", "live"] as 
 export type Beat = (typeof BEATS)[number];
 
 export const LENGTH: Record<Beat, number> = {
-  code: 2600,
+  code: 3000,
   compile: 1900,
   check: 2800,
   pages: 3400,

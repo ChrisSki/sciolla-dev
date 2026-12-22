@@ -30,7 +30,7 @@ test("the Lab opens with its intro and shows its tiles in order", () => {
   expect(within(chart).getByRole("heading", { level: 3 })).toHaveTextContent("This site, visualized");
   expect(within(chart).getByRole("img", { name: /components per month/ })).toBeInTheDocument();
   expect(within(replay).getByRole("heading", { level: 3 })).toHaveTextContent("Replay a deploy");
-  expect(within(replay).getByRole("button", { name: "Hold to ship" })).toBeInTheDocument();
+  expect(within(replay).getByRole("button", { name: "Ship it" })).toBeInTheDocument();
 });
 
 test("with Components on, the tile's tag names its variant", async () => {

@@ -316,10 +316,10 @@ Each tile runs live on the page.
 - `role="img"` with a text summary of the values.
 
 **Replay a deploy (generative)**
-- Replays one real production deploy of this site, the launch (commit `3d7ce7f`). Hold the button to ship. The live version stands on top of a slab while the next one is built on its underside: files arrive, pack into bundles, get checked, and prerender into miniatures of the real pages. Then the slab turns over.
+- Replays one real production deploy of this site, the launch (commit `3d7ce7f`). Press the button to ship. The live version stands on top of a slab while the next one is built on its underside: files arrive, pack into bundles, get checked, and prerender into miniatures of the real pages. Then the slab turns over.
 - The clock shows stage times from Vercel's build log. Playback is paced to about 15 seconds. File and bundle sizes are real. Which file goes into which bundle, which block shows which page, and the length of the flip are illustrative, and no copy says otherwise. The data and its sources are in `lib/deploy-art/launch.ts`.
-- Letting go early ships nothing. A replay can be paused, and scrubbed on the timeline. A click with no hold, as assistive tech sends, starts it too.
-- With reduced motion, one press ships, and each stage is a still that cross-fades to the next.
+- A replay can be paused, and scrubbed on the timeline.
+- With reduced motion, each stage is a still that cross-fades to the next.
 - Drawn on a 2D canvas as a pure function of time, with no dependencies. It pauses when scrolled out of view.
 - The footer shows the build's own commit, captured by `scripts/deploy-info.ts` from `VERCEL_GIT_COMMIT_SHA`, then `git rev-parse HEAD`, then a fixed fallback.
 

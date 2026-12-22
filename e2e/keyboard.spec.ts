@@ -65,13 +65,10 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
   await page.keyboard.press("ArrowLeft");
   await expect(slider).toHaveValue("49");
 
-  // Holding Space ships, letting go doesn't pause it, and pressing again does.
-  const ship = lab.getByRole("button", { name: "Hold to ship" });
+  const ship = lab.getByRole("button", { name: "Ship it" });
   await tabTo(page, ship);
   await expectFocusRing(ship);
-  await page.keyboard.down("Space");
-  await expect(lab.getByRole("button", { name: "Pause" })).toBeFocused();
-  await page.keyboard.up("Space");
+  await page.keyboard.press("Space");
   await expect(lab.getByRole("button", { name: "Pause" })).toBeFocused();
   await page.keyboard.press("Space");
   await expect(lab.getByRole("button", { name: "Play" })).toBeFocused();

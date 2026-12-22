@@ -10,22 +10,22 @@ const underneath = (boxes: Box[]) => boxes.filter((box) => box.max[1] < 0);
 
 test("a full version of the site is live at every moment of the replay", () => {
   for (let t = 0; t <= END; t += 100) {
-    const { boxes } = sceneAt(model, 1, t);
+    const { boxes } = sceneAt(model, t);
     const live = t < START.live + SWAP ? onTop(boxes) : underneath(boxes);
     expect(live.filter((box) => box.look === "ink"), `at ${t} ms`).toHaveLength(launch.bundles.length);
   }
 });
 
 test("every file arrives before they're packed into bundles", () => {
-  const arrived = sceneAt(model, 1, START.compile);
+  const arrived = sceneAt(model, START.compile);
   expect(arrived.fliers).toHaveLength(0);
   expect(underneath(arrived.boxes)).toHaveLength(launch.files.length);
-  expect(underneath(sceneAt(model, 1, START.check).boxes)).toHaveLength(launch.bundles.length);
+  expect(underneath(sceneAt(model, START.check).boxes)).toHaveLength(launch.bundles.length);
 });
 
 test("nothing counts as checked until the scan has passed it", () => {
   const checked = (t: number) =>
-    underneath(sceneAt(model, 1, t).boxes).filter((box) => box.look === "ink").length;
+    underneath(sceneAt(model, t).boxes).filter((box) => box.look === "ink").length;
   const halfway = checked(START.check + LENGTH.check / 2);
   expect(checked(START.check)).toBe(0);
   expect(halfway).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ test("nothing counts as checked until the scan has passed it", () => {
 });
 
 test("all three pages are finished before the new version is uploaded", () => {
-  const pages = underneath(sceneAt(model, 1, START.upload).boxes).flatMap((box) => box.page ?? []);
+  const pages = underneath(sceneAt(model, START.upload).boxes).flatMap((box) => box.page ?? []);
   expect(pages.map((page) => page.index).sort()).toEqual([0, 1, 2]);
   expect(pages.every((page) => page.drawn === 1)).toBe(true);
 });

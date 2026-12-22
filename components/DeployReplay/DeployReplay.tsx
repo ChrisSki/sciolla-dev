@@ -10,8 +10,6 @@ import styles from "./DeployReplay.module.css";
 
 type Phase = "idle" | "playing" | "paused" | "done";
 
-const HOLD_MS = 900;
-const RELEASE_MS = 280;
 const FADE_MS = 350;
 
 const t = (id: MessageId, vars?: Record<string, string>) => translate(uiLocale, id, vars);
@@ -24,7 +22,7 @@ const subscribeReduced = (onChange: () => void) => {
 };
 
 /**
- * Replays one recorded deploy. Hold the button and the slab tips up, the new
+ * Replays one recorded deploy. Press the button and the slab tips up, the new
  * version is built on its underside while the old one stays on top, and then
  * it turns over.
  */
@@ -42,7 +40,6 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const clock = useRef<HTMLSpanElement>(null);
   const slider = useRef<HTMLInputElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
   const liveTag = useRef<HTMLSpanElement>(null);
   const nextTag = useRef<HTMLSpanElement>(null);
 
@@ -51,9 +48,6 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
     phase: "idle" as Phase,
     beat: "code" as Beat,
     t: 0,
-    hold: 0,
-    holding: false,
-    gesture: false,
     frame: 0,
     last: 0,
     theme: null as Theme | null,
@@ -72,7 +66,6 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
       const state = engine.current;
       const el = canvas.current;
       const context = el?.getContext("2d");
-      const tip = state.phase === "idle" || state.phase === "done" ? state.hold : 1;
 
       if (el && context) {
         if (!state.theme) {
@@ -87,7 +80,7 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
         const ratio = el.width / Math.max(1, size.width);
         const show = (time: number, alpha: number) => {
           context.globalAlpha = alpha;
-          paint(context, sceneAt(model, time > 0 ? 1 : tip, time), size, state.theme!);
+          paint(context, sceneAt(model, time), size, state.theme!);
         };
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
         context.clearRect(0, 0, size.width, size.height);
@@ -115,7 +108,6 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
         slider.current.value = String(Math.round((state.t / END) * 1000));
         slider.current.style.setProperty("--played", String(state.t / END));
       }
-      button.current?.style.setProperty("--hold", String(state.phase === "idle" || state.phase === "done" ? state.hold : 0));
       const swapped = state.t >= START.live + SWAP;
       if (nextTag.current) {
         const building = state.phase !== "idle" && state.t > 0 && !swapped;
@@ -132,22 +124,11 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
       const state = engine.current;
       const dt = Math.min(50, now - state.last);
       state.last = now;
-      const resting = state.phase === "idle" || state.phase === "done";
 
-      if (resting && state.holding) {
-        state.hold = Math.min(1, state.hold + dt / HOLD_MS);
-        if (state.hold >= 1) {
-          state.holding = false;
-          state.phase = "playing";
-          setPhase("playing");
-        }
-      } else if (resting && state.hold > 0) {
-        state.hold = Math.max(0, state.hold - dt / RELEASE_MS);
-      } else if (state.phase === "playing") {
+      if (state.phase === "playing") {
         state.t = Math.min(END, state.t + dt);
         if (state.t >= END) {
           state.phase = "done";
-          state.hold = 0;
           setPhase("done");
         }
       }
@@ -160,8 +141,7 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
       draw(now);
 
       const fading = now - state.fadeAt < FADE_MS;
-      const moving = state.phase === "playing" || (state.phase !== "paused" && (state.holding || state.hold > 0));
-      state.frame = moving || fading ? requestAnimationFrame(step) : 0;
+      state.frame = state.phase === "playing" || fading ? requestAnimationFrame(step) : 0;
     },
     [draw],
   );
@@ -178,51 +158,18 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
     setPhase(next);
   }, []);
 
-  /** Back to the start. A finished replay looks the same as a fresh one. */
-  const rewind = () => {
+  const onPress = () => {
     const state = engine.current;
-    state.t = 0;
-    state.hold = 0;
-    state.still = 0;
-    state.fadeAt = -Infinity;
-  };
-
-  const startHold = () => {
-    const state = engine.current;
-    if (state.phase === "done") {
-      rewind();
-      setEnginePhase("idle");
-    }
-    state.holding = true;
-    state.gesture = true;
-    run();
-  };
-
-  const endHold = () => {
-    const state = engine.current;
-    if (!state.gesture) return;
-    state.holding = false;
-    // The click that follows this release belongs to the hold.
-    setTimeout(() => {
-      state.gesture = false;
-    });
-  };
-
-  const canHold = () => {
-    const { phase: now } = engine.current;
-    return (now === "idle" || now === "done") && !reducedRef.current;
-  };
-
-  const onClick = () => {
-    const state = engine.current;
-    if (state.gesture) return;
     if (state.phase === "playing") {
       setEnginePhase("paused");
       return;
     }
-    // Paused, or a click with no hold: assistive tech, or reduced motion.
-    if (state.phase !== "paused" || state.t >= END) rewind();
-    state.hold = 1;
+    if (state.phase === "done") {
+      // Back to the start, which looks the same as the end.
+      state.t = 0;
+      state.still = 0;
+      state.fadeAt = -Infinity;
+    }
     setEnginePhase("playing");
     run();
   };
@@ -230,8 +177,6 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
   const onScrub = (value: number) => {
     const state = engine.current;
     state.t = (value / 1000) * END;
-    state.hold = 0;
-    state.holding = false;
     state.fadeAt = -Infinity;
     setEnginePhase(state.t >= END ? "done" : "paused");
     cancelAnimationFrame(state.frame);
@@ -285,7 +230,7 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
       ? t("lab.replay.pause")
       : phase === "paused"
         ? t("lab.replay.play")
-        : t(reduced ? "lab.replay.ship" : "lab.replay.hold");
+        : t("lab.replay.ship");
 
   return (
     <div className={styles.replay}>
@@ -304,31 +249,8 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
         <p className={styles.caption} aria-live="polite">
           {caption}
         </p>
-        <button
-          ref={button}
-          type="button"
-          className={styles.button}
-          onPointerDown={(event) => {
-            if (event.button !== 0 || !canHold()) return;
-            // Drifting off the button mid-hold doesn't end the hold.
-            event.currentTarget.setPointerCapture(event.pointerId);
-            startHold();
-          }}
-          onPointerUp={endHold}
-          onPointerCancel={endHold}
-          onKeyDown={(event) => {
-            if ((event.key === " " || event.key === "Enter") && !event.repeat && canHold()) startHold();
-          }}
-          onKeyUp={(event) => {
-            if (event.key === " " || event.key === "Enter") endHold();
-          }}
-          onBlur={endHold}
-          onContextMenu={(event) => {
-            if (engine.current.holding) event.preventDefault();
-          }}
-          onClick={onClick}
-        >
-          <span className={styles.label}>{label}</span>
+        <button type="button" className={styles.button} onClick={onPress}>
+          {label}
         </button>
       </div>
 
