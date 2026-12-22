@@ -146,7 +146,7 @@ test("the replay pauses, scrubs by keyboard and plays on from there", async ({ p
   await page.keyboard.press("PageDown");
   await page.keyboard.press("PageDown");
   await expect(timeline).toHaveAttribute("aria-valuetext", "Upload");
-  await expect(tile).toContainText("Production still serves the old one.");
+  await expect(tile).toContainText("The new version uploads while the old one stays live.");
 
   await button.click();
   await page.clock.runFor(6000);

@@ -72,7 +72,7 @@
   "lab.replay.caption.compile": "Compiled and minified. The homepage loads {bundles} JS and CSS bundles.",
   "lab.replay.caption.check": "Type check. One error fails the build, and production never changes.",
   "lab.replay.caption.pages": "Static generation. Pages are prerendered to HTML at build time.",
-  "lab.replay.caption.upload": "Uploaded as an immutable deployment. Production still serves the old one.",
+  "lab.replay.caption.upload": "The new version uploads while the old one stays live.",
   "lab.replay.caption.live": "The production alias moves to the new deployment. Zero downtime.",
   "lab.replay.beat.ready": "Ready",
   "lab.replay.beat.code": "Clone and install",
