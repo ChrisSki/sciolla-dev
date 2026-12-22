@@ -2,6 +2,7 @@ import { XrayFrame } from "@/components/xray/XrayFrame";
 import type { CaseStudy } from "@/lib/content/types";
 import { Illustration } from "./illustrations";
 import styles from "./CaseStudyCard.module.css";
+import Link from "next/link";
 
 /**
  * One case study on the homepage. The title is the link; its hit area is
@@ -16,9 +17,9 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
           {caseStudy.company} · {caseStudy.year}
         </p>
         <h3 className={styles.title}>
-          <a href={`/work/hootsuite#${caseStudy.anchor}`} className={styles.link}>
+          <Link href={`/work/hootsuite#${caseStudy.anchor}`} className={styles.link}>
             {caseStudy.title}
-          </a>
+          </Link>
         </h3>
       </header>
       <p className={styles.result}>{caseStudy.result}</p>
