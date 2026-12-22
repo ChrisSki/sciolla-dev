@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 test("the design-to-live slider works by keyboard", async ({ page }) => {
   await page.goto("/");
@@ -51,7 +51,43 @@ test("the locale cards wrap without overflowing at 360px", async ({ page }) => {
   ).toBe(true);
 });
 
-test("the deploy art hydrates cleanly, and Next deploy moves the tile and footer together", async ({ page }) => {
+/** What a visitor uses in the deploy replay. */
+function deployReplay(page: Page) {
+  const tile = page.getByRole("article").filter({ hasText: "Replay a deploy" });
+  return {
+    tile,
+    button: tile.getByRole("button"),
+    timeline: tile.getByRole("slider", { name: "Deploy timeline" }),
+    picture: tile.getByRole("img"),
+  };
+}
+
+/** Opens the homepage on a clock the test controls, with the site's font loaded. */
+async function openWithClock(page: Page) {
+  await page.clock.install();
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+}
+
+const pixels = (picture: Locator) =>
+  picture.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+
+/** Whether the picture looks the way it did, allowing for rounding in edge pixels. */
+const looksLike = (picture: Locator, before: string) =>
+  picture.evaluate(async (el, url) => {
+    const canvas = el as HTMLCanvasElement;
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const old = new OffscreenCanvas(canvas.width, canvas.height).getContext("2d")!;
+    old.drawImage(image, 0, 0);
+    const read = (context: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D) =>
+      context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const [a, b] = [read(old), read(canvas.getContext("2d")!)];
+    return a.every((value, i) => Math.abs(value - b[i]) <= 24);
+  }, before);
+
+test("one press ships a version, and the next press starts over", async ({ page }) => {
   // A production build reports hydration mismatches as minified React errors
   // (#418, #423, #425) without the word "hydration", so any error fails.
   const problems: string[] = [];
@@ -60,39 +96,104 @@ test("the deploy art hydrates cleanly, and Next deploy moves the tile and footer
   });
   page.on("pageerror", (error) => problems.push(error.message));
 
-  await page.goto("/");
-  const tile = page.getByRole("article").filter({ hasText: "Deploy art" });
-  const footer = page.getByRole("contentinfo");
-  const commit = tile.getByText(/^commit [0-9a-f]{7}$/);
+  await openWithClock(page);
+  const { tile, button, picture } = deployReplay(page);
+  await expect(tile).toContainText("0.0 s");
+  const before = await pixels(picture);
 
-  const first = (await commit.textContent())!.slice(-7);
-  await expect(footer).toContainText(`deploy ${first}`);
+  await button.click();
+  await expect(button).toHaveText("Pause");
+  await expect(tile).toContainText("101 source files");
 
-  await tile.getByRole("button", { name: "Next deploy" }).click();
-  // On a repo with one commit there's nothing to move to; this repo has more.
-  await expect(commit).not.toHaveText(`commit ${first}`);
-  const second = (await commit.textContent())!.slice(-7);
-  await expect(footer).toContainText(`deploy ${second}`);
+  await page.clock.runFor(16_000);
+  await expect(tile).toContainText("Zero downtime");
+  await expect(tile).toContainText("16.4 s");
+  await expect(button).toHaveText("Ship it");
+  // The new version now stands where the old one did.
+  expect(await looksLike(picture, before)).toBe(true);
 
+  await button.click();
+  await expect(button).toHaveText("Pause");
+  await expect(tile).toContainText("101 source files");
   expect(problems).toEqual([]);
 });
 
-test("the Lab sets its four tiles two per row on desktop and stacks them on phones", async ({ page }) => {
-  const tops = async () => {
+test("on a touchscreen, a tap ships and another pauses", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await openWithClock(page);
+  const { button } = deployReplay(page);
+
+  await button.tap();
+  await expect(button).toHaveText("Pause");
+  await button.tap();
+  await expect(button).toHaveText("Play");
+  await context.close();
+});
+
+test("the replay pauses, scrubs by keyboard and plays on from there", async ({ page }) => {
+  await openWithClock(page);
+  const { tile, button, timeline } = deployReplay(page);
+  await button.click();
+  await page.clock.runFor(1000);
+  await button.click();
+  await expect(button).toHaveText("Play");
+
+  await timeline.focus();
+  await page.keyboard.press("End");
+  await expect(timeline).toHaveAttribute("aria-valuetext", "Live");
+  await expect(tile).toContainText("16.4 s");
+  await page.keyboard.press("PageDown");
+  await page.keyboard.press("PageDown");
+  await expect(timeline).toHaveAttribute("aria-valuetext", "Upload");
+  await expect(tile).toContainText("The new version uploads while the old one stays live.");
+
+  await button.click();
+  await page.clock.runFor(6000);
+  await expect(tile).toContainText("Zero downtime");
+});
+
+test("with reduced motion, each stage is a still", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openWithClock(page);
+  const { tile, button, timeline, picture } = deployReplay(page);
+  await expect(button).toHaveText("Ship it");
+
+  await button.click();
+  await expect(button).toHaveText("Pause");
+  await button.click();
+  // Two moments within the type check, where the full version has a moving scan.
+  await timeline.fill("350");
+  const still = await pixels(picture);
+  await timeline.fill("420");
+  await expect(timeline).toHaveAttribute("aria-valuetext", "Type check");
+  expect(await looksLike(picture, still)).toBe(true);
+
+  await button.click();
+  await page.clock.runFor(12_000);
+  await expect(tile).toContainText("Zero downtime");
+});
+
+test("the Lab gives the deploy replay its own row, and stacks every tile on phones", async ({ page }) => {
+  const boxes = async () => {
     const tiles = page.getByRole("region", { name: "Lab" }).getByRole("article");
     await expect(tiles).toHaveCount(4);
-    return Promise.all((await tiles.all()).map(async (tile) => (await tile.boundingBox())!.y));
+    return Promise.all((await tiles.all()).map(async (tile) => (await tile.boundingBox())!));
   };
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const [a, b, c, d] = await tops();
-  expect(b).toBe(a);
-  expect(d).toBe(c);
-  expect(c).toBeGreaterThan(a);
+  const [slider, locale, chart, replay] = await boxes();
+  expect(locale.y).toBe(slider.y);
+  expect(chart.y).toBeGreaterThan(slider.y);
+  expect(replay.y).toBeGreaterThan(chart.y);
+  expect(replay.width).toBeGreaterThan(slider.width * 1.9);
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  const stacked = await tops();
+  await page.setViewportSize({ width: 360, height: 800 });
+  const stacked = (await boxes()).map((box) => box.y);
   expect(stacked).toEqual([...stacked].sort((x, y) => x - y));
   expect(new Set(stacked).size).toBe(4);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+  ).toBe(true);
 });

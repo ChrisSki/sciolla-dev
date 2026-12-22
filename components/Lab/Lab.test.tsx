@@ -22,15 +22,15 @@ test("the Lab opens with its intro and shows its tiles in order", () => {
   expect(within(lab).getByText("Small working pieces.")).toBeVisible();
   const tiles = within(lab).getAllByRole("article");
   expect(tiles).toHaveLength(4);
-  const [slider, locale, chart, art] = tiles;
+  const [slider, locale, chart, replay] = tiles;
   expect(within(slider).getByRole("heading", { level: 3 })).toHaveTextContent("Design to live");
   expect(within(slider).getByRole("slider", { name: "comp to live" })).toBeInTheDocument();
   expect(within(locale).getByRole("heading", { level: 3 })).toHaveTextContent("Locale stress test");
   expect(within(locale).getAllByRole("listitem")).toHaveLength(4);
   expect(within(chart).getByRole("heading", { level: 3 })).toHaveTextContent("This site, visualized");
   expect(within(chart).getByRole("img", { name: /components per month/ })).toBeInTheDocument();
-  expect(within(art).getByRole("heading", { level: 3 })).toHaveTextContent("Deploy art");
-  expect(within(art).getByRole("button", { name: "Next deploy" })).toBeInTheDocument();
+  expect(within(replay).getByRole("heading", { level: 3 })).toHaveTextContent("Replay a deploy");
+  expect(within(replay).getByRole("button", { name: "Ship it" })).toBeInTheDocument();
 });
 
 test("with Components on, the tile's tag names its variant", async () => {
