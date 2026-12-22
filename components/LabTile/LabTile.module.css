@@ -11,6 +11,10 @@
   border-radius: var(--radius-card);
 }
 
+.wide {
+  flex-basis: 100%;
+}
+
 .title {
   margin: 0 0 6px;
   font: 600 1.25rem / 1.3 var(--font-sans);

@@ -16,7 +16,7 @@ export function SiteDocument({ children }: { children: ReactNode }) {
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <XrayProvider>
-          {/* Which commit the deploy art draws, shared with the footer. */}
+          {/* The commit this build was made from, for the footer. */}
           <DeployProvider hashes={deployHashes}>{children}</DeployProvider>
         </XrayProvider>
       </body>

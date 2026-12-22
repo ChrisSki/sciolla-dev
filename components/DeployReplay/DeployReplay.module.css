@@ -1,0 +1,233 @@
+.replay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-paper);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  font-family: var(--font-sans);
+}
+
+/* A tag names one side of the plank: live on top, the next version below. */
+.tag {
+  position: absolute;
+  inset-inline-start: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  font: 600 0.875rem / 1 var(--font-sans);
+  color: var(--color-ink);
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.tag::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+}
+
+.live {
+  inset-block-start: 16px;
+}
+
+.live::before {
+  background: var(--color-ink);
+}
+
+.live[data-swapped="true"]::before {
+  animation: arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes arrive {
+  from {
+    box-shadow: 0 0 0 0 rgb(10 10 10 / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgb(10 10 10 / 0);
+  }
+}
+
+.next {
+  inset-block-end: 16px;
+}
+
+.clock {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 14px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  font: var(--type-code);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.caption {
+  flex: 1 1 18rem;
+  /* Room for two lines, so the button doesn't jump as captions change. */
+  min-block-size: 2.7em;
+  margin: 0;
+  font: 600 1.125rem / 1.35 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.button {
+  position: relative;
+  flex: none;
+  min-inline-size: 9.5rem;
+  block-size: 48px;
+  padding-inline: 22px;
+  overflow: hidden;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--type-meta);
+  cursor: pointer;
+  /* Holding must not select text, scroll, or open a menu. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+/* Fills with ink as the hold builds. */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleX(var(--hold, 0));
+  transform-origin: left;
+}
+
+.button:dir(rtl)::before {
+  transform-origin: right;
+}
+
+/* White on the ink, black on the paper, split where the fill has reached. */
+.label {
+  position: relative;
+  color: var(--color-paper);
+  mix-blend-mode: difference;
+}
+
+.button:hover {
+  background: var(--color-surface);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:focus-visible,
+.timeline:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.timeline {
+  --track: linear-gradient(
+    to right,
+    var(--color-ink) calc(var(--played, 0) * 100%),
+    var(--color-line) calc(var(--played, 0) * 100%)
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 20px;
+  margin: 0;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.timeline:dir(rtl) {
+  --track: linear-gradient(
+    to left,
+    var(--color-ink) calc(var(--played, 0) * 100%),
+    var(--color-line) calc(var(--played, 0) * 100%)
+  );
+}
+
+.timeline::-webkit-slider-runnable-track {
+  block-size: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--beats)), var(--track);
+}
+
+.timeline::-moz-range-track {
+  block-size: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--beats)), var(--track);
+}
+
+.timeline::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 14px;
+  block-size: 14px;
+  margin-block-start: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+.timeline::-moz-range-thumb {
+  inline-size: 14px;
+  block-size: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+@media (max-width: 640px) {
+  .stage {
+    aspect-ratio: 0.85;
+  }
+
+  /* Captions run to three lines here. */
+  .caption {
+    min-block-size: 4.05em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active {
+    transform: none;
+  }
+
+  .live[data-swapped="true"]::before {
+    animation: none;
+  }
+}

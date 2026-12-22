@@ -33,7 +33,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 
 1. **Homepage:** SiteNav, Hero, XrayToggle, Selected work, Lab (all four tiles), Build log, About, SiteFooter.
 2. **X-ray system:** five layers plus All, mirrored in the URL.
-3. **Lab:** design-to-live slider, locale stress test, chart (sample values in Stage 1), deploy art.
+3. **Lab:** design-to-live slider, locale stress test, chart (sample values in Stage 1), deploy replay.
 4. **Case study page** at `/work/hootsuite`, linked from each CaseStudyCard to its section.
 5. **Sanity operations:** schema as code with an embedded Studio at `/studio`, draft preview with Visual Editing, revalidate on publish.
 6. **Site basics:** metadata and Open Graph, sitemap, robots.txt, llms.txt, 404 page, favicon.
@@ -116,7 +116,7 @@ components/
 lib/
   content/                    → Typed Sanity client, GROQ queries, types, fixtures.json
   i18n/                       → messages/{en,de,ar}.json, pseudo.ts, getMessages
-  deploy-art/                 → xorshift generator and grid builder
+  deploy-art/                 → the recorded launch deploy, and the build’s commit hash
   site/                       → Site URL and the llms.txt builder
 sanity/
   schemaTypes/                → Document and object types
@@ -233,7 +233,7 @@ One page, top to bottom. These names are the tags the Components layer shows.
 | 3 | XrayToggle | Bordered panel inside the Hero, as in the mockup. Six pill buttons: Off, Components, Tokens, Content, Locale, All. Holds the token swatches and the CMS entry panel when those layers are on. |
 | 4 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
 | 5 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
-| 6 | Lab | Section titled "Lab". A one-sentence intro from the CMS. Four LabTiles, two per row on desktop, stacked on phones (each `flex: 1 1 520px`). |
+| 6 | Lab | Section titled "Lab". A one-sentence intro from the CMS. Four LabTiles (each `flex: 1 1 520px`), stacked on phones. On desktop the first two share a row, and the deploy replay takes a row of its own. |
 | 7 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
 | 8 | Build log | Section titled "Build log". A one-sentence intro from the CMS. LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
 | 9 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
@@ -315,11 +315,13 @@ Each tile runs live on the page.
 - Stage 1 shows the mockup's sample values, with no visible "sample data" label (Chris's choice). Real data comes from `scripts/component-history.ts` in Stage 2.
 - `role="img"` with a text summary of the values.
 
-**Deploy art (generative)**
-- A 12 × 5 grid: black or gray squares, outlined squares, black or outlined circles.
-- Seed is the commit hash, read at build time from `VERCEL_GIT_COMMIT_SHA`, falling back to `git rev-parse HEAD` locally. A deterministic xorshift generator picks each cell. Never `Math.random()`: server and client must draw the same art.
-- "Next deploy" cycles through the last 5 commit hashes, captured at build time by `scripts/deploy-info.ts` with `git log -5`. Vercel's shallow clone always has these, so no extra history fetch is needed. If fewer than 5 exist, it cycles through what there is. The footer shows the hash currently drawn.
-- If no git history is available at build time, it falls back to a fixed hash and still renders.
+**Replay a deploy (generative)**
+- Replays one real production deploy of this site, the launch (commit `3d7ce7f`). Hold the button to ship. The live version stands on top of a slab while the next one is built on its underside: files arrive, pack into bundles, get checked, and prerender into miniatures of the real pages. Then the slab turns over.
+- The clock shows stage times from Vercel's build log. Playback is paced to about 15 seconds. File and bundle sizes are real. Which file goes into which bundle, which block shows which page, and the length of the flip are illustrative, and no copy says otherwise. The data and its sources are in `lib/deploy-art/launch.ts`.
+- Letting go early ships nothing. A replay can be paused, and scrubbed on the timeline. A click with no hold, as assistive tech sends, starts it too.
+- With reduced motion, one press ships, and each stage is a still that cross-fades to the next.
+- Drawn on a 2D canvas as a pure function of time, with no dependencies. It pauses when scrolled out of view.
+- The footer shows the build's own commit, captured by `scripts/deploy-info.ts` from `VERCEL_GIT_COMMIT_SHA`, then `git rev-parse HEAD`, then a fixed fallback.
 
 ---
 
@@ -402,7 +404,7 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 - With Content on, typing in the headline field changes the visible headline. Switching the layer off keeps the page usable.
 - With Locale on, the headline is bracketed, accented and longer than the English text.
 - Moving the design-to-live slider by keyboard changes how much of the wireframe shows.
-- The deploy art for a given hash is identical across two renders. Next deploy changes the hash shown in the tile and the footer.
+- In the deploy replay, a full version of the site is live at every moment, and the clock shows the recorded times.
 - The pseudo-locale function is deterministic and adds roughly 40% length.
 - The revalidate webhook: a valid signature revalidates; an invalid or missing one returns 401 and doesn't.
 - The draft-mode enable route rejects a request without a valid Studio preview secret, and the disable route exits Draft Mode.
@@ -467,7 +469,7 @@ Stage 1 is done when every item below is true and the actual lint, typecheck, bu
 - [x] No element is rendered twice to make an overlay, and there are no duplicate IDs.
 - [x] The homepage is statically prerendered (`○` or partial prerender in `next build` output, not dynamic per request).
 - [x] All four Lab tiles work.
-- [x] Deploy art is seeded at build time and identical on server and client.
+- [x] The deploy replay renders the same first frame on server and client.
 - [x] All copy outside the Lab demos and UI chrome comes from the CMS client, and the site builds with `CONTENT_SOURCE=fixtures` and no credentials.
 - [x] Component and end-to-end tests pass.
 - [x] Lighthouse mobile: performance 95+, accessibility 100.
@@ -508,5 +510,5 @@ None for Stage 1. Stage 2's chart script will need full git history on Vercel; d
 - **Translation review:** Chris has the German and Arabic strings checked by a translator before launch.
 - **Hero copy:** the mockup's headline and intro are used as-is for now.
 - **Build log entries:** the agent writes the launch entries during Stage 1 and imports them into Sanity with `sanity dataset import --missing` (changed in Phase 6, when the seed was removed). Each entry describes real Stage 1 work, and its date comes from the commits that did that work. Chris writes entries himself in Sanity Studio after Stage 1.
-- **Next deploy history:** the button cycles through the last 5 commit hashes.
+- **Next deploy history:** the button cycles through the last 5 commit hashes. (Replaced by the deploy replay, 2026-12-22.)
 - **Sanity project:** Chris creates the project and an empty public `production` dataset before Phase 5, so the seed can run against it. (Replaces the earlier Contentful space, 2026-12-18.)

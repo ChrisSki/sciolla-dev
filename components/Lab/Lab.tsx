@@ -1,10 +1,11 @@
 import { LabTile } from "@/components/LabTile/LabTile";
 import { ComponentChart } from "@/components/ComponentChart/ComponentChart";
 import { sampleData } from "@/components/ComponentChart/sample-data";
-import { DeployArt } from "@/components/DeployArt/DeployArt";
+import { DeployReplay } from "@/components/DeployReplay/DeployReplay";
 import { DesignToLive } from "@/components/DesignToLive/DesignToLive";
 import { LocaleStress } from "@/components/LocaleStress/LocaleStress";
 import { Section } from "@/components/Section/Section";
+import { launch } from "@/lib/deploy-art/launch";
 import { t, uiLocale } from "@/lib/i18n";
 import styles from "./Lab.module.css";
 
@@ -35,10 +36,11 @@ export function Lab({ intro }: { intro: string }) {
         </LabTile>
         <LabTile
           variant="generative"
-          title={t(uiLocale, "lab.deploy.title")}
-          description={t(uiLocale, "lab.deploy.description")}
+          wide
+          title={t(uiLocale, "lab.replay.title")}
+          description={t(uiLocale, "lab.replay.description")}
         >
-          <DeployArt />
+          <DeployReplay recording={launch} />
         </LabTile>
       </div>
     </Section>

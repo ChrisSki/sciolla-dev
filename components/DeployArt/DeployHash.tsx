@@ -1,8 +1,8 @@
 "use client";
 
-import { useDeploy } from "./DeployProvider";
+import { useDeployHash } from "./DeployProvider";
 
-/** The hash the deploy art is currently drawing, for use outside the tile. */
+/** The commit this build was made from. */
 export function DeployHash({ className }: { className?: string }) {
-  return <span className={className}>{useDeploy().hash}</span>;
+  return <span className={className}>{useDeployHash()}</span>;
 }

@@ -51,7 +51,7 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
   await tabTo(page, firstCase);
   await expectFocusRing(firstCase);
 
-  // Lab: the demo form, the slider and Next deploy.
+  // Lab: the demo form, the slider and the deploy replay.
   const email = lab.getByRole("textbox", { name: "Email" });
   await tabTo(page, email);
   await page.keyboard.type("me@example.com");
@@ -65,12 +65,19 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
   await page.keyboard.press("ArrowLeft");
   await expect(slider).toHaveValue("49");
 
-  const nextDeploy = lab.getByRole("button", { name: "Next deploy" });
-  const hashBefore = await footer.getByText(/^[0-9a-f]{7}$/).textContent();
-  await tabTo(page, nextDeploy);
-  await expectFocusRing(nextDeploy);
-  await page.keyboard.press("Enter");
-  await expect(footer.getByText(/^[0-9a-f]{7}$/)).not.toHaveText(hashBefore!);
+  // Holding Space ships, letting go doesn't pause it, and pressing again does.
+  const ship = lab.getByRole("button", { name: "Hold to ship" });
+  await tabTo(page, ship);
+  await expectFocusRing(ship);
+  await page.keyboard.down("Space");
+  await expect(lab.getByRole("button", { name: "Pause" })).toBeFocused();
+  await page.keyboard.up("Space");
+  await expect(lab.getByRole("button", { name: "Pause" })).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(lab.getByRole("button", { name: "Play" })).toBeFocused();
+  const timeline = lab.getByRole("slider", { name: "Deploy timeline" });
+  await tabTo(page, timeline);
+  await expectFocusRing(timeline);
 
   // Build log, About and the footer, ending on the last link on the page.
   for (const target of [
