@@ -57,9 +57,11 @@ const toward = (c: Camera): Vec3 => [-c.sa * c.cp, c.sp, c.ca * c.cp];
 
 /**
  * Back to front. Two boxes that don't overlap are split by a plane on some
- * axis, and whichever is on the viewer's side of it is in front.
+ * axis, and the one on the viewer's side of it can't be covered by the other.
+ * If two axes disagree, neither covers the other and their order is left open:
+ * picking one anyway can make a loop, which puts other boxes out of order too.
  */
-function backToFront(boxes: Box[], c: Camera): Box[] {
+export function backToFront(boxes: Box[], c: Camera): Box[] {
   const depth = toward(c);
   const bounds = boxes.map((box) => {
     let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -81,15 +83,14 @@ function backToFront(boxes: Box[], c: Camera): Box[] {
     const [A, B] = [bounds[a], bounds[b]];
     if (A[2] < B[0] || B[2] < A[0] || A[3] < B[1] || B[3] < A[1]) return false;
     let behind = false;
-    let best = 0.001;
     for (let axis = 0; axis < 3; axis++) {
-      const weight = Math.abs(depth[axis]);
-      if (weight <= best) continue;
+      if (Math.abs(depth[axis]) < 0.001) continue;
       const aBelow = boxes[a].max[axis] <= boxes[b].min[axis] + 1e-6;
       const bBelow = boxes[b].max[axis] <= boxes[a].min[axis] + 1e-6;
       if (!aBelow && !bBelow) continue;
-      best = weight;
-      behind = aBelow ? depth[axis] > 0 : depth[axis] < 0;
+      // In front on any axis, so b can't cover it, whatever the others say.
+      if (aBelow !== depth[axis] > 0) return false;
+      behind = true;
     }
     return behind;
   };
