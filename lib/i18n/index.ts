@@ -1,13 +1,16 @@
 import ar from "./messages/ar.json";
 import de from "./messages/de.json";
 import en from "./messages/en.json";
+import it from "./messages/it.json";
 import { pseudo } from "./pseudo";
 
-export type Locale = "en" | "de" | "ar" | "en-XA";
+export type Locale = "en" | "de" | "it" | "ar" | "en-XA";
 export type MessageId = keyof typeof en;
 
-const messages: Record<"en" | "de" | "ar", Partial<Record<MessageId, string>>> =
-  { en, de, ar };
+const messages: Record<
+  Exclude<Locale, "en-XA">,
+  Partial<Record<MessageId, string>>
+> = { en, de, it, ar };
 
 /** The locale UI chrome renders in. The dev flag turns the whole site en-XA. */
 export const uiLocale: Locale =

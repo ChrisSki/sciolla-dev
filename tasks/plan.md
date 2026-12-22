@@ -77,7 +77,7 @@ Build the Stage 1 site in six phases. Foundations and the content layer come fir
 ### Phase 6: Launch
 - [x] Task 24: Build log entries
 - [x] Task 25: Vercel, domain and email
-- [ ] Task 26: Launch audit (done except the German and Arabic corrections, which aren't back yet)
+- [ ] Task 26: Launch audit (done except the German, Italian and Arabic corrections, which aren't back yet)
 
 ### Checkpoint 6: Stage 1 complete
 
@@ -102,7 +102,7 @@ Phase 5 (Sanity operations, Tasks 21–23) waits for both. It moves `app/layout.
 | Fixtures and the Sanity schema drift apart | Med | The schema (Task 21) is written from `lib/content/types.ts`. The seed pushed `fixtures.json` once and Studio validated it. After the seed's removal in Phase 6, fixtures are test data and only TypeScript keeps them in shape. |
 | Embedded Studio or draft mode makes the homepage dynamic or heavier | Med | Studio lives in its own route group. Draft-only UI sits in a Suspense boundary. Checkpoint 5 checks `next build` (`○` for `/`) and the homepage's First Load JS. |
 | A misconfigured deploy silently serves fixture content | Med | Builds throw on missing credentials unless `CONTENT_SOURCE=fixtures` is set (see Architecture Decisions). |
-| German or Arabic strings are wrong | Low | Chris's translator reviews them in Task 26, before launch. |
+| German, Italian or Arabic strings are wrong | Low | Chris's translator reviews them in Task 26, before launch. |
 | Merges to `main` make failing production deploys before launch | Med | The credentials guard uses `CONTENT_SOURCE`, not `VERCEL_ENV`, so pre-launch production deploys build on fixtures (see Architecture Decisions). |
 | DNS or email forwarding misconfigured at launch | Med | Task 25 is done with Chris. Each step is verified (`dig`, a test email) before the next. |
 
