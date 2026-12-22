@@ -490,7 +490,7 @@ Starts after Phases 3 and 4 merge. Before writing code, read `SPEC-sanity.md`, t
 **Acceptance criteria:**
 - [x] Every SPEC.md success criterion is checked, with its result recorded.
 - [x] Lighthouse mobile on production: performance 95+, accessibility 100.
-- [ ] The translator's German and Arabic corrections are applied. Open at launch: the translations aren't back yet.
+- [ ] The translator's German, Italian and Arabic corrections are applied. Open at launch: the translations aren't back yet.
 
 **Verification:** the full check suite plus Lighthouse reports.
 

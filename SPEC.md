@@ -115,7 +115,7 @@ components/
   xray/                       → XrayProvider, XrayFrame, XrayToggle, token chips
 lib/
   content/                    → Typed Sanity client, GROQ queries, types, fixtures.json
-  i18n/                       → messages/{en,de,ar}.json, pseudo.ts, getMessages
+  i18n/                       → messages/{en,de,it,ar}.json, pseudo.ts, getMessages
   deploy-art/                 → the recorded launch deploy, and the build’s commit hash
   site/                       → Site URL and the llms.txt builder
 sanity/
@@ -305,10 +305,10 @@ Each tile runs live on the page.
 - The signup form is a demo: it does not submit anywhere. It must not look like it collected an email (no fake success state, or a clear "demo" note).
 
 **Locale stress test (locale)**
-- One small card (title plus button) shown four times: English, German, the pseudo-locale, and Arabic with `dir="rtl"` and `lang` set on each card.
+- One small card (title plus button) shown four times: English, German, Italian, and Arabic with `dir="rtl"` and `lang` set on each card.
 - Strings come from `lib/i18n` message files, not hard-coded markup.
 - Cards sit in a wrapping row (each `flex: 1 1 200px`) so long strings never overflow.
-- German and Arabic are checked by a translator before launch (Chris arranges this).
+- German, Italian and Arabic are checked by a translator before launch (Chris arranges this).
 
 **This site, visualized (chart)**
 - Bar chart of design system components per month for the last eight months. Latest month black, earlier months gray, value above each bar, month labels below.
@@ -347,7 +347,7 @@ Order comes from array position. `lib/content/types.ts` mirrors this table: Phas
 
 **CMS vs message files:** editorial copy (headlines, intros, case studies, log entries, About, footer headline) lives in the CMS. UI chrome (nav labels, X-ray button labels and hints, aria labels, Lab demo strings) lives in message files, so the pseudo-locale can be generated from `en` automatically.
 
-**Locales:** `en` (default), `de`, `ar`, `en-XA` (pseudo). Only `en` ships as a public site. The others feed the Lab's locale card and the dev-flag pseudo-locale.
+**Locales:** `en` (default), `de`, `it`, `ar`, `en-XA` (pseudo). Only `en` ships as a public site. `de`, `it` and `ar` feed the Lab's locale card. `en-XA` feeds the X-ray Locale layer and the dev flag.
 
 ---
 

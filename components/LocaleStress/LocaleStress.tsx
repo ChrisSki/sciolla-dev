@@ -1,12 +1,12 @@
 import { t, type Locale } from "@/lib/i18n";
 import styles from "./LocaleStress.module.css";
 
-// The same card in four locales. German runs long, en-XA runs about 40%
-// longer, and Arabic flips the direction, so a layout that holds here holds.
+// The same card in four locales. German and Italian titles run longer than
+// English, and Arabic flips the direction, so a layout that holds here holds.
 const CARDS: { locale: Locale; dir: "ltr" | "rtl"; label: string }[] = [
   { locale: "en", dir: "ltr", label: "en" },
   { locale: "de", dir: "ltr", label: "de" },
-  { locale: "en-XA", dir: "ltr", label: "en-XA · pseudo" },
+  { locale: "it", dir: "ltr", label: "it" },
   { locale: "ar", dir: "rtl", label: "ar · rtl" },
 ];
 

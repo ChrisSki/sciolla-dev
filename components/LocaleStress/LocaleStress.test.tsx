@@ -11,7 +11,7 @@ test("the card appears in four locales, each marked with its language and direct
   ).toEqual([
     ["en", "ltr"],
     ["de", "ltr"],
-    ["en-XA", "ltr"],
+    ["it", "ltr"],
     ["ar", "rtl"],
   ]);
 
@@ -19,7 +19,8 @@ test("the card appears in four locales, each marked with its language and direct
   expect(cards[0]).toHaveTextContent("Get started");
   expect(cards[1]).toHaveTextContent("Wochenplanung erstellen");
   expect(cards[1]).toHaveTextContent("Jetzt loslegen");
-  expect(cards[2]).toHaveTextContent("[Pļåñ ýöüŕ ŵééķ");
+  expect(cards[2]).toHaveTextContent("Pianifica la tua settimana");
+  expect(cards[2]).toHaveTextContent("Inizia ora");
   expect(cards[3]).toHaveTextContent("خطط لأسبوعك");
   expect(cards[3]).toHaveTextContent("ابدأ الآن");
 });
