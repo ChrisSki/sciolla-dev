@@ -58,7 +58,7 @@ test("turning every layer on and off causes no layout shift", async ({ page }) =
   });
 
   for (const name of [...LAYERS, "Off"]) {
-    await page.getByRole("button", { name }).click();
+    await page.getByRole("button", { name, exact: true }).click();
     await page.waitForTimeout(200);
   }
 
@@ -72,7 +72,7 @@ test("at 390px wide there's no horizontal scroll with any layer on", async ({
   await page.goto("/");
 
   for (const name of ["Off", ...LAYERS]) {
-    await page.getByRole("button", { name }).click();
+    await page.getByRole("button", { name, exact: true }).click();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

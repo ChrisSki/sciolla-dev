@@ -51,6 +51,54 @@ test("the locale cards wrap without overflowing at 360px", async ({ page }) => {
   ).toBe(true);
 });
 
+test("the blast radius opens on the design tokens, and pressing a block follows that file", async ({ page }) => {
+  await page.goto("/");
+  const tile = page.getByRole("article").filter({ hasText: "This site, visualized" });
+  await expect(tile).toContainText(/Change tokens\.css and it can reach \d+ other files/);
+
+  const fill = (path: string) =>
+    tile.getByTitle(path, { exact: true }).evaluate((el) => getComputedStyle(el).backgroundColor);
+  const untouched = await fill("next.config.ts");
+  expect(await fill("components/Hero/Hero.module.css")).not.toBe(untouched);
+
+  await tile.getByTitle("components/DeployReplay/scene.ts", { exact: true }).click();
+  await expect(tile).toContainText(/Change scene\.ts and it can reach \d+ other files/);
+  // The wave reaches the replay, and leaves the hero's styles alone.
+  await expect
+    .poll(() => fill("components/DeployReplay/DeployReplay.tsx"))
+    .not.toBe(untouched);
+  expect(await fill("components/Hero/Hero.module.css")).toBe(untouched);
+});
+
+test("on a phone, the blast radius shows two types to a row, filling the width", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const map = page.getByRole("img", { name: /repo's files by type/ });
+  const box = async (label: string) => (await map.getByText(label).locator("..").boundingBox())!;
+  const [components, tests, logic, styles] = await Promise.all(
+    ["Components", "Tests", "Logic", "Styles"].map(box),
+  );
+  const { x, width } = (await map.boundingBox())!;
+
+  expect(tests.y).toBe(components.y);
+  expect(logic.y).toBeGreaterThan(components.y);
+  expect(styles.y).toBe(logic.y);
+  expect(tests.x + tests.width).toBeCloseTo(x + width, 0);
+  expect(styles.x + styles.width).toBeCloseTo(x + width, 0);
+});
+
+test("the blast radius examples work by keyboard", async ({ page }) => {
+  await page.goto("/");
+  const tile = page.getByRole("article").filter({ hasText: "This site, visualized" });
+
+  await tile.getByRole("button", { name: "Section.tsx" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(tile).toContainText("Change Section.tsx");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  await expect(tile).toContainText("Change scene.ts");
+});
+
 /** What a visitor uses in the deploy replay. */
 function deployReplay(page: Page) {
   const tile = page.getByRole("article").filter({ hasText: "Replay a deploy" });

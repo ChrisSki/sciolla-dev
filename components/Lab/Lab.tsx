@@ -1,13 +1,21 @@
 import { LabTile } from "@/components/LabTile/LabTile";
-import { ComponentChart } from "@/components/ComponentChart/ComponentChart";
-import { sampleData } from "@/components/ComponentChart/sample-data";
+import { BlastRadius } from "@/components/BlastRadius/BlastRadius";
 import { DeployReplay } from "@/components/DeployReplay/DeployReplay";
 import { DesignToLive } from "@/components/DesignToLive/DesignToLive";
 import { LocaleStress } from "@/components/LocaleStress/LocaleStress";
 import { Section } from "@/components/Section/Section";
 import { launch } from "@/lib/deploy-art/launch";
 import { t, uiLocale } from "@/lib/i18n";
+import { repoMap } from "@/lib/repo-map/repo-map";
 import styles from "./Lab.module.css";
+
+/** Files the blast radius offers as buttons, widest reach first. */
+export const radiusExamples = [
+  "app/tokens.css",
+  "lib/content/types.ts",
+  "components/Section/Section.tsx",
+  "components/DeployReplay/scene.ts",
+];
 
 export function Lab({ intro }: { intro: string }) {
   return (
@@ -29,10 +37,10 @@ export function Lab({ intro }: { intro: string }) {
         </LabTile>
         <LabTile
           variant="chart"
-          title={t(uiLocale, "lab.chart.title")}
-          description={t(uiLocale, "lab.chart.description")}
+          title={t(uiLocale, "lab.radius.title")}
+          description={t(uiLocale, "lab.radius.description")}
         >
-          <ComponentChart data={sampleData} />
+          <BlastRadius map={repoMap} examples={radiusExamples} />
         </LabTile>
         <LabTile
           variant="generative"

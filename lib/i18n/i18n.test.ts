@@ -48,7 +48,7 @@ describe("t()", () => {
     expect(t("en", "xray.announce.on", { layer: "Tokens" })).toBe(
       "Tokens layer on",
     );
-    expect(t("en-XA", "lab.chart.summary", { values: "May 3" })).toContain(
+    expect(t("en-XA", "lab.radius.picture", { shares: "May 3" })).toContain(
       "May 3",
     );
   });

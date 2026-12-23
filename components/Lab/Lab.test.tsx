@@ -13,7 +13,8 @@ function Providers({ children }: { children: ReactNode }) {
   );
 }
 import { XrayToggle } from "@/components/xray/XrayToggle";
-import { Lab } from "./Lab";
+import { repoMap } from "@/lib/repo-map/repo-map";
+import { Lab, radiusExamples } from "./Lab";
 
 test("the Lab opens with its intro and shows its tiles in order", () => {
   render(<Lab intro="Small working pieces." />, { wrapper: Providers });
@@ -28,9 +29,14 @@ test("the Lab opens with its intro and shows its tiles in order", () => {
   expect(within(locale).getByRole("heading", { level: 3 })).toHaveTextContent("Locale stress test");
   expect(within(locale).getAllByRole("listitem")).toHaveLength(4);
   expect(within(chart).getByRole("heading", { level: 3 })).toHaveTextContent("This site, visualized");
-  expect(within(chart).getByRole("img", { name: /components per month/ })).toBeInTheDocument();
+  expect(within(chart).getByRole("img", { name: /repo's files by type/ })).toBeInTheDocument();
   expect(within(replay).getByRole("heading", { level: 3 })).toHaveTextContent("Replay a deploy");
   expect(within(replay).getByRole("button", { name: "Ship it" })).toBeInTheDocument();
+});
+
+test("every file the blast radius offers still exists", () => {
+  const paths = repoMap.files.map((file) => file.path);
+  expect(paths).toEqual(expect.arrayContaining(radiusExamples));
 });
 
 test("with Components on, the tile's tag names its variant", async () => {
