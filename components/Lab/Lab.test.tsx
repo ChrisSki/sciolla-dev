@@ -1,5 +1,4 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import type { ReactNode } from "react";
 import { DeployProvider } from "@/components/DeployArt/DeployProvider";
@@ -12,7 +11,6 @@ function Providers({ children }: { children: ReactNode }) {
     </XrayProvider>
   );
 }
-import { XrayToggle } from "@/components/xray/XrayToggle";
 import { repoMap } from "@/lib/repo-map/repo-map";
 import { Lab, radiusExamples } from "./Lab";
 
@@ -39,16 +37,10 @@ test("every file the blast radius offers still exists", () => {
   expect(paths).toEqual(expect.arrayContaining(radiusExamples));
 });
 
-test("with Components on, the tile's tag names its variant", async () => {
-  const user = userEvent.setup();
-  render(
-    <Providers>
-      <XrayToggle headline="Headline" />
-      <Lab intro="Small working pieces." />
-    </Providers>,
-  );
+test("with Components on, the tile's tag names its variant", () => {
+  window.history.replaceState(null, "", "/?xray=components");
+  render(<Lab intro="Small working pieces." />, { wrapper: Providers });
 
-  await user.click(screen.getByRole("button", { name: "Components" }));
   expect(screen.getByText('<LabTile variant="slider" />')).toBeInTheDocument();
   expect(screen.getByText('<LabTile variant="locale" />')).toBeInTheDocument();
   expect(screen.getByText('<LabTile variant="chart" />')).toBeInTheDocument();

@@ -15,9 +15,19 @@ export type Seo = {
   description: string;
 };
 
+/** A skill named in the hero headline, and the X-ray layer that shows it. */
+export type HeroSkill = {
+  /** Its words, exactly as the headline has them. */
+  phrase: string;
+  layer: "components" | "tokens" | "content" | "locale";
+  /** Shown in place of the intro while its layer is on. */
+  proof: string;
+};
+
 export type PageHero = {
   headline: string;
   intro: string;
+  skills: HeroSkill[];
 };
 
 export type CaseStudyIllustration = "components" | "contentModel" | "locales";

@@ -31,7 +31,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 
 ### Stage 1 scope
 
-1. **Homepage:** SiteNav, Hero, XrayToggle, Selected work, Lab (all four tiles), Build log, About, SiteFooter.
+1. **Homepage:** SiteNav, Hero, Selected work, Lab (all four tiles), Build log, About, SiteFooter.
 2. **X-ray system:** five layers plus All, mirrored in the URL.
 3. **Lab:** design-to-live slider, locale stress test, blast radius chart of the repo's files, deploy replay.
 4. **Case study page** at `/work/hootsuite`, linked from each CaseStudyCard to its section.
@@ -112,7 +112,7 @@ components/
   <Name>/<Name>.tsx           → One folder per named component
   <Name>/<Name>.module.css
   <Name>/<Name>.test.tsx      → Component tests next to the component
-  xray/                       → XrayProvider, XrayFrame, XrayToggle, token chips
+  xray/                       → XrayProvider, XrayFrame, token chips
 lib/
   content/                    → Typed Sanity client, GROQ queries, types, fixtures.json
   i18n/                       → messages/{en,de,it,ar}.json, pseudo.ts, getMessages
@@ -154,21 +154,20 @@ Match what `create-next-app` set up: double quotes, semicolons, 2-space indent, 
 
 - Components: PascalCase folder and file. The `name` passed to XrayFrame is the component's exact name, so the overlay and the code always agree.
 - CSS: CSS Modules, camelCase class names. Every value comes from a token custom property. Use logical properties (`margin-inline`, `padding-inline`, `inset-inline-start`), never `left`/`right` for layout.
-- Server Components by default. `"use client"` only on the leaves that need state or events: XrayProvider, XrayToggle, Lab tiles, the editable headline.
+- Server Components by default. `"use client"` only on the leaves that need state or events: XrayProvider, HeroIntroduction, Lab tiles.
 - Content is fetched in Server Components through `lib/content`. Components receive plain typed props, never Sanity documents or client objects.
 
 ```tsx
 // components/Hero/Hero.tsx
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import type { PageHero } from "@/lib/content/types";
-import { HeroHeadline } from "./HeroHeadline";
+import { HeroIntroduction } from "./HeroIntroduction";
 import styles from "./Hero.module.css";
 
 export function Hero({ hero }: { hero: PageHero }) {
   return (
     <XrayFrame name="Hero" as="section" className={styles.hero}>
-      <HeroHeadline headline={hero.headline} />
-      <p className={styles.intro}>{hero.intro}</p>
+      <HeroIntroduction hero={hero} />
     </XrayFrame>
   );
 }
@@ -207,7 +206,8 @@ The page is black and white. Color appears only for the X-ray layers. Every valu
 | layer.tokens | #C2410C | Tokens layer. Never the lighter #EA580C: it fails contrast at label sizes. |
 | layer.content | #0F766E, panel #F0FDFA | Content layer |
 | layer.locale | #7C3AED | Locale layer |
-| type.display | clamp(42px, 6vw, 76px), line height 1.02, tracking -3.5% | Hero headline |
+| type.display | clamp(42px, 6vw, 76px), line height 1.02, tracking -3.5% | Case study and 404 headlines |
+| type.statement | clamp(36px, 16px + 3.7vw, 64px), line height 1.14, tracking -3.5% | Hero headline |
 | type.h2 | 40px, tracking -2.5% | Section titles |
 | type.footer | clamp(36px, 5vw, 56px) | Footer headline |
 | type.body-lg | 20px, line height 1.55 | Hero intro |
@@ -230,7 +230,7 @@ One page, top to bottom. These names are the tags the Components layer shows.
 | # | Component | Contents |
 |---|---|---|
 | 1 | SiteNav | Links to Work, Lab, Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). The home link is `Logo`: the initials in a soft blob that reacts to the pointer (added 2026-12-22). |
-| 2 | Hero | Display headline, one-paragraph intro, then XrayToggle. No eyebrow label. |
+| 2 | Hero | A headline that says who Chris is and names four skills, then the intro, then links to the work and the CV. Each skill in the headline is a button that turns on its X-ray layer and swaps the intro for that skill's proof. Holds the token swatches and the CMS entry panel when those layers are on. No eyebrow label. (Replaced the XrayToggle panel, 2026-12-23.) |
 | 3 | XrayToggle | Bordered panel inside the Hero, as in the mockup. Six pill buttons: Off, Components, Tokens, Content, Locale, All. Holds the token swatches and the CMS entry panel when those layers are on. |
 | 4 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
 | 5 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
@@ -263,18 +263,18 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 
 **State**
 
-- One `XrayProvider` (React context) holds the active layer: `off | components | tokens | content | locale | all`. It also holds the local headline override from the Content layer.
+- One `XrayProvider` (React context) holds the active layer: `off | components | tokens | content | locale | all`. It also holds the local headline override from the Content layer, which is dropped when the layer changes.
 - The layer is mirrored in the URL (`?xray=components`). Read it in the browser after hydration with `useSyncExternalStore`, with a server snapshot of `off`. Write it with `history.replaceState` so toggling doesn't add history entries or re-render the route. This keeps the homepage a prerendered static page with no hydration mismatch. Reading `searchParams` on the server would make the homepage render on every request instead. **Accepted cost:** a shared X-ray link shows its layer one frame after load.
 - An unknown `?xray=` value falls back to `off`.
-- Default is off. The toggle buttons are real `<button>`s with `aria-pressed`, at least 44px tall, in a `role="group"` labelled "X-ray layers".
+- Default is off. The controls are the skills in the hero headline: real `<button>`s with `aria-pressed`. Pressing the active one, or "Turn X-ray off" after the proof, turns it off. A skill whose phrase isn't in the headline has no button. `all` has no button either; it works from a link.
 
 **Layers**
 
 | Layer | What turns on |
 |---|---|
 | Components | A 2px dashed blue outline on each component's root, plus a small blue tag with its name, such as `<Hero />` or `<LabTile variant="chart" />`. |
-| Tokens | Orange chips next to the hero headline (type token) and section edges (spacing token). A row of color swatches with token names inside XrayToggle. |
-| Content | A teal panel inside XrayToggle showing the hero's CMS entry: schema type, field names and types (Sanity's `string`, `text`), and an editable headline field. Typing updates the headline on the page. Local preview state only; it never writes to the CMS. |
+| Tokens | Orange chips next to the hero headline (type token) and section edges (spacing token). A row of color swatches with token names at the end of the hero. |
+| Content | A teal panel at the end of the hero showing the hero's CMS entry: schema type, field names and types (Sanity's `string`, `text`, `array`), and an editable headline field. Typing updates the headline on the page. Local preview state only; it never writes to the CMS. |
 | Locale | The hero headline switches to the en-XA pseudo-locale, with a purple tag explaining it. |
 | All | Every layer at once. |
 
@@ -283,7 +283,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 - Each named component wraps its root in `XrayFrame` with a `name` prop (and `variant` where it has one). XrayFrame renders the real root element, sets `data-xray-component`, applies the outline when the layer is on, and renders the tag as a child. Nothing else is duplicated.
 - Outlines use `outline` with `outline-offset`, never borders, so turning a layer on never shifts layout. Tags and chips are absolutely positioned.
 - Token chips are placed by hand in the spots the mockup shows. Don't annotate every element automatically.
-- Tags are decorative for sighted users. The layer change is announced once through a polite live region in XrayToggle (for example "Components layer on").
+- Tags are decorative for sighted users. The layer change is announced once through a polite live region in the hero (for example "Components layer on").
 
 **Pseudo-locale**
 
@@ -340,7 +340,8 @@ Documents are what editors create and publish. Objects live inside a document; a
 | caseStudyPage | document | slug (unique), title (string), summary (text), role (string), dates (string), stack (array of string), seo (seo), sections (array of caseStudySection) |
 | buildLogEntry | document | date (date, optional: shows [DATE] until set), title (string), body (text), madeWith (string from a list: Claude Code, Claude Code + hand edits, Hand written) |
 | seo | object | title (string, max 70), description (text, 50–170) |
-| pageHero | object | headline (string), intro (text) |
+| pageHero | object | headline (string), intro (text), skills (array of heroSkill) |
+| heroSkill | object | phrase (string, words from the headline), layer (string from a list: components, tokens, content, locale), proof (text) |
 | caseStudy | object | company, year, title (string), result (text), illustration (string from a list: components, contentModel, locales), anchor (slug of its section on the case study page) |
 | experience | object | name, role, years (string), body (text) |
 | caseStudySection | object | heading (string), anchor (slug), body (text, paragraphs split by blank lines), diagram (string from a list: system, designSystem, contentModel, contentfulApps, localization; optional), result (text, one sentence from the CV; optional) |
@@ -400,7 +401,7 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 
 **Unit and component tests** (Vitest + Testing Library, next to the code, fixtures as content):
 
-- Clicking each X-ray button marks only that button as pressed and turns on only that layer's markers.
+- Pressing each skill in the headline marks only that button as pressed, turns on only that layer's markers and shows its proof.
 - With Components on, each named section shows its tag (`<Hero />`, `<CaseStudyCard />` and so on). With it off, no tags are in the page.
 - With Content on, typing in the headline field changes the visible headline. Switching the layer off keeps the page usable.
 - With Locale on, the headline is bracketed, accented and longer than the English text.

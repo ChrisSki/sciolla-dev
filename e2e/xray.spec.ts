@@ -14,7 +14,7 @@ test("a shared X-ray link opens with Components on and no console warnings", asy
 
   await page.goto("/?xray=components");
 
-  await expect(page.getByRole("button", { name: "Components" })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: "components" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -28,16 +28,16 @@ test("toggling layers updates the URL without adding Back steps", async ({
   await page.goto("/");
   const entries = await page.evaluate(() => window.history.length);
 
-  await page.getByRole("button", { name: "Components" }).click();
+  await page.getByRole("button", { name: "components" }).click();
   await expect(page).toHaveURL(/\?xray=components$/);
-  await page.getByRole("button", { name: "Off" }).click();
+  await page.getByRole("button", { name: "Turn X-ray off" }).click();
   await expect(page).toHaveURL(/\/$/);
 
   expect(await page.evaluate(() => window.history.length)).toBe(entries);
   await expect(page.getByText("<Hero />")).toHaveCount(0);
 });
 
-const LAYERS = ["Components", "Tokens", "Content", "Locale", "All"];
+const LAYERS = ["components", "tokens", "content", "locale"];
 
 test("turning every layer on and off causes no layout shift", async ({ page }) => {
   await page.goto("/");
@@ -57,8 +57,10 @@ test("turning every layer on and off causes no layout shift", async ({ page }) =
     }).observe({ type: "layout-shift" });
   });
 
-  for (const name of [...LAYERS, "Off"]) {
-    await page.getByRole("button", { name, exact: true }).click();
+  for (const layer of LAYERS) {
+    await page.locator(`h1 [data-layer="${layer}"]`).click();
+    await page.waitForTimeout(200);
+    await page.getByRole("button", { name: "Turn X-ray off" }).click();
     await page.waitForTimeout(200);
   }
 
@@ -71,12 +73,15 @@ test("at 390px wide there's no horizontal scroll with any layer on", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  for (const name of ["Off", ...LAYERS]) {
-    await page.getByRole("button", { name, exact: true }).click();
+  for (const layer of ["off", ...LAYERS, "all"]) {
+    await page.goto(`/?xray=${layer}`);
+    if (layer !== "off") {
+      await expect(page.getByRole("button", { name: "Turn X-ray off" })).toBeVisible();
+    }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
-    expect(overflow, `${name} layer`).toBe(0);
+    expect(overflow, `${layer} layer`).toBe(0);
   }
 });
 

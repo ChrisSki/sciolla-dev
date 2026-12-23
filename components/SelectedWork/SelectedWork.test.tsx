@@ -1,8 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import { XrayProvider } from "@/components/xray/XrayProvider";
-import { XrayToggle } from "@/components/xray/XrayToggle";
 import type { CaseStudy } from "@/lib/content/types";
 import { SelectedWork } from "./SelectedWork";
 
@@ -62,16 +60,9 @@ test("the illustrations are hidden from assistive technology", () => {
   for (const svg of drawings) expect(svg).toHaveAttribute("aria-hidden", "true");
 });
 
-test("with Components on, every card shows its X-ray tag", async () => {
-  const user = userEvent.setup();
-  render(
-    <XrayProvider>
-      <XrayToggle headline="Headline" />
-      <SelectedWork caseStudies={caseStudies} />
-    </XrayProvider>,
-  );
+test("with Components on, every card shows its X-ray tag", () => {
+  window.history.replaceState(null, "", "/?xray=components");
+  render(<SelectedWork caseStudies={caseStudies} />, { wrapper: XrayProvider });
 
-  expect(screen.queryAllByText("<CaseStudyCard />")).toHaveLength(0);
-  await user.click(screen.getByRole("button", { name: "Components" }));
   expect(screen.getAllByText("<CaseStudyCard />")).toHaveLength(3);
 });

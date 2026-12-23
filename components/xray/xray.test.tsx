@@ -8,13 +8,10 @@ import { SelectedWork } from "@/components/SelectedWork/SelectedWork";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
 import fixtures from "@/lib/content/fixtures.json";
-import type { CaseStudy } from "@/lib/content/types";
+import type { CaseStudy, PageHero } from "@/lib/content/types";
 import { XrayProvider } from "./XrayProvider";
 
-const hero = {
-  headline: "I build interfaces, and the systems behind them.",
-  intro: "I build design systems and the pages they power.",
-};
+const hero = fixtures.pages[0].hero as PageHero;
 
 const settings = {
   name: "Chris Sciolla",
@@ -25,7 +22,7 @@ const settings = {
   footerHeadline: "Let’s build something.",
 };
 
-const TAGS = ["<SiteNav />", "<Hero />", "<XrayToggle />", "<SiteFooter />"];
+const TAGS = ["<SiteNav />", "<Hero />", "<SiteFooter />"];
 
 function renderPage() {
   return render(
@@ -42,43 +39,60 @@ function renderPage() {
   );
 }
 
-function layerButtons() {
-  const group = screen.getByRole("group", { name: "X-ray layers" });
-  return within(group).getAllByRole("button");
+function skillButtons() {
+  return within(screen.getByRole("heading", { level: 1 })).getAllByRole("button");
 }
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
-test("X-ray offers six layer buttons, with Off pressed by default", () => {
+test("each skill in the headline is a button, none pressed by default", () => {
   renderPage();
 
-  expect(layerButtons().map((button) => button.textContent)).toEqual([
-    "Off",
-    "Components",
-    "Tokens",
-    "Content",
-    "Locale",
-    "All",
+  expect(skillButtons().map((button) => button.textContent)).toEqual([
+    "components",
+    "tokens",
+    "content models",
+    "localization",
   ]);
-  expect(screen.getByRole("button", { name: "Off" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  for (const button of skillButtons()) {
+    expect(button).toHaveAttribute("aria-pressed", "false");
+  }
+  expect(screen.queryByRole("button", { name: "Turn X-ray off" })).toBeNull();
 });
 
-test("clicking a layer button presses only that button", async () => {
+test("pressing a skill presses only that one and shows its proof; pressing it again brings the intro back", async () => {
   const user = userEvent.setup();
   renderPage();
 
-  for (const name of ["Components", "Tokens", "Content", "Locale", "All", "Off"]) {
-    await user.click(screen.getByRole("button", { name }));
-    const pressed = layerButtons().filter(
+  for (const { phrase, proof } of hero.skills.filter((s) => s.layer !== "locale")) {
+    await user.click(screen.getByRole("button", { name: phrase }));
+    const pressed = skillButtons().filter(
       (button) => button.getAttribute("aria-pressed") === "true",
     );
-    expect(pressed.map((button) => button.textContent)).toEqual([name]);
+    expect(pressed.map((button) => button.textContent)).toEqual([phrase]);
+    expect(screen.getByRole("status")).toHaveTextContent(proof);
+    expect(screen.getAllByText(proof, { exact: false })).toHaveLength(2);
+    expect(screen.queryByText(hero.intro)).toBeNull();
   }
+
+  await user.click(screen.getByRole("button", { name: "content models" }));
+  expect(screen.getByText(hero.intro)).toBeVisible();
+});
+
+test("turning X-ray off puts focus back on the skill that was on", async () => {
+  const user = userEvent.setup();
+  renderPage();
+
+  await user.click(screen.getByRole("button", { name: "tokens" }));
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
+
+  expect(screen.getByRole("button", { name: "tokens" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "tokens" })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
 });
 
 test("with Components on, each section shows its tag; with it off, no tags are in the page", async () => {
@@ -87,22 +101,19 @@ test("with Components on, each section shows its tag; with it off, no tags are i
 
   for (const tag of TAGS) expect(screen.queryByText(tag)).toBeNull();
 
-  await user.click(screen.getByRole("button", { name: "Components" }));
+  await user.click(screen.getByRole("button", { name: "components" }));
   for (const tag of TAGS) expect(screen.getByText(tag)).toBeInTheDocument();
 
-  await user.click(screen.getByRole("button", { name: "Off" }));
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
   for (const tag of TAGS) expect(screen.queryByText(tag)).toBeNull();
 });
 
-test("other single layers don't show component tags, but All does", async () => {
+test("another layer doesn't show component tags", async () => {
   const user = userEvent.setup();
   renderPage();
 
-  await user.click(screen.getByRole("button", { name: "Tokens" }));
+  await user.click(screen.getByRole("button", { name: "tokens" }));
   expect(screen.queryByText("<Hero />")).toBeNull();
-
-  await user.click(screen.getByRole("button", { name: "All" }));
-  expect(screen.getByText("<Hero />")).toBeInTheDocument();
 });
 
 test("choosing a layer replaces the URL instead of adding history entries", async () => {
@@ -110,13 +121,13 @@ test("choosing a layer replaces the URL instead of adding history entries", asyn
   renderPage();
   const entries = window.history.length;
 
-  await user.click(screen.getByRole("button", { name: "Components" }));
+  await user.click(screen.getByRole("button", { name: "components" }));
   expect(window.location.search).toBe("?xray=components");
 
-  await user.click(screen.getByRole("button", { name: "Locale" }));
+  await user.click(screen.getByRole("button", { name: "localization" }));
   expect(window.location.search).toBe("?xray=locale");
 
-  await user.click(screen.getByRole("button", { name: "Off" }));
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
   expect(window.location.search).toBe("");
   expect(window.history.length).toBe(entries);
 });
@@ -125,7 +136,7 @@ test("a shared link opens with its layer on", () => {
   window.history.replaceState(null, "", "/?xray=components");
   renderPage();
 
-  expect(screen.getByRole("button", { name: "Components" })).toHaveAttribute(
+  expect(screen.getByRole("button", { name: "components" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -136,10 +147,7 @@ test("an unknown layer in the link falls back to off", () => {
   window.history.replaceState(null, "", "/?xray=everything");
   renderPage();
 
-  expect(screen.getByRole("button", { name: "Off" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  expect(screen.queryByRole("button", { name: "Turn X-ray off" })).toBeNull();
   expect(screen.queryByText("<Hero />")).toBeNull();
 });
 
@@ -147,8 +155,8 @@ test("with Tokens on, the token chips and every color swatch show; with it off, 
   const user = userEvent.setup();
   renderPage();
 
-  await user.click(screen.getByRole("button", { name: "Tokens" }));
-  expect(screen.getByText(/^type\.display/)).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "tokens" }));
+  expect(screen.getByText(/^type\.statement/)).toBeInTheDocument();
   expect(screen.getByText(/^space\.section/)).toBeInTheDocument();
   const swatches = within(screen.getByRole("list", { name: "Color tokens" }));
   // Every color.* and layer.* token that tokens.css defines, by its spec name.
@@ -159,8 +167,8 @@ test("with Tokens on, the token chips and every color swatch show; with it off, 
     defined,
   );
 
-  await user.click(screen.getByRole("button", { name: "Off" }));
-  expect(screen.queryByText(/^type\.display/)).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
+  expect(screen.queryByText(/^type\.statement/)).toBeNull();
   expect(screen.queryByRole("list", { name: "Color tokens" })).toBeNull();
 });
 
@@ -168,24 +176,26 @@ test("with Content on, the hero's CMS entry shows its schema type and fields", a
   const user = userEvent.setup();
   renderPage();
 
-  await user.click(screen.getByRole("button", { name: "Content" }));
+  await user.click(screen.getByRole("button", { name: "content models" }));
 
   expect(screen.getByText("schema type: pageHero")).toBeInTheDocument();
   expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
     "headline",
     "intro",
+    "skills",
   ]);
   expect(screen.getAllByRole("definition").map((type) => type.textContent)).toEqual([
     "string",
     "text",
+    "array",
   ]);
 });
 
-test("with Content on, typing in the headline field changes the page headline; switching off keeps it", async () => {
+test("with Content on, typing in the headline field changes the page headline; switching off restores the skills", async () => {
   const user = userEvent.setup();
   renderPage();
 
-  await user.click(screen.getByRole("button", { name: "Content" }));
+  await user.click(screen.getByRole("button", { name: "content models" }));
   const field = screen.getByRole("textbox", {
     name: "Headline (preview only, not saved)",
   });
@@ -197,13 +207,11 @@ test("with Content on, typing in the headline field changes the page headline; s
     "Hello from the CMS panel",
   );
 
-  await user.click(screen.getByRole("button", { name: "Off" }));
+  // The edit has no skills left in it, so this is the way back.
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
   expect(screen.queryByRole("textbox")).toBeNull();
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "Hello from the CMS panel",
-  );
-  // The page stays usable: the layer buttons still work.
-  await user.click(screen.getByRole("button", { name: "Components" }));
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(hero.headline);
+  await user.click(screen.getByRole("button", { name: "components" }));
   expect(screen.getByText("<Hero />")).toBeInTheDocument();
 });
 
@@ -211,7 +219,7 @@ test("clearing the headline field keeps the CMS headline on the page", async () 
   const user = userEvent.setup();
   renderPage();
 
-  await user.click(screen.getByRole("button", { name: "Content" }));
+  await user.click(screen.getByRole("button", { name: "content models" }));
   await user.clear(
     screen.getByRole("textbox", { name: "Headline (preview only, not saved)" }),
   );
@@ -225,24 +233,29 @@ test("with Locale on, the headline is bracketed, accented and longer than the En
   const user = userEvent.setup();
   renderPage();
 
-  await user.click(screen.getByRole("button", { name: "Locale" }));
+  await user.click(screen.getByRole("button", { name: "localization" }));
 
   const heading = screen.getByRole("heading", { level: 1 });
   const text = heading.textContent ?? "";
   expect(text.startsWith("[") && text.endsWith("]")).toBe(true);
   expect(text).toMatch(/[åéîöü]/);
   expect(text.length).toBeGreaterThan(hero.headline.length * 1.3);
+  expect(skillButtons().map((button) => button.textContent)).toEqual([
+    "çöɱþöñéñţš",
+    "ţöķéñš",
+    "çöñţéñţ ɱöðéļš",
+    "ļöçåļîžåţîöñ",
+  ]);
   expect(screen.getByText("locale: en-XA (pseudo) · +40% length")).toBeInTheDocument();
 
-  await user.click(screen.getByRole("button", { name: "Off" }));
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(hero.headline);
 });
 
-test("All turns on every layer at once", async () => {
+test("an ?xray=all link turns on every layer at once, and can be turned off", async () => {
   const user = userEvent.setup();
+  window.history.replaceState(null, "", "/?xray=all");
   renderPage();
-
-  await user.click(screen.getByRole("button", { name: "All" }));
 
   expect(screen.getByText("<Hero />")).toBeInTheDocument();
   expect(screen.getByRole("list", { name: "Color tokens" })).toBeInTheDocument();
@@ -250,6 +263,10 @@ test("All turns on every layer at once", async () => {
     screen.getByRole("textbox", { name: "Headline (preview only, not saved)" }),
   ).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^\[/);
+
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
+  expect(screen.queryByText("<Hero />")).toBeNull();
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(hero.headline);
 });
 
 test("changing the layer is announced once, and a shared link loads silently", async () => {
@@ -260,13 +277,10 @@ test("changing the layer is announced once, and a shared link loads silently", a
   const status = screen.getByRole("status");
   expect(status).toBeEmptyDOMElement();
 
-  await user.click(screen.getByRole("button", { name: "Components" }));
+  await user.click(screen.getByRole("button", { name: "components" }));
   expect(status).toHaveTextContent("Components layer on");
 
-  await user.click(screen.getByRole("button", { name: "All" }));
-  expect(status).toHaveTextContent("All layers on");
-
-  await user.click(screen.getByRole("button", { name: "Off" }));
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
   expect(status).toHaveTextContent("X-ray off");
   expect(screen.getAllByRole("status")).toHaveLength(1);
 });

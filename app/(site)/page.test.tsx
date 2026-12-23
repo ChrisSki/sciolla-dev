@@ -30,7 +30,7 @@ test("the homepage shows the nav, the hero and selected work from the CMS, and t
 
   expect(screen.getByRole("navigation", { name: "Main" })).toBeVisible();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "I build interfaces, and the systems behind them.",
+    "I’m Chris Sciolla. I build marketing sites, and the components, tokens, content models and localization behind them.",
   );
   const work = screen.getByRole("region", { name: "Selected work" });
   expect(work).toHaveAttribute("id", "work");
