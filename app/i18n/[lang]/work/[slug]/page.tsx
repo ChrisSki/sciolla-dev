@@ -8,7 +8,7 @@ import { CaseStudyHeader } from "@/components/CaseStudyHeader/CaseStudyHeader";
 import { CaseStudySection } from "@/components/CaseStudySection/CaseStudySection";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
-import { t, uiLocale } from "@/lib/i18n";
+import { localePath, siteLocale, t } from "@/lib/i18n";
 import {
   getCaseStudyPage,
   getCaseStudySlugs,
@@ -24,8 +24,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/work/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+}: PageProps<"/i18n/[lang]/work/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const locale = siteLocale(lang);
   const { isEnabled } = await draftMode();
   // Metadata is plain text: never stega.
   const fetch = isEnabled ? { ...(await getDraftFetchOptions()), stega: false } : PUBLISHED;
@@ -33,8 +34,8 @@ export async function generateMetadata({
     getSiteSettings(fetch),
     getCaseStudyPage(slug, fetch),
   ]);
-  if (!page) return {};
-  const url = `/work/${page.slug}`;
+  if (!page || !locale) return {};
+  const url = localePath(locale, `/work/${page.slug}`);
   return {
     title: page.seo.title,
     description: page.seo.description,
@@ -51,7 +52,7 @@ export async function generateMetadata({
 
 // Same pattern as the homepage: published and prerendered for visitors,
 // Studio's options resolved inside Suspense in Draft Mode.
-export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
+export default async function CaseStudy({ params }: PageProps<"/i18n/[lang]/work/[slug]">) {
   const { isEnabled } = await draftMode();
   if (isEnabled) {
     return (
@@ -60,16 +61,26 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       </Suspense>
     );
   }
-  const { slug } = await params;
-  return CaseStudyContent({ slug, fetch: PUBLISHED });
+  const { lang, slug } = await params;
+  return CaseStudyContent({ lang, slug, fetch: PUBLISHED });
 }
 
-async function DraftCaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) {
-  const { slug } = await params;
-  return <CaseStudyContent slug={slug} fetch={await getDraftFetchOptions()} />;
+async function DraftCaseStudy({ params }: Pick<PageProps<"/i18n/[lang]/work/[slug]">, "params">) {
+  const { lang, slug } = await params;
+  return <CaseStudyContent lang={lang} slug={slug} fetch={await getDraftFetchOptions()} />;
 }
 
-async function CaseStudyContent({ slug, fetch }: { slug: string; fetch: FetchOptions }) {
+async function CaseStudyContent({
+  lang,
+  slug,
+  fetch,
+}: {
+  lang: string;
+  slug: string;
+  fetch: FetchOptions;
+}) {
+  const locale = siteLocale(lang);
+  if (!locale) notFound();
   const [settings, page] = await Promise.all([
     getSiteSettings(fetch),
     getCaseStudyPage(slug, fetch),
@@ -78,26 +89,26 @@ async function CaseStudyContent({ slug, fetch }: { slug: string; fetch: FetchOpt
 
   return (
     <>
-      <SiteNav name={settings.name} onHomepage={false} />
+      <SiteNav locale={locale} name={settings.name} onHomepage={false} />
       <main className={styles.main}>
-        <CaseStudyHeader page={page} />
+        <CaseStudyHeader locale={locale} page={page} />
         <div className={styles.layout}>
           <aside className={styles.rail}>
-            <CaseStudyContents sections={page.sections} />
+            <CaseStudyContents locale={locale} sections={page.sections} />
           </aside>
           <div className={styles.sections}>
             {page.sections.map((section) => (
-              <CaseStudySection key={section.anchor} section={section} />
+              <CaseStudySection key={section.anchor} locale={locale} section={section} />
             ))}
             <p className={styles.end}>
-              <Link href="/#work" className={styles.endLink}>
-                {t(uiLocale, "caseStudy.backToWork")}
+              <Link href={localePath(locale, "/#work")} className={styles.endLink}>
+                {t(locale, "caseStudy.backToWork")}
               </Link>
             </p>
           </div>
         </div>
       </main>
-      <SiteFooter settings={settings} />
+      <SiteFooter locale={locale} settings={settings} />
     </>
   );
 }

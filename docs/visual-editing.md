@@ -20,7 +20,7 @@ Editors preview unpublished changes in Studio's Presentation tool (`/studio/pres
 
 ## What visitors download
 
-The site layout renders `SanityTools` (`app/(site)/sanity-tools.tsx`) inside `<Suspense>`, so pages keep their static shell (`○` in `next build`). It renders `<SanityLive />` for everyone. In Draft Mode only, it imports `draft-mode-ui.tsx` with `await import()`.
+The site layout renders `SanityTools` (`app/i18n/[lang]/sanity-tools.tsx`) inside `<Suspense>`, so pages keep their static shell (`○` in `next build`). It renders `<SanityLive />` for everyone. In Draft Mode only, it imports `draft-mode-ui.tsx` with `await import()`.
 
 | Piece | For visitors |
 |---|---|

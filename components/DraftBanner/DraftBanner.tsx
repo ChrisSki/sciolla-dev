@@ -1,4 +1,4 @@
-import { t, uiLocale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 
 // A React <style> rather than a CSS Module: React adds it to the page only
 // when the banner renders, so visitors' pages carry none of it. A CSS Module
@@ -58,17 +58,17 @@ html:has(.draft-banner) [data-xray-off] {
  * Shown only in Draft Mode. A plain form posts to the exit route, so the
  * banner ships no JavaScript and can't be triggered by a link prefetch.
  */
-export function DraftBanner() {
+export function DraftBanner({ locale }: { locale: Locale }) {
   return (
-    <div role="region" aria-label={t(uiLocale, "draft.label")} className="draft-banner">
+    <div role="region" aria-label={t(locale, "draft.label")} className="draft-banner">
       <style href="draft-banner" precedence="default">
         {css}
       </style>
       <p>
-        <strong>{t(uiLocale, "draft.label")}.</strong> {t(uiLocale, "draft.body")}
+        <strong>{t(locale, "draft.label")}.</strong> {t(locale, "draft.body")}
       </p>
       <form action="/api/draft-mode/disable" method="post">
-        <button type="submit">{t(uiLocale, "draft.exit")}</button>
+        <button type="submit">{t(locale, "draft.exit")}</button>
       </form>
     </div>
   );

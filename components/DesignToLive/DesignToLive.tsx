@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { t, uiLocale } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/MessagesProvider";
 import styles from "./DesignToLive.module.css";
 
 // The demo form never sends anything, and pressing Subscribe shows no
@@ -15,6 +15,7 @@ function ignoreSubmit(event: FormEvent<HTMLFormElement>) {
  * input sets where the split falls: wireframe to the left, live to the right.
  */
 export function DesignToLive() {
+  const t = useT();
   const [split, setSplit] = useState(50);
   const sliderId = useId();
   const emailId = useId();
@@ -23,10 +24,10 @@ export function DesignToLive() {
     <div>
       <div className={styles.stage}>
         <form className={styles.live} onSubmit={ignoreSubmit}>
-          <p className={styles.headline}>{t(uiLocale, "lab.newsletter.title")}</p>
+          <p className={styles.headline}>{t("lab.newsletter.title")}</p>
           <div className={styles.row}>
             <label htmlFor={emailId} className={styles.visuallyHidden}>
-              {t(uiLocale, "lab.newsletter.emailLabel")}
+              {t("lab.newsletter.emailLabel")}
             </label>
             <input
               id={emailId}
@@ -37,7 +38,7 @@ export function DesignToLive() {
               className={styles.input}
             />
             <button type="submit" className={styles.button}>
-              {t(uiLocale, "lab.newsletter.subscribe")}
+              {t("lab.newsletter.subscribe")}
             </button>
           </div>
         </form>
@@ -49,12 +50,12 @@ export function DesignToLive() {
           {/* Same text as the live layer, drawn as gray blocks, so each block
               is exactly the size of what it stands for. */}
           <p className={styles.headline}>
-            <span className={styles.wireText}>{t(uiLocale, "lab.newsletter.title")}</span>
+            <span className={styles.wireText}>{t("lab.newsletter.title")}</span>
           </p>
           <div className={styles.row}>
             <span className={`${styles.input} ${styles.wireInput}`} />
             <span className={`${styles.button} ${styles.wireButton}`}>
-              {t(uiLocale, "lab.newsletter.subscribe")}
+              {t("lab.newsletter.subscribe")}
             </span>
           </div>
         </div>
@@ -66,9 +67,9 @@ export function DesignToLive() {
       </div>
       {/* Visible as "comp … live"; read as "comp to live". */}
       <label htmlFor={sliderId} className={styles.ends}>
-        <span>{t(uiLocale, "lab.slider.comp")}</span>{" "}
-        <span className={styles.visuallyHidden}>{t(uiLocale, "lab.slider.to")}</span>{" "}
-        <span>{t(uiLocale, "lab.slider.live")}</span>
+        <span>{t("lab.slider.comp")}</span>{" "}
+        <span className={styles.visuallyHidden}>{t("lab.slider.to")}</span>{" "}
+        <span>{t("lab.slider.live")}</span>
       </label>
       <input
         id={sliderId}

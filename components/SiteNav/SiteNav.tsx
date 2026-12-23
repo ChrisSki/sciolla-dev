@@ -1,4 +1,4 @@
-import { t, uiLocale, type MessageId } from "@/lib/i18n";
+import { localePath, t, type Locale, type MessageId } from "@/lib/i18n";
 import { Logo } from "@/components/Logo/Logo";
 import { TokenChip } from "@/components/xray/TokenChip";
 import { XrayFrame } from "@/components/xray/XrayFrame";
@@ -19,24 +19,25 @@ const LINKS: { href: string; label: MessageId }[] = [
  * go back to the homepage's sections (/#work).
  */
 export function SiteNav({
+  locale,
   name,
   onHomepage = true,
 }: {
+  locale: Locale;
   name: string;
   onHomepage?: boolean;
 }) {
-  const base = onHomepage ? "" : "/";
   return (
     <XrayFrame name="SiteNav" as="header" className={styles.header}>
-      <nav className={styles.nav} aria-label={t(uiLocale, "nav.label")}>
-        <Link href={"/"} className={styles.home} aria-label={name}>
+      <nav className={styles.nav} aria-label={t(locale, "nav.label")}>
+        <Link href={localePath(locale, "/")} className={styles.home} aria-label={name}>
           <Logo />
         </Link>
         <ul className={styles.links}>
           {LINKS.map((link) => (
             <li key={link.href}>
-              <a href={`${base}${link.href}`} className={styles.link}>
-                {t(uiLocale, link.label)}
+              <a href={onHomepage ? link.href : localePath(locale, `/${link.href}`)} className={styles.link}>
+                {t(locale, link.label)}
               </a>
             </li>
           ))}

@@ -3,13 +3,17 @@ import { beforeEach, expect, test, vi } from "vitest";
 import type { ReactNode } from "react";
 import { DeployProvider } from "@/components/DeployArt/DeployProvider";
 import { XrayProvider } from "@/components/xray/XrayProvider";
+import { clientMessages } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/MessagesProvider";
 import fixtures from "@/lib/content/fixtures.json";
 
 function Layout({ children }: { children: ReactNode }) {
   return (
-    <XrayProvider>
-      <DeployProvider hashes={["a3f9c21"]}>{children}</DeployProvider>
-    </XrayProvider>
+    <MessagesProvider messages={clientMessages("en")}>
+      <XrayProvider>
+        <DeployProvider hashes={["a3f9c21"]}>{children}</DeployProvider>
+      </XrayProvider>
+    </MessagesProvider>
   );
 }
 
@@ -29,7 +33,7 @@ const { default: CaseStudy, generateStaticParams } = await import("./page");
 
 const hootsuite = fixtures.caseStudyPages[0];
 const params = (slug: string) => ({
-  params: Promise.resolve({ slug }),
+  params: Promise.resolve({ lang: "en", slug }),
   searchParams: Promise.resolve({}),
 });
 

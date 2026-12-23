@@ -132,7 +132,7 @@ public/
 
 Generated files (deploy info JSON) are written at build time and git-ignored.
 
-In Phase 5, `app/` splits into `(site)` and `(studio)` route groups, each with its own root layout, so Studio doesn't get the site's fonts, global CSS or X-ray. The tree above shows routes, not groups.
+The site lives in `app/i18n/[lang]` (one copy per language, mapped to public addresses in `next.config.ts`) and Studio in the `(studio)` route group, each with its own root layout, so Studio doesn't get the site's fonts, global CSS or X-ray. The tree above shows routes, not groups.
 
 ---
 

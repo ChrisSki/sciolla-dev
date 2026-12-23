@@ -29,7 +29,7 @@ describe("toParagraphs", () => {
 });
 
 test("a reader sees the section's heading, each paragraph, the diagram and the result", () => {
-  render(<CaseStudySection section={section} />, { wrapper: XrayProvider });
+  render(<CaseStudySection locale="en" section={section} />, { wrapper: XrayProvider });
 
   const region = screen.getByRole("region", { name: "Content model" });
   // Links from the homepage cards and the contents list land here.
@@ -47,14 +47,14 @@ test("a reader sees the section's heading, each paragraph, the diagram and the r
 });
 
 test("Chris's unfinished notes stay visible on the page", () => {
-  render(<CaseStudySection section={section} />, { wrapper: XrayProvider });
+  render(<CaseStudySection locale="en" section={section} />, { wrapper: XrayProvider });
 
   expect(screen.getByText("[Chris: a content modeling decision.]")).toBeVisible();
 });
 
 test("a section without a diagram or result shows neither", () => {
   render(
-    <CaseStudySection
+    <CaseStudySection locale="en"
       section={{ ...section, diagram: null, result: null }}
     />,
     { wrapper: XrayProvider },

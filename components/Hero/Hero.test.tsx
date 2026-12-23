@@ -1,8 +1,19 @@
+import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { XrayProvider } from "@/components/xray/XrayProvider";
+import { clientMessages } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/MessagesProvider";
 import type { PageHero } from "@/lib/content/types";
 import { Hero } from "./Hero";
+
+function Providers({ children }: { children: ReactNode }) {
+  return (
+    <MessagesProvider messages={clientMessages("en")}>
+      <XrayProvider>{children}</XrayProvider>
+    </MessagesProvider>
+  );
+}
 
 const hero: PageHero = {
   headline: "I’m Sam. I build sites, and the components behind them.",
@@ -11,7 +22,7 @@ const hero: PageHero = {
 };
 
 test("the hero shows the headline as the page heading, the intro, then links to the work and the CV", () => {
-  render(<Hero hero={hero} />, { wrapper: XrayProvider });
+  render(<Hero locale="en" hero={hero} />, { wrapper: Providers });
 
   const heading = screen.getByRole("heading", { level: 1 });
   expect(heading).toHaveTextContent(hero.headline);
@@ -23,8 +34,8 @@ test("the hero shows the headline as the page heading, the intro, then links to 
 });
 
 test("a headline that names none of the skills is plain text", () => {
-  render(<Hero hero={{ ...hero, headline: "I build interfaces." }} />, {
-    wrapper: XrayProvider,
+  render(<Hero locale="en" hero={{ ...hero, headline: "I build interfaces." }} />, {
+    wrapper: Providers,
   });
 
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I build interfaces.");

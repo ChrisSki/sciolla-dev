@@ -5,7 +5,7 @@ import { ContentTag } from "@/components/xray/ContentTag";
 import { TokenChip } from "@/components/xray/TokenChip";
 import { isLayerOn, useXray } from "@/components/xray/XrayProvider";
 import type { HeroSkill, PageHero } from "@/lib/content/types";
-import { t, uiLocale } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/MessagesProvider";
 import { pseudo } from "@/lib/i18n/pseudo";
 import { findSkills } from "./headline";
 import styles from "./Hero.module.css";
@@ -16,6 +16,7 @@ import styles from "./Hero.module.css";
  * intro makes way for that skill's proof.
  */
 export function HeroIntroduction({ hero }: { hero: PageHero }) {
+  const t = useT();
   const { layer, setLayer } = useXray();
 
   const pseudoOn = isLayerOn(layer, "locale");
@@ -23,13 +24,13 @@ export function HeroIntroduction({ hero }: { hero: PageHero }) {
 
   function choose(skill: HeroSkill) {
     if (layer === skill.layer) {
-      setLayer("off", t(uiLocale, "xray.announce.off"));
+      setLayer("off", t("xray.announce.off"));
       return;
     }
-    const name = t(uiLocale, `xray.layer.${skill.layer}`);
+    const name = t(`xray.layer.${skill.layer}`);
     setLayer(
       skill.layer,
-      `${t(uiLocale, "xray.announce.on", { layer: name })}. ${skill.proof}`,
+      `${t("xray.announce.on", { layer: name })}. ${skill.proof}`,
     );
   }
 
@@ -42,7 +43,7 @@ export function HeroIntroduction({ hero }: { hero: PageHero }) {
         <ContentTag field="headline" type="string" />
         {pseudoOn ? (
           <span className={styles.localeTag} aria-hidden="true">
-            {t(uiLocale, "xray.locale.tag")}
+            {t("xray.locale.tag")}
           </span>
         ) : null}
       </div>

@@ -6,7 +6,7 @@ import { LocaleStress } from "@/components/LocaleStress/LocaleStress";
 import { Section } from "@/components/Section/Section";
 import { TokenChip } from "@/components/xray/TokenChip";
 import { launch } from "@/lib/deploy-art/launch";
-import { t, uiLocale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 import { repoMap } from "@/lib/repo-map/repo-map";
 import styles from "./Lab.module.css";
 
@@ -18,37 +18,37 @@ export const radiusExamples = [
   "components/DeployReplay/scene.ts",
 ];
 
-export function Lab({ intro }: { intro: string }) {
+export function Lab({ locale, intro }: { locale: Locale; intro: string }) {
   return (
-    <Section id="lab" title={t(uiLocale, "lab.title")} intro={intro}>
+    <Section id="lab" title={t(locale, "lab.title")} intro={intro}>
       <div className={styles.tiles}>
         <LabTile
           variant="generative"
           wide
-          title={t(uiLocale, "lab.replay.title")}
-          description={t(uiLocale, "lab.replay.description")}
+          title={t(locale, "lab.replay.title")}
+          description={t(locale, "lab.replay.description")}
         >
           <DeployReplay recording={launch} />
         </LabTile>
         <LabTile
           variant="chart"
           wide
-          title={t(uiLocale, "lab.radius.title")}
-          description={t(uiLocale, "lab.radius.description")}
+          title={t(locale, "lab.radius.title")}
+          description={t(locale, "lab.radius.description")}
         >
           <BlastRadius map={repoMap} examples={radiusExamples} />
         </LabTile>
         <LabTile
           variant="slider"
-          title={t(uiLocale, "lab.slider.title")}
-          description={t(uiLocale, "lab.slider.description")}
+          title={t(locale, "lab.slider.title")}
+          description={t(locale, "lab.slider.description")}
         >
           <DesignToLive />
         </LabTile>
         <LabTile
           variant="locale"
-          title={t(uiLocale, "lab.locale.title")}
-          description={t(uiLocale, "lab.locale.description")}
+          title={t(locale, "lab.locale.title")}
+          description={t(locale, "lab.locale.description")}
         >
           <LocaleStress />
         </LabTile>

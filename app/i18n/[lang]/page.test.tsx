@@ -3,13 +3,17 @@ import { beforeEach, expect, test, vi } from "vitest";
 import type { ReactNode } from "react";
 import { DeployProvider } from "@/components/DeployArt/DeployProvider";
 import { XrayProvider } from "@/components/xray/XrayProvider";
+import { clientMessages } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/MessagesProvider";
 
 // What the root layout wraps every page in.
 function Layout({ children }: { children: ReactNode }) {
   return (
-    <XrayProvider>
-      <DeployProvider hashes={["a3f9c21"]}>{children}</DeployProvider>
-    </XrayProvider>
+    <MessagesProvider messages={clientMessages("en")}>
+      <XrayProvider>
+        <DeployProvider hashes={["a3f9c21"]}>{children}</DeployProvider>
+      </XrayProvider>
+    </MessagesProvider>
   );
 }
 
@@ -26,7 +30,10 @@ beforeEach(() => {
 
 // Home is an async Server Component: await it, then render what it returns.
 test("the homepage shows the nav, the hero and selected work from the CMS, and the footer", async () => {
-  render(await Home(), { wrapper: Layout });
+  render(await Home({
+    params: Promise.resolve({ lang: "en" }),
+    searchParams: Promise.resolve({}),
+  }), { wrapper: Layout });
 
   expect(screen.getByRole("navigation", { name: "Main" })).toBeVisible();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(

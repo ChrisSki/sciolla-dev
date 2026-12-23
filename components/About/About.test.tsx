@@ -11,7 +11,7 @@ const experience: Experience[] = [
 ];
 
 test("About shows the intro, then each role in the order given, then the CV download", () => {
-  render(<About intro="Front-end engineer." experience={experience} />, {
+  render(<About locale="en" intro="Front-end engineer." experience={experience} />, {
     wrapper: XrayProvider,
   });
   const about = screen.getByRole("region", { name: "About" });
