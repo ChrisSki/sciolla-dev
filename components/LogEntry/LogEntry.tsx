@@ -5,19 +5,20 @@ import styles from "./LogEntry.module.css";
 
 // Dates are calendar days (YYYY-MM-DD). Formatting in UTC keeps the day from
 // shifting with the build machine's time zone.
-const dateFormat = new Intl.DateTimeFormat("en", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
+const formatDate = (locale: Locale, date: string) =>
+  new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date));
 
 export function LogEntry({ locale, entry }: { locale: Locale; entry: BuildLogEntry }) {
   return (
     <XrayFrame name="LogEntry" as="article" className={styles.entry}>
       {entry.date ? (
         <time dateTime={entry.date} className={styles.date}>
-          {dateFormat.format(new Date(entry.date))}
+          {formatDate(locale, entry.date)}
         </time>
       ) : (
         <span className={styles.date}>{t(locale, "buildLog.undated")}</span>

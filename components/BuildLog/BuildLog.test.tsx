@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { XrayProvider } from "@/components/xray/XrayProvider";
 import type { BuildLogEntry } from "@/lib/content/types";
+import type { Locale } from "@/lib/i18n";
 import { BuildLog } from "./BuildLog";
 
 const entries: BuildLogEntry[] = [
@@ -19,10 +20,10 @@ const entries: BuildLogEntry[] = [
   },
 ];
 
-function renderLog() {
+function renderLog(locale: Locale = "en") {
   render(
     <BuildLog
-      locale="en"
+      locale={locale}
       intro="How this site got built."
       entries={entries}
       repoUrl="https://github.com/example/site"
@@ -63,4 +64,10 @@ test("the section links to the repo", () => {
     "href",
     "https://github.com/example/site",
   );
+});
+
+test("dates are written the way the page's language writes them", () => {
+  const log = renderLog("it");
+
+  expect(within(log).getByText("17 dic 2026")).toHaveAttribute("datetime", "2026-12-17");
 });
