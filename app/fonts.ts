@@ -4,7 +4,9 @@ import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
 export const sans = Schibsted_Grotesk({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
-  display: "swap",
+  // On a slow first visit the page keeps Arial. Swapping fonts late rewraps the
+  // headline, which moves everything under it.
+  display: "optional",
 });
 
 // Mono is only for code and data (X-ray tags, token names, hashes), none of it
