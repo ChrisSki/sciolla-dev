@@ -4,7 +4,6 @@ import {
   createContext,
   use,
   useMemo,
-  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -49,7 +48,7 @@ function getServerSnapshot(): XrayLayer {
 }
 
 /** Replaces the current history entry, so toggling adds no Back steps. */
-function writeLayer(layer: XrayLayer) {
+function setLayer(layer: XrayLayer) {
   const url = new URL(window.location.href);
   if (layer === "off") url.searchParams.delete("xray");
   else url.searchParams.set("xray", layer);
@@ -60,28 +59,13 @@ function writeLayer(layer: XrayLayer) {
 type XrayContextValue = {
   layer: XrayLayer;
   setLayer: (layer: XrayLayer) => void;
-  /** The Content layer's local headline edit. Never written to the CMS, and dropped when the layer changes. */
-  headlineOverride: string | null;
-  setHeadlineOverride: (headline: string) => void;
 };
 
 const XrayContext = createContext<XrayContextValue | null>(null);
 
 export function XrayProvider({ children }: { children: ReactNode }) {
   const layer = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const [headlineOverride, setHeadlineOverride] = useState<string | null>(null);
-  const value = useMemo(
-    () => ({
-      layer,
-      setLayer(next: XrayLayer) {
-        setHeadlineOverride(null);
-        writeLayer(next);
-      },
-      headlineOverride,
-      setHeadlineOverride,
-    }),
-    [layer, headlineOverride],
-  );
+  const value = useMemo(() => ({ layer, setLayer }), [layer]);
   return <XrayContext value={value}>{children}</XrayContext>;
 }
 

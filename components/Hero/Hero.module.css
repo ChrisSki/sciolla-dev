@@ -87,6 +87,7 @@
 }
 
 .intro {
+  position: relative;
   margin-block: 32px 0;
   max-inline-size: 60ch;
   font: var(--type-body-lg);

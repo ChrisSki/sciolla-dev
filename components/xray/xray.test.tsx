@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test } from "vitest";
@@ -151,82 +150,33 @@ test("an unknown layer in the link falls back to off", () => {
   expect(screen.queryByText("<Hero />")).toBeNull();
 });
 
-test("with Tokens on, the token chips and every color swatch show; with it off, they're gone", async () => {
+test("with Tokens on, the token chips show; with it off, they're gone", async () => {
   const user = userEvent.setup();
   renderPage();
 
   await user.click(screen.getByRole("button", { name: "tokens" }));
   expect(screen.getByText(/^type\.statement/)).toBeInTheDocument();
   expect(screen.getByText(/^space\.section/)).toBeInTheDocument();
-  const swatches = within(screen.getByRole("list", { name: "Color tokens" }));
-  // Every color.* and layer.* token that tokens.css defines, by its spec name.
-  const defined = [
-    ...readFileSync("app/tokens.css", "utf8").matchAll(/--((?:color|layer)-[\w-]+):/g),
-  ].map(([, name]) => name.replace("-", "."));
-  expect(swatches.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
-    defined,
-  );
 
   await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
   expect(screen.queryByText(/^type\.statement/)).toBeNull();
-  expect(screen.queryByRole("list", { name: "Color tokens" })).toBeNull();
+  expect(screen.queryByText(/^space\.section/)).toBeNull();
 });
 
-test("with Content on, the hero's CMS entry shows its schema type and fields", async () => {
+test("with Content on, the hero and the cards are tagged with their CMS fields; with it off, they're not", async () => {
   const user = userEvent.setup();
   renderPage();
 
   await user.click(screen.getByRole("button", { name: "content models" }));
-
-  expect(screen.getByText("schema type: pageHero")).toBeInTheDocument();
-  expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
-    "headline",
-    "intro",
-    "skills",
-  ]);
-  expect(screen.getAllByRole("definition").map((type) => type.textContent)).toEqual([
-    "string",
-    "text",
-    "array",
-  ]);
-});
-
-test("with Content on, typing in the headline field changes the page headline; switching off restores the skills", async () => {
-  const user = userEvent.setup();
-  renderPage();
-
-  await user.click(screen.getByRole("button", { name: "content models" }));
-  const field = screen.getByRole("textbox", {
-    name: "Headline (preview only, not saved)",
-  });
-  expect(field).toHaveValue(hero.headline);
-
-  await user.clear(field);
-  await user.type(field, "Hello from the CMS panel");
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "Hello from the CMS panel",
-  );
-
-  // The edit has no skills left in it, so this is the way back.
-  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
+  expect(screen.getByText("headline · string")).toBeInTheDocument();
+  // The paragraph under the headline shows the skill's proof now, not the intro.
+  expect(screen.getByText("skills[].proof · text")).toBeInTheDocument();
+  expect(screen.getAllByText("result · text")).toHaveLength(3);
   expect(screen.queryByRole("textbox")).toBeNull();
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(hero.headline);
-  await user.click(screen.getByRole("button", { name: "components" }));
-  expect(screen.getByText("<Hero />")).toBeInTheDocument();
-});
 
-test("clearing the headline field keeps the CMS headline on the page", async () => {
-  const user = userEvent.setup();
-  renderPage();
-
-  await user.click(screen.getByRole("button", { name: "content models" }));
-  await user.clear(
-    screen.getByRole("textbox", { name: "Headline (preview only, not saved)" }),
-  );
-
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    hero.headline,
-  );
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
+  expect(screen.queryByText("headline · string")).toBeNull();
+  expect(screen.queryByText("result · text")).toBeNull();
 });
 
 test("with Locale on, the headline is bracketed, accented and longer than the English", async () => {
@@ -258,10 +208,8 @@ test("an ?xray=all link turns on every layer at once, and can be turned off", as
   renderPage();
 
   expect(screen.getByText("<Hero />")).toBeInTheDocument();
-  expect(screen.getByRole("list", { name: "Color tokens" })).toBeInTheDocument();
-  expect(
-    screen.getByRole("textbox", { name: "Headline (preview only, not saved)" }),
-  ).toBeInTheDocument();
+  expect(screen.getByText(/^type\.statement/)).toBeInTheDocument();
+  expect(screen.getByText("intro · text")).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^\[/);
 
   await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));

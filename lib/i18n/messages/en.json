@@ -15,10 +15,6 @@
   "xray.layer.locale": "Locale",
   "xray.announce.on": "{layer} layer on",
   "xray.announce.off": "X-ray off",
-  "xray.tokens.swatchesLabel": "Color tokens",
-  "xray.content.entry": "CMS entry · hero",
-  "xray.content.type": "schema type: pageHero",
-  "xray.content.headlineLabel": "Headline (preview only, not saved)",
   "xray.locale.tag": "locale: en-XA (pseudo) · +40% length",
 
   "work.title": "Selected work",

@@ -31,7 +31,7 @@
           {
             "phrase": "content models",
             "layer": "content",
-            "proof": "I designed Hootsuite’s Contentful model: 135 content types. Below is this page’s own CMS entry. Edit the headline."
+            "proof": "I designed Hootsuite’s Contentful model: 135 content types. The tags are this page’s CMS fields."
           },
           {
             "phrase": "localization",

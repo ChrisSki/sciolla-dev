@@ -34,22 +34,13 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
     await expectFocusRing(link);
   }
 
-  // Hero: Space presses a skill, and the Content field edits the headline.
+  // Hero: Space presses a skill, and turning X-ray off returns focus to it.
   const content = page.getByRole("button", { name: "content models" });
   await tabTo(page, content);
   await expectFocusRing(content);
   await page.keyboard.press("Space");
   await expect(content).toHaveAttribute("aria-pressed", "true");
-  const field = page.getByRole("textbox", { name: /Headline/ });
-  await tabTo(page, field);
-  await page.keyboard.press("ControlOrMeta+a");
-  await page.keyboard.type("Typed by keyboard");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Typed by keyboard");
-
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Shift+Tab");
-  await expect(page.getByRole("button", { name: "Turn X-ray off" })).toBeFocused();
+  await tabTo(page, page.getByRole("button", { name: "Turn X-ray off" }));
   await page.keyboard.press("Enter");
   await expect(content).toBeFocused();
   for (const name of ["See my work", "Download CV"]) {

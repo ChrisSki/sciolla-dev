@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { ContentTag } from "@/components/xray/ContentTag";
 import { TokenChip } from "@/components/xray/TokenChip";
 import { isLayerOn, useXray } from "@/components/xray/XrayProvider";
 import type { HeroSkill, PageHero } from "@/lib/content/types";
@@ -14,18 +15,13 @@ import styles from "./Hero.module.css";
  * The headline and intro, which are also the X-ray controls. Each skill named
  * in the headline is a button that turns on its layer, and while it's on the
  * intro makes way for that skill's proof.
- *
- * The h1 shows the Content layer's local edit when there is one; a blank edit
- * falls back to the CMS headline so the page keeps its heading. An edit can
- * remove the skill buttons, so the off button always shows with a layer on.
  */
 export function HeroIntroduction({ hero }: { hero: PageHero }) {
-  const { layer, setLayer, headlineOverride } = useXray();
+  const { layer, setLayer } = useXray();
   const headline = useRef<HTMLHeadingElement>(null);
   // Set only when a button is pressed, so a shared link loads silently.
   const [status, setStatus] = useState("");
 
-  const text = headlineOverride || hero.headline;
   const pseudoOn = isLayerOn(layer, "locale");
   const activeSkill = hero.skills.find((skill) => skill.layer === layer);
 
@@ -56,6 +52,7 @@ export function HeroIntroduction({ hero }: { hero: PageHero }) {
         >
           {headlineWithButtons()}
         </h1>
+        <ContentTag field="headline" type="string" />
         {pseudoOn ? (
           <span className={styles.localeTag} aria-hidden="true">
             {t(uiLocale, "xray.locale.tag")}
@@ -76,6 +73,7 @@ export function HeroIntroduction({ hero }: { hero: PageHero }) {
             </button>
           </>
         ) : null}
+        <ContentTag field={activeSkill ? "skills[].proof" : "intro"} type="text" />
       </p>
       <p role="status" className={styles.visuallyHidden}>
         {status}
@@ -86,11 +84,11 @@ export function HeroIntroduction({ hero }: { hero: PageHero }) {
   function headlineWithButtons() {
     // pseudo() swaps letters one for one after an opening bracket, so a
     // phrase found in the English sits one character later in en-XA.
-    const shown = pseudoOn ? pseudo(text) : text;
+    const shown = pseudoOn ? pseudo(hero.headline) : hero.headline;
     const shift = pseudoOn ? 1 : 0;
     const nodes: ReactNode[] = [];
     let end = 0;
-    for (const match of findSkills(text, hero.skills)) {
+    for (const match of findSkills(hero.headline, hero.skills)) {
       const { skill } = match;
       nodes.push(shown.slice(end, match.start + shift));
       end = match.end + shift;

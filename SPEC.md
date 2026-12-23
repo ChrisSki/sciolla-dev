@@ -204,7 +204,7 @@ The page is black and white. Color appears only for the X-ray layers. Every valu
 | color.surface | #F5F5F5 | Card illustration panels |
 | layer.components | #2563EB | Components layer |
 | layer.tokens | #C2410C | Tokens layer. Never the lighter #EA580C: it fails contrast at label sizes. |
-| layer.content | #0F766E, panel #F0FDFA | Content layer |
+| layer.content | #0F766E | Content layer |
 | layer.locale | #7C3AED | Locale layer |
 | type.display | clamp(42px, 6vw, 76px), line height 1.02, tracking -3.5% | Case study and 404 headlines |
 | type.statement | clamp(36px, 16px + 3.7vw, 64px), line height 1.14, tracking -3.5% | Hero headline |
@@ -230,15 +230,14 @@ One page, top to bottom. These names are the tags the Components layer shows.
 | # | Component | Contents |
 |---|---|---|
 | 1 | SiteNav | Links to Work, Lab, Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). The home link is `Logo`: the initials in a soft blob that reacts to the pointer (added 2026-12-22). |
-| 2 | Hero | A headline that says who Chris is and names four skills, then the intro, then links to the work and the CV. Each skill in the headline is a button that turns on its X-ray layer and swaps the intro for that skill's proof. Holds the token swatches and the CMS entry panel when those layers are on. No eyebrow label. (Replaced the XrayToggle panel, 2026-12-23.) |
-| 3 | XrayToggle | Bordered panel inside the Hero, as in the mockup. Six pill buttons: Off, Components, Tokens, Content, Locale, All. Holds the token swatches and the CMS entry panel when those layers are on. |
-| 4 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
-| 5 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
-| 6 | Lab | Section titled "Lab". A one-sentence intro from the CMS. Four LabTiles (each `flex: 1 1 520px`), stacked on phones. On desktop the first two share a row, and the deploy replay takes a row of its own. |
-| 7 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
-| 8 | Build log | Section titled "Build log". A one-sentence intro from the CMS. LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
-| 9 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
-| 10 | SiteFooter | Black band: the footer headline from siteSettings ("Let’s build something."), email link, deploy hash and "Built with Next.js", GitHub and LinkedIn links. |
+| 2 | Hero | A headline that says who Chris is and names four skills, then the intro, then links to the work and the CV. Each skill in the headline is a button that turns on its X-ray layer and swaps the intro for that skill's proof. No eyebrow label. (Replaced the XrayToggle panel, 2026-12-23.) |
+| 3 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
+| 4 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
+| 5 | Lab | Section titled "Lab". A one-sentence intro from the CMS. Four LabTiles (each `flex: 1 1 520px`), stacked on phones. On desktop the first two share a row, and the deploy replay takes a row of its own. |
+| 6 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
+| 7 | Build log | Section titled "Build log". A one-sentence intro from the CMS. LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
+| 8 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
+| 9 | SiteFooter | Black band: the footer headline from siteSettings ("Let’s build something."), email link, deploy hash and "Built with Next.js", GitHub and LinkedIn links. |
 
 The three case study cards cover Chris's Hootsuite work: design system components in Next.js, content models in Contentful, and localization with Smartling.
 
@@ -263,7 +262,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 
 **State**
 
-- One `XrayProvider` (React context) holds the active layer: `off | components | tokens | content | locale | all`. It also holds the local headline override from the Content layer, which is dropped when the layer changes.
+- One `XrayProvider` (React context) holds the active layer: `off | components | tokens | content | locale | all`.
 - The layer is mirrored in the URL (`?xray=components`). Read it in the browser after hydration with `useSyncExternalStore`, with a server snapshot of `off`. Write it with `history.replaceState` so toggling doesn't add history entries or re-render the route. This keeps the homepage a prerendered static page with no hydration mismatch. Reading `searchParams` on the server would make the homepage render on every request instead. **Accepted cost:** a shared X-ray link shows its layer one frame after load.
 - An unknown `?xray=` value falls back to `off`.
 - Default is off. The controls are the skills in the hero headline: real `<button>`s with `aria-pressed`. Pressing the active one, or "Turn X-ray off" after the proof, turns it off. A skill whose phrase isn't in the headline has no button. `all` has no button either; it works from a link.
@@ -273,8 +272,8 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 | Layer | What turns on |
 |---|---|
 | Components | A 2px dashed blue outline on each component's root, plus a small blue tag with its name, such as `<Hero />` or `<LabTile variant="chart" />`. |
-| Tokens | Orange chips next to the hero headline (type token) and section edges (spacing token). A row of color swatches with token names at the end of the hero. |
-| Content | A teal panel at the end of the hero showing the hero's CMS entry: schema type, field names and types (Sanity's `string`, `text`, `array`), and an editable headline field. Typing updates the headline on the page. Local preview state only; it never writes to the CMS. |
+| Tokens | Orange chips next to the hero headline (type token) and section edges (spacing token). |
+| Content | Teal dotted outlines on the hero's text and each case study card's result, with a small tag naming the CMS field and its type, such as `headline · string`. (Replaced the panel with an editable headline, 2026-12-23.) |
 | Locale | The hero headline switches to the en-XA pseudo-locale, with a purple tag explaining it. |
 | All | Every layer at once. |
 
@@ -403,7 +402,7 @@ Tests describe what a visitor does and sees. Query by role and visible text, nev
 
 - Pressing each skill in the headline marks only that button as pressed, turns on only that layer's markers and shows its proof.
 - With Components on, each named section shows its tag (`<Hero />`, `<CaseStudyCard />` and so on). With it off, no tags are in the page.
-- With Content on, typing in the headline field changes the visible headline. Switching the layer off keeps the page usable.
+- With Content on, the hero's text and each card's result are tagged with their CMS field and type.
 - With Locale on, the headline is bracketed, accented and longer than the English text.
 - Moving the design-to-live slider by keyboard changes how much of the wireframe shows.
 - In the deploy replay, a full version of the site is live at every moment, and the clock shows the recorded times.
