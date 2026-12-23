@@ -15,8 +15,30 @@
         "description": "Front-end engineer with 12+ years on marketing websites: design systems, headless CMS content models, localization and the tools editors use."
       },
       "hero": {
-        "headline": "I build interfaces, and the systems behind them.",
-        "intro": "I build design systems, content pipelines and the pages they power, mostly in React, Next.js and a headless CMS. Turn on X-ray to see how this page is put together."
+        "headline": "I’m Chris Sciolla. I build marketing sites, and the components, tokens, content models and localization behind them.",
+        "intro": "Front-end engineer, 12+ years. Press a colored word to see that part of this page, and what I’ve built with it.",
+        "skills": [
+          {
+            "phrase": "components",
+            "layer": "components",
+            "proof": "At Hootsuite I own the design system: 275+ React components. The outlines are the ones on this page."
+          },
+          {
+            "phrase": "tokens",
+            "layer": "tokens",
+            "proof": "Tokens and providers theme the Hootsuite system, so two brand domains run from one codebase. The tags are this page’s tokens."
+          },
+          {
+            "phrase": "content models",
+            "layer": "content",
+            "proof": "I designed Hootsuite’s Contentful model: 135 content types. Below is this page’s own CMS entry. Edit the headline."
+          },
+          {
+            "phrase": "localization",
+            "layer": "locale",
+            "proof": "I built Hootsuite’s localization on Smartling: 7 locales from one content source. The headline is now in a test language that runs 40% longer."
+          }
+        ]
       },
       "caseStudies": [
         {

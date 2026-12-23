@@ -32,6 +32,7 @@ const STEGA_FIELDS = new Set([
   "intro",
   "labIntro",
   "name",
+  "proof",
   "result",
   "role",
   "summary",

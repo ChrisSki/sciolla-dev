@@ -12,6 +12,13 @@ test("a projected home page maps to the same content as the fixtures", () => {
   );
 });
 
+test("a hero without skills maps to an empty list, so the headline is plain text", () => {
+  const page = structuredClone(fixtures.pages[0]);
+  const { headline, intro } = page.hero;
+
+  expect(toPage({ ...page, hero: { headline, intro } }).hero.skills).toEqual([]);
+});
+
 test("a case study section without a diagram or result gets explicit nulls", () => {
   const [page] = fixtures.caseStudyPages;
   const response = {

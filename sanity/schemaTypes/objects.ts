@@ -2,6 +2,8 @@ import { defineField, defineType } from "sanity";
 import type {
   CaseStudyDiagram,
   CaseStudyIllustration,
+  HeroSkill,
+  PageHero,
 } from "@/lib/content/types";
 
 const illustrations = [
@@ -17,6 +19,13 @@ const diagrams = [
   "contentfulApps",
   "localization",
 ] as const satisfies readonly CaseStudyDiagram[];
+
+const skillLayers = [
+  "components",
+  "tokens",
+  "content",
+  "locale",
+] as const satisfies readonly HeroSkill["layer"][];
 
 export const seo = defineType({
   name: "seo",
@@ -37,6 +46,39 @@ export const seo = defineType({
   ],
 });
 
+export const heroSkill = defineType({
+  name: "heroSkill",
+  title: "Hero skill",
+  type: "object",
+  fields: [
+    defineField({
+      name: "phrase",
+      type: "string",
+      description: "The words in the headline that become its button.",
+      validation: (rule) =>
+        rule.required().custom((phrase, { document }) => {
+          const headline = (document?.hero as Partial<PageHero> | undefined)?.headline;
+          return !phrase || headline?.includes(phrase) || "The headline doesn’t have these words.";
+        }),
+    }),
+    defineField({
+      name: "layer",
+      type: "string",
+      description: "The X-ray layer it turns on. Use each layer once.",
+      options: { list: [...skillLayers] },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "proof",
+      type: "text",
+      rows: 2,
+      description: "Shown in place of the intro while the layer is on.",
+      validation: (rule) => rule.required(),
+    }),
+  ],
+  preview: { select: { title: "phrase", subtitle: "layer" } },
+});
+
 export const pageHero = defineType({
   name: "pageHero",
   title: "Page hero",
@@ -52,6 +94,11 @@ export const pageHero = defineType({
       type: "text",
       rows: 3,
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "skills",
+      type: "array",
+      of: [{ type: "heroSkill" }],
     }),
   ],
 });

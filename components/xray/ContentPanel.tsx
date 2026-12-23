@@ -8,6 +8,7 @@ import styles from "./ContentPanel.module.css";
 const FIELDS = [
   { name: "headline", type: "string" },
   { name: "intro", type: "text" },
+  { name: "skills", type: "array" },
 ] as const;
 
 /**

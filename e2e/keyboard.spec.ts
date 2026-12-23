@@ -34,8 +34,8 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
     await expectFocusRing(link);
   }
 
-  // X-ray: Space presses a layer, and the Content field edits the headline.
-  const content = page.getByRole("button", { name: "Content" });
+  // Hero: Space presses a skill, and the Content field edits the headline.
+  const content = page.getByRole("button", { name: "content models" });
   await tabTo(page, content);
   await expectFocusRing(content);
   await page.keyboard.press("Space");
@@ -45,6 +45,18 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
   await page.keyboard.press("ControlOrMeta+a");
   await page.keyboard.type("Typed by keyboard");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Typed by keyboard");
+
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("button", { name: "Turn X-ray off" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(content).toBeFocused();
+  for (const name of ["See my work", "Download CV"]) {
+    const link = page.getByRole("main").getByRole("link", { name }).first();
+    await tabTo(page, link);
+    await expectFocusRing(link);
+  }
 
   // Selected work
   const firstCase = page.getByRole("link", { name: /Design system components in Next.js/ });
@@ -79,7 +91,7 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
   // Build log, About and the footer, ending on the last link on the page.
   for (const target of [
     page.getByRole("link", { name: "See the commits" }),
-    page.getByRole("link", { name: "Download CV" }),
+    page.getByRole("region", { name: "About" }).getByRole("link", { name: "Download CV" }),
     footer.getByRole("link", { name: "chris@sciolla.dev" }),
     footer.getByRole("link", { name: "GitHub" }),
     footer.getByRole("link", { name: "LinkedIn" }),

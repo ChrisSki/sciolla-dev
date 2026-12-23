@@ -1,5 +1,5 @@
 import { buildLogEntry, caseStudyPage, page, siteSettings } from "./documents";
-import { caseStudy, caseStudySection, experience, pageHero, seo } from "./objects";
+import { caseStudy, caseStudySection, experience, heroSkill, pageHero, seo } from "./objects";
 
 export const schemaTypes = [
   siteSettings,
@@ -8,6 +8,7 @@ export const schemaTypes = [
   buildLogEntry,
   seo,
   pageHero,
+  heroSkill,
   caseStudy,
   experience,
   caseStudySection,

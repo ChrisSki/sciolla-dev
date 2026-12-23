@@ -6,6 +6,7 @@ import type {
   CaseStudyIllustration,
   CaseStudyPage,
   CaseStudySection,
+  HeroSkill,
   Page,
   SiteSettings,
 } from "./types";
@@ -23,7 +24,10 @@ const pageQuery = defineQuery(
   `*[_type == "page" && slug.current == $slug][0]{
     "slug": slug.current,
     seo{ title, description },
-    hero{ headline, intro },
+    hero{
+      headline, intro,
+      "skills": coalesce(skills[]{ phrase, layer, proof }, [])
+    },
     "caseStudies": coalesce(caseStudies[]{
       company, year, title, result, illustration, "anchor": anchor.current
     }, []),
@@ -100,6 +104,11 @@ export function toPage(raw: Raw): Page {
     hero: {
       headline: text(hero, "headline", `${w} hero`),
       intro: text(hero, "intro", `${w} hero`),
+      skills: list(hero, "skills").map((s) => ({
+        phrase: text(s, "phrase", `${w} hero skill`),
+        layer: text(s, "layer", `${w} hero skill`) as HeroSkill["layer"],
+        proof: text(s, "proof", `${w} hero skill`),
+      })),
     },
     caseStudies: list(raw, "caseStudies").map((c) => ({
       company: text(c, "company", `${w} case study`),

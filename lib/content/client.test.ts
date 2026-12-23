@@ -27,7 +27,7 @@ describe("with CONTENT_SOURCE=fixtures", () => {
     const page = await getHomePage(PUBLISHED);
 
     expect(page.hero.headline).toBe(
-      "I build interfaces, and the systems behind them.",
+      "I’m Chris Sciolla. I build marketing sites, and the components, tokens, content models and localization behind them.",
     );
     expect(page.caseStudies.map((c) => c.anchor)).toEqual(
       fixtures.pages[0].caseStudies.map((c) => c.anchor),

@@ -10,7 +10,7 @@ test("homepage loads without console errors", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "I build interfaces, and the systems behind them.",
+    "I’m Chris Sciolla. I build marketing sites, and the components, tokens, content models and localization behind them.",
   );
   expect(errors).toEqual([]);
 });

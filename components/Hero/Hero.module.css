@@ -15,9 +15,75 @@
 
 .headline {
   margin: 0;
-  max-inline-size: 15em;
-  font: var(--type-display);
+  font: var(--type-statement);
   letter-spacing: var(--tracking-display);
+}
+
+.keep {
+  white-space: nowrap;
+
+  /* Longer than the line on the narrowest phones. */
+  @media (max-width: 360px) {
+    white-space: normal;
+  }
+}
+
+/*
+ * A skill in the headline. The underline in its layer's color grows to fill
+ * the word when the layer is on. The margin cancels the padding, so the word
+ * keeps its place in the sentence.
+ */
+.skill {
+  margin: 0 -0.06em;
+  padding: 0 0.06em;
+  border: 0;
+  background: linear-gradient(var(--layer), var(--layer)) 0 100% / 100% 0.07em no-repeat;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-size 200ms ease-out;
+  }
+
+  @media (forced-colors: active) {
+    background: none;
+    text-decoration: underline;
+  }
+}
+
+.skill[data-layer="components"] {
+  --layer: var(--layer-components);
+}
+
+.skill[data-layer="tokens"] {
+  --layer: var(--layer-tokens);
+}
+
+.skill[data-layer="content"] {
+  --layer: var(--layer-content);
+}
+
+.skill[data-layer="locale"] {
+  --layer: var(--layer-locale);
+}
+
+.skill:hover {
+  background-size: 100% 0.16em;
+}
+
+.skill[aria-pressed="true"] {
+  border-radius: 0.12em;
+  background-size: 100% 100%;
+  color: var(--color-paper);
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 
 .intro {
@@ -25,6 +91,75 @@
   max-inline-size: 60ch;
   font: var(--type-body-lg);
   color: var(--color-body);
+  /* Room for two lines, so a one-line proof doesn't move the page. */
+  min-block-size: 2lh;
+}
+
+.off {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.off:hover {
+  text-decoration-thickness: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-block-start: 36px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  color: var(--color-ink);
+  font: var(--type-body);
+  font-weight: 500;
+}
+
+.primary {
+  padding-inline: 24px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  text-decoration: none;
+}
+
+.primary:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.secondary {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.secondary:hover {
+  text-decoration-thickness: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Token chips (X-ray Tokens layer), placed by hand as in the mockup. */
