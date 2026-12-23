@@ -125,6 +125,63 @@ test("at 390px wide there's no horizontal scroll with any layer on", async ({
   }
 });
 
+// One chip per section, top to bottom.
+const TOKENS = [
+  "color.line",
+  "type.statement",
+  "space.section",
+  "radius.card",
+  "type.h2",
+  "color.body",
+  "type.footer",
+];
+
+for (const { device, width, height } of [
+  { device: "a desktop", width: 1280, height: 800 },
+  { device: "a phone", width: 390, height: 844 },
+]) {
+  test(`on ${device}, every section names a token, and no X-ray label covers another or the page's text`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/?xray=all");
+    await expect(page.getByText("<Hero />")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const token of TOKENS) {
+      await expect(page.getByText(new RegExp(`^${token.replace(".", "\\.")} · `))).toBeVisible();
+    }
+
+    const overlaps = await page.evaluate((tokens) => {
+      const labels = [...document.querySelectorAll<HTMLElement>('span[aria-hidden="true"]')].filter(
+        (span) => /^(<\w+.*\/>|[\w[\].]+ · .+|locale: .+)$/.test(span.textContent ?? ""),
+      );
+      const chips = labels.filter((label) =>
+        tokens.some((token) => label.textContent!.startsWith(`${token} · `)),
+      );
+      const covers = (a: DOMRect, b: DOMRect) =>
+        a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+      const found: string[] = [];
+      for (const chip of chips) {
+        const box = chip.getBoundingClientRect();
+        for (const label of labels) {
+          if (label !== chip && covers(box, label.getBoundingClientRect())) {
+            found.push(`${chip.textContent} / ${label.textContent}`);
+          }
+        }
+        for (const text of document.querySelectorAll("nav a, h1, h2, h3, main p, footer p, footer a")) {
+          if (covers(box, text.getBoundingClientRect())) {
+            found.push(`${chip.textContent} / ${text.textContent}`);
+          }
+        }
+      }
+      return found;
+    }, TOKENS);
+    expect(overlaps).toEqual([]);
+  });
+}
+
 test("no duplicate IDs with every layer on", async ({ page }) => {
   await page.goto("/?xray=all");
   await expect(page.getByText("<Hero />")).toBeVisible();

@@ -4,6 +4,7 @@
   --xray-tag-inline-start: auto;
   --xray-tag-inline-end: 14px;
 
+  --footer-padding-start: clamp(4rem, 8vw, 6rem);
   --footer-secondary: color-mix(in oklab, var(--color-paper) 72%, var(--color-ink));
   --footer-rule: color-mix(in oklab, var(--color-paper) 20%, var(--color-ink));
 
@@ -22,9 +23,10 @@
 }
 
 .inner {
+  position: relative;
   max-inline-size: var(--layout-max);
   margin-inline: auto;
-  padding-block: clamp(4rem, 8vw, 6rem) 40px;
+  padding-block: var(--footer-padding-start) 40px;
   padding-inline: var(--space-gutter);
 }
 
@@ -84,4 +86,10 @@
   color: var(--color-paper);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
+}
+
+/* Token chip (X-ray Tokens layer): just above the headline. */
+.typeChip {
+  inset-block-start: calc(var(--footer-padding-start) - 26px);
+  inset-inline-start: var(--space-gutter);
 }

@@ -1,5 +1,6 @@
 import { LogEntry } from "@/components/LogEntry/LogEntry";
 import { Section } from "@/components/Section/Section";
+import { TokenChip } from "@/components/xray/TokenChip";
 import type { BuildLogEntry } from "@/lib/content/types";
 import { t, uiLocale } from "@/lib/i18n";
 import styles from "./BuildLog.module.css";
@@ -25,6 +26,7 @@ export function BuildLog({
           {t(uiLocale, "buildLog.repoLink")}
         </a>
       </p>
+      <TokenChip label="type.h2 · 40 / 1.1 / −2.5%" className={styles.titleChip} />
     </Section>
   );
 }

@@ -272,7 +272,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 | Layer | What turns on |
 |---|---|
 | Components | A 2px dashed blue outline on each component's root, plus a small blue tag with its name, such as `<Hero />` or `<LabTile variant="chart" />`. |
-| Tokens | Orange chips next to the hero headline (type token) and section edges (spacing token). |
+| Tokens | About one orange chip per section, each naming a different token where it is used: `color.line` on the nav border, `type.statement` above the hero headline, `space.section` in Selected work's top padding, `radius.card` on the first Lab tile's corner, `type.h2` above the Build log title, `color.body` under the About intro, and `type.footer` above the footer headline. (Was the hero and Selected work only, until 2026-12-23.) |
 | Content | Teal dotted outlines on the hero's text and each case study card's result, with a small tag naming the CMS field and its type, such as `headline · string`. (Replaced the panel with an editable headline, 2026-12-23.) |
 | Locale | The hero headline switches to the en-XA pseudo-locale, with a purple tag explaining it. |
 | All | Every layer at once. |
@@ -281,7 +281,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 
 - Each named component wraps its root in `XrayFrame` with a `name` prop (and `variant` where it has one). XrayFrame renders the real root element, sets `data-xray-component`, applies the outline when the layer is on, and renders the tag as a child. Nothing else is duplicated.
 - Outlines use `outline` with `outline-offset`, never borders, so turning a layer on never shifts layout. Tags and chips are absolutely positioned.
-- Token chips are placed by hand in the spots the mockup shows. Don't annotate every element automatically.
+- Token chips are placed by hand, about one per section. Don't annotate every element automatically. A chip's value is typed into its label, so changing a token in `app/tokens.css` means updating its chip.
 - Tags are decorative for sighted users. The layer change is announced once through a polite live region in `XrayProvider` (for example "Components layer on").
 
 **Pseudo-locale**

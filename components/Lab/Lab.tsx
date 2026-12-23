@@ -4,6 +4,7 @@ import { DeployReplay } from "@/components/DeployReplay/DeployReplay";
 import { DesignToLive } from "@/components/DesignToLive/DesignToLive";
 import { LocaleStress } from "@/components/LocaleStress/LocaleStress";
 import { Section } from "@/components/Section/Section";
+import { TokenChip } from "@/components/xray/TokenChip";
 import { launch } from "@/lib/deploy-art/launch";
 import { t, uiLocale } from "@/lib/i18n";
 import { repoMap } from "@/lib/repo-map/repo-map";
@@ -51,6 +52,7 @@ export function Lab({ intro }: { intro: string }) {
         >
           <LocaleStress />
         </LabTile>
+        <TokenChip label="radius.card · 12" className={styles.radiusChip} />
       </div>
     </Section>
   );

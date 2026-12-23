@@ -3,7 +3,8 @@
   --xray-outline-offset: 8px;
   --xray-tag-block-start: 12px;
   --xray-tag-inline-start: auto;
-  --xray-tag-inline-end: 0px;
+  /* On the outline, clear of the type chip on phones. */
+  --xray-tag-inline-end: -8px;
 
   padding-block: var(--hero-padding-start) var(--space-section);
 }
