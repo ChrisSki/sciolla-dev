@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { DeployProvider } from "@/components/DeployArt/DeployProvider";
+import { XrayOffButton } from "@/components/xray/XrayOffButton";
 import { XrayProvider } from "@/components/xray/XrayProvider";
 import { deployHashes } from "@/lib/deploy-art/deploy-info";
 import { mono, sans } from "./fonts";
@@ -16,6 +17,8 @@ export function SiteDocument({ children }: { children: ReactNode }) {
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <XrayProvider>
+          {/* First, so it's one Tab away when a shared link opens with X-ray on. */}
+          <XrayOffButton />
           {/* The commit this build was made from, for the footer. */}
           <DeployProvider hashes={deployHashes}>{children}</DeployProvider>
         </XrayProvider>

@@ -26,6 +26,10 @@ const css = `
 html:has(.draft-banner) {
   scroll-padding-block-end: 6rem;
 }
+/* The X-ray off button is fixed to the same edge: lift it clear. */
+html:has(.draft-banner) [data-xray-off] {
+  inset-block-end: 9rem;
+}
 /* The global ink focus ring would vanish on the ink background. */
 .draft-banner :focus-visible {
   outline-color: var(--color-paper);

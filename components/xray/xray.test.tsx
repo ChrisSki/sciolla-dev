@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { DeployProvider } from "@/components/DeployArt/DeployProvider";
 import { Hero } from "@/components/Hero/Hero";
 import { SelectedWork } from "@/components/SelectedWork/SelectedWork";
@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
 import fixtures from "@/lib/content/fixtures.json";
 import type { CaseStudy, PageHero } from "@/lib/content/types";
+import { XrayOffButton } from "./XrayOffButton";
 import { XrayProvider } from "./XrayProvider";
 
 const hero = fixtures.pages[0].hero as PageHero;
@@ -26,6 +27,7 @@ const TAGS = ["<SiteNav />", "<Hero />", "<SiteFooter />"];
 function renderPage() {
   return render(
     <XrayProvider>
+      <XrayOffButton />
       <SiteNav name={settings.name} />
       <main>
         <Hero hero={hero} />
@@ -92,6 +94,26 @@ test("turning X-ray off puts focus back on the skill that was on", async () => {
     "aria-pressed",
     "false",
   );
+});
+
+test("turning X-ray off with the headline scrolled away moves focus to the section being read", async () => {
+  const user = userEvent.setup();
+  renderPage();
+  await user.click(screen.getByRole("button", { name: "tokens" }));
+
+  // jsdom has no layout: place the hero above the window and the work in it.
+  const place = (element: Element, top: number, bottom: number) =>
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(0, top, 100, bottom - top));
+  const work = screen.getByRole("region", { name: "Selected work" });
+  place(screen.getByRole("button", { name: "tokens" }), -600, -540);
+  place(work.previousElementSibling!, -700, -100);
+  place(work, -100, 900);
+
+  await user.click(screen.getByRole("button", { name: "Turn X-ray off" }));
+  expect(work).toHaveFocus();
+
+  await user.tab();
+  expect(work).not.toHaveAttribute("tabindex");
 });
 
 test("with Components on, each section shows its tag; with it off, no tags are in the page", async () => {

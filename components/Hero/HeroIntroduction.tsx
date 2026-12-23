@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
-import { flushSync } from "react-dom";
+import type { ReactNode } from "react";
 import { ContentTag } from "@/components/xray/ContentTag";
 import { TokenChip } from "@/components/xray/TokenChip";
 import { isLayerOn, useXray } from "@/components/xray/XrayProvider";
@@ -18,38 +17,26 @@ import styles from "./Hero.module.css";
  */
 export function HeroIntroduction({ hero }: { hero: PageHero }) {
   const { layer, setLayer } = useXray();
-  const headline = useRef<HTMLHeadingElement>(null);
-  // Set only when a button is pressed, so a shared link loads silently.
-  const [status, setStatus] = useState("");
 
   const pseudoOn = isLayerOn(layer, "locale");
   const activeSkill = hero.skills.find((skill) => skill.layer === layer);
 
   function choose(skill: HeroSkill) {
-    if (layer === skill.layer) return turnOff();
-    setLayer(skill.layer);
+    if (layer === skill.layer) {
+      setLayer("off", t(uiLocale, "xray.announce.off"));
+      return;
+    }
     const name = t(uiLocale, `xray.layer.${skill.layer}`);
-    setStatus(`${t(uiLocale, "xray.announce.on", { layer: name })}. ${skill.proof}`);
-  }
-
-  function turnOff() {
-    const selector = layer === "all" ? "button" : `[data-layer="${layer}"]`;
-    flushSync(() => {
-      setLayer("off");
-      setStatus(t(uiLocale, "xray.announce.off"));
-    });
-    // The off button is gone now, so focus goes back to the skill.
-    headline.current?.querySelector<HTMLButtonElement>(selector)?.focus();
+    setLayer(
+      skill.layer,
+      `${t(uiLocale, "xray.announce.on", { layer: name })}. ${skill.proof}`,
+    );
   }
 
   return (
     <>
       <div className={styles.headlineWrap}>
-        <h1
-          ref={headline}
-          className={styles.headline}
-          lang={pseudoOn ? "en-XA" : undefined}
-        >
+        <h1 className={styles.headline} lang={pseudoOn ? "en-XA" : undefined}>
           {headlineWithButtons()}
         </h1>
         <ContentTag field="headline" type="string" />
@@ -65,18 +52,7 @@ export function HeroIntroduction({ hero }: { hero: PageHero }) {
       />
       <p className={styles.intro}>
         {activeSkill?.proof ?? hero.intro}
-        {layer !== "off" ? (
-          <>
-            {" "}
-            <button type="button" className={styles.off} onClick={turnOff}>
-              {t(uiLocale, "xray.turnOff")}
-            </button>
-          </>
-        ) : null}
         <ContentTag field={activeSkill ? "skills[].proof" : "intro"} type="text" />
-      </p>
-      <p role="status" className={styles.visuallyHidden}>
-        {status}
       </p>
     </>
   );

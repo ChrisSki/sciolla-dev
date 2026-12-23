@@ -96,22 +96,6 @@
   min-block-size: 2lh;
 }
 
-.off {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-ink);
-  font: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.off:hover {
-  text-decoration-thickness: 2px;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -151,16 +135,6 @@
 
 .secondary:hover {
   text-decoration-thickness: 2px;
-}
-
-.visuallyHidden {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* Token chips (X-ray Tokens layer), placed by hand as in the mockup. */

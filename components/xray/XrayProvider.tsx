@@ -4,9 +4,11 @@ import {
   createContext,
   use,
   useMemo,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import styles from "./xray.module.css";
 
 export const LAYERS = [
   "off",
@@ -48,7 +50,7 @@ function getServerSnapshot(): XrayLayer {
 }
 
 /** Replaces the current history entry, so toggling adds no Back steps. */
-function setLayer(layer: XrayLayer) {
+function replaceLayer(layer: XrayLayer) {
   const url = new URL(window.location.href);
   if (layer === "off") url.searchParams.delete("xray");
   else url.searchParams.set("xray", layer);
@@ -58,15 +60,34 @@ function setLayer(layer: XrayLayer) {
 
 type XrayContextValue = {
   layer: XrayLayer;
-  setLayer: (layer: XrayLayer) => void;
+  /** Changes the layer and tells screen readers what happened. */
+  setLayer: (layer: XrayLayer, announcement: string) => void;
 };
 
 const XrayContext = createContext<XrayContextValue | null>(null);
 
 export function XrayProvider({ children }: { children: ReactNode }) {
   const layer = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const value = useMemo(() => ({ layer, setLayer }), [layer]);
-  return <XrayContext value={value}>{children}</XrayContext>;
+  // Set only when a visitor changes the layer, so a shared link loads silently.
+  const [status, setStatus] = useState("");
+  const value = useMemo(
+    () => ({
+      layer,
+      setLayer(next: XrayLayer, announcement: string) {
+        replaceLayer(next);
+        setStatus(announcement);
+      },
+    }),
+    [layer],
+  );
+  return (
+    <XrayContext value={value}>
+      {children}
+      <p role="status" className={styles.visuallyHidden}>
+        {status}
+      </p>
+    </XrayContext>
+  );
 }
 
 export function useXray(): XrayContextValue {
