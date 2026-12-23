@@ -1,7 +1,8 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import type {
   CaseStudyDiagram,
   CaseStudyIllustration,
+  CodeLanguage,
   HeroSkill,
   PageHero,
 } from "@/lib/content/types";
@@ -19,6 +20,18 @@ const diagrams = [
   "contentfulApps",
   "localization",
 ] as const satisfies readonly CaseStudyDiagram[];
+
+const codeLanguages = [
+  { title: "TSX", value: "tsx" },
+  { title: "TypeScript", value: "typescript" },
+  { title: "JSX", value: "jsx" },
+  { title: "JavaScript", value: "javascript" },
+  { title: "CSS", value: "css" },
+  { title: "HTML", value: "html" },
+  { title: "JSON", value: "json" },
+  { title: "Shell", value: "sh" },
+  { title: "Plain text", value: "text" },
+] satisfies { title: string; value: CodeLanguage }[];
 
 const skillLayers = [
   "components",
@@ -155,9 +168,50 @@ export const caseStudySection = defineType({
     }),
     defineField({
       name: "body",
-      type: "text",
-      rows: 10,
-      description: "Separate paragraphs with a blank line.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "block",
+          styles: [
+            { title: "Paragraph", value: "normal" },
+            { title: "Subheading", value: "h3" },
+          ],
+          lists: [
+            { title: "Bulleted", value: "bullet" },
+            { title: "Numbered", value: "number" },
+          ],
+          marks: {
+            decorators: [
+              { title: "Bold", value: "strong" },
+              { title: "Italic", value: "em" },
+              { title: "Code", value: "code" },
+            ],
+            annotations: [
+              defineArrayMember({
+                name: "link",
+                title: "Link",
+                type: "object",
+                fields: [
+                  defineField({
+                    name: "href",
+                    title: "URL",
+                    type: "url",
+                    validation: (rule) =>
+                      rule
+                        .required()
+                        .uri({ allowRelative: true, scheme: ["http", "https", "mailto"] }),
+                  }),
+                ],
+              }),
+            ],
+          },
+        }),
+        defineArrayMember({
+          type: "code",
+          title: "Code block",
+          options: { language: "tsx", languageAlternatives: codeLanguages },
+        }),
+      ],
       validation: (rule) => rule.required(),
     }),
     defineField({

@@ -21,13 +21,14 @@ test("a hero without skills maps to an empty list, so the headline is plain text
 
 test("a case study section without a diagram or result gets explicit nulls", () => {
   const [page] = fixtures.caseStudyPages;
+  const { body } = page.sections[0];
   const response = {
     ...page,
-    sections: [{ heading: "Intro", anchor: "intro", body: "One.\n\nTwo." }],
+    sections: [{ heading: "Intro", anchor: "intro", body }],
   };
 
   expect(toCaseStudyPage(response).sections).toEqual([
-    { heading: "Intro", anchor: "intro", body: "One.\n\nTwo.", diagram: null, result: null },
+    { heading: "Intro", anchor: "intro", body, diagram: null, result: null },
   ]);
 });
 

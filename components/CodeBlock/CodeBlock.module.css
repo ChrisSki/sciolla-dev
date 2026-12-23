@@ -1,0 +1,12 @@
+.block {
+  /* The space above comes from the section body. */
+  margin-block-end: 0;
+  padding: 20px 24px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--code-foreground);
+  font: 400 0.875rem / 1.65 var(--font-mono);
+  tab-size: 2;
+  /* Long lines scroll instead of wrapping. */
+  overflow-x: auto;
+}

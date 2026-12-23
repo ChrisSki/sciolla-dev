@@ -1,6 +1,7 @@
 "use client";
 
 // Studio config, mounted at /studio by app/(studio)/studio/[[...tool]]/page.tsx.
+import { codeInput } from "@sanity/code-input";
 import { defineConfig } from "sanity";
 import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
@@ -17,6 +18,8 @@ export default defineConfig({
   dataset,
   plugins: [
     structureTool({ structure }),
+    // The code block in case study bodies.
+    codeInput(),
     // Previews the site in Draft Mode, same origin. See docs/visual-editing.md.
     presentationTool({
       resolve,

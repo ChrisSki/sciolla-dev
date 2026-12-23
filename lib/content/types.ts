@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from "next-sanity";
+
 // Plain content types, field for field with the Sanity schema in SPEC.md.
 // Components only ever see these, never Sanity documents or client types.
 
@@ -79,11 +81,33 @@ export type CaseStudyDiagram =
   | "contentfulApps"
   | "localization";
 
+/** The languages a code snippet can be highlighted in. */
+export type CodeLanguage =
+  | "tsx"
+  | "typescript"
+  | "jsx"
+  | "javascript"
+  | "css"
+  | "html"
+  | "json"
+  | "sh"
+  | "text";
+
+/** A snippet in rich text. The type name and fields are @sanity/code-input's. */
+export type CodeSnippet = {
+  _type: "code";
+  _key: string;
+  code?: string;
+  language?: CodeLanguage;
+};
+
+/** Portable Text: formatted paragraphs, subheadings and lists, plus code snippets. */
+export type RichText = (PortableTextBlock | CodeSnippet)[];
+
 export type CaseStudySection = {
   heading: string;
   anchor: string;
-  /** Paragraphs separated by blank lines. */
-  body: string;
+  body: RichText;
   diagram: CaseStudyDiagram | null;
   /** One-sentence outcome from the CV, shown under the body. */
   result: string | null;

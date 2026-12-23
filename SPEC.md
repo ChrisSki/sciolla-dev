@@ -192,7 +192,7 @@ export function Hero({ hero }: { hero: PageHero }) {
 
 ## Design Tokens
 
-The page is black and white. Color appears only for the X-ray layers. Every value is a CSS custom property in `app/tokens.css`. The Tokens layer's labels use the same names: `color.ink` in labels is `--color-ink` in CSS.
+The page is black and white. Color appears only for the X-ray layers and code snippets. Every value is a CSS custom property in `app/tokens.css`. The Tokens layer's labels use the same names: `color.ink` in labels is `--color-ink` in CSS.
 
 | Token | Value | Use |
 |---|---|---|
@@ -206,6 +206,7 @@ The page is black and white. Color appears only for the X-ray layers. Every valu
 | layer.tokens | #C2410C | Tokens layer. Never the lighter #EA580C: it fails contrast at label sizes. |
 | layer.content | #0F766E | Content layer |
 | layer.locale | #7C3AED | Locale layer |
+| code.* | see `app/tokens.css` | Code snippets only: the syntax colors Shiki points at |
 | type.display | clamp(42px, 6vw, 76px), line height 1.02, tracking -3.5% | Case study and 404 headlines |
 | type.statement | clamp(36px, 16px + 3.7vw, 64px), line height 1.14, tracking -3.5% | Hero headline |
 | type.h2 | 40px, tracking -2.5% | Section titles |
@@ -247,10 +248,11 @@ The three case study cards cover Chris's Hootsuite work: design system component
 |---|---|
 | CaseStudyHeader | Link back to Selected work, the title as the page's h1, the summary, and a facts list: role, dates, stack. From the CMS. |
 | CaseStudyContents | List of the section headings, linking to each section. A sticky rail beside the text on wide screens, inline under the header on phones. Marks the section in view with `aria-current` from a small `IntersectionObserver` client component, `SectionLinks` (decided 2026-12-23; replaces the CSS-only `:target-current`, which the CSS parser rejects). Without JavaScript, the links still work and the first section stays marked. |
-| CaseStudySection | Heading with an `id` from `anchor`, body paragraphs, an optional diagram, and an optional result line. A paragraph that starts with `[Chris:` shows as a visibly unfinished note. |
+| CaseStudySection | Heading with an `id` from `anchor`, a rich text body (bold, italic, inline code, links, subheadings, lists and code blocks), an optional diagram, and an optional result line. A paragraph that starts with `[Chris:` shows as a visibly unfinished note. |
+| CodeBlock | A code snippet in a section body, highlighted on the server with Shiki so no highlighter ships to the browser. Long lines scroll inside the block. |
 | CaseStudyDiagram | A redrawn black-and-white SVG in a figure: the title as a visible caption, `role="img"` with `<title>` and `<desc>`. Wider than the text column on wide screens. |
 
-The page ends with a link back to Selected work. No stats band, pull quote, code excerpt or prev/next links: the CV has nothing to fill them that the sections don't already say, and Hootsuite code is private.
+The page ends with a link back to Selected work. No stats band, pull quote or prev/next links: the CV has nothing to fill them that the sections don't already say. Code snippets are generic examples: Hootsuite code is private.
 
 **404 page:** a short message and a link home.
 
@@ -343,7 +345,7 @@ Documents are what editors create and publish. Objects live inside a document; a
 | heroSkill | object | phrase (string, words from the headline), layer (string from a list: components, tokens, content, locale), proof (text) |
 | caseStudy | object | company, year, title (string), result (text), illustration (string from a list: components, contentModel, locales), anchor (slug of its section on the case study page) |
 | experience | object | name, role, years (string), body (text) |
-| caseStudySection | object | heading (string), anchor (slug), body (text, paragraphs split by blank lines), diagram (string from a list: system, designSystem, contentModel, contentfulApps, localization; optional), result (text, one sentence from the CV; optional) |
+| caseStudySection | object | heading (string), anchor (slug), body (Portable Text, with `code` blocks from `@sanity/code-input`), diagram (string from a list: system, designSystem, contentModel, contentfulApps, localization; optional), result (text, one sentence from the CV; optional) |
 
 Order comes from array position. `lib/content/types.ts` mirrors this table: Phase 5 removes the `order` fields that the Contentful model needed.
 

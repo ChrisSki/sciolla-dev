@@ -1,32 +1,34 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { XrayProvider } from "@/components/xray/XrayProvider";
 import type { CaseStudySection as Section } from "@/lib/content/types";
-import { CaseStudySection, toParagraphs } from "./CaseStudySection";
+import { CaseStudySection } from "./CaseStudySection";
+
+// CodeBlock is async, which only server rendering supports. It has its own tests,
+// and e2e/case-study.spec.ts covers it on the page.
+vi.mock("@/components/CodeBlock/CodeBlock", () => ({
+  CodeBlock: ({ code }: { code: string }) => <pre>{code}</pre>,
+}));
+
+const paragraph = (key: string, ...children: { text: string; marks?: string[] }[]) => ({
+  _type: "block",
+  _key: key,
+  style: "normal",
+  markDefs: [{ _type: "link", _key: "docs", href: "https://example.com/docs" }],
+  children: children.map((child, i) => ({ _type: "span", _key: `${key}${i}`, marks: [], ...child })),
+});
 
 const section: Section = {
   heading: "Content model",
   anchor: "content-model",
-  body: "I designed the content model.\n\nChanges ship as migrations.\n  \n[Chris: a content modeling decision.]",
+  body: [
+    paragraph("a", { text: "I designed the content model." }),
+    paragraph("b", { text: "Changes ship as migrations." }),
+    paragraph("c", { text: "[Chris: a content modeling decision.]" }),
+  ],
   diagram: "contentModel",
   result: "135 content types behind one website.",
 };
-
-describe("toParagraphs", () => {
-  test("splits on blank lines, including lines with only spaces, and drops empties", () => {
-    expect(toParagraphs("One.\n\nTwo.\n   \nThree.\n\n\n")).toEqual([
-      "One.",
-      "Two.",
-      "Three.",
-    ]);
-  });
-
-  test("keeps a single line break inside its paragraph", () => {
-    expect(toParagraphs("One line\nand the next.")).toEqual([
-      "One line\nand the next.",
-    ]);
-  });
-});
 
 test("a reader sees the section's heading, each paragraph, the diagram and the result", () => {
   render(<CaseStudySection locale="en" section={section} />, { wrapper: XrayProvider });
@@ -63,4 +65,68 @@ test("a section without a diagram or result shows neither", () => {
   const region = screen.getByRole("region", { name: "Content model" });
   expect(within(region).queryByRole("img")).toBeNull();
   expect(region).not.toHaveTextContent("Result");
+});
+
+const renderBody = (body: Section["body"]) => {
+  render(<CaseStudySection locale="en" section={{ ...section, body }} />, {
+    wrapper: XrayProvider,
+  });
+  return screen.getByRole("region", { name: "Content model" });
+};
+
+test("bold, italic, inline code and links in a paragraph reach the page", () => {
+  const region = renderBody([
+    paragraph(
+      "a",
+      { text: "Use " },
+      { text: "transient", marks: ["strong"] },
+      { text: " props, " },
+      { text: "always", marks: ["em"] },
+      { text: ", like " },
+      { text: "$active", marks: ["code"] },
+      { text: ". See " },
+      { text: "the docs", marks: ["docs"] },
+    ),
+  ]);
+
+  expect(within(region).getByRole("strong")).toHaveTextContent("transient");
+  expect(within(region).getByRole("emphasis")).toHaveTextContent("always");
+  expect(within(region).getByRole("code")).toHaveTextContent("$active");
+  expect(within(region).getByRole("link", { name: "the docs" })).toHaveAttribute(
+    "href",
+    "https://example.com/docs",
+  );
+});
+
+test("subheadings sit under the section's heading, and lists are lists", () => {
+  const item = { listItem: "bullet", level: 1 };
+  const region = renderBody([
+    { ...paragraph("a", { text: "Prop soup" }), style: "h3" },
+    { ...paragraph("b", { text: "One" }), ...item },
+    { ...paragraph("c", { text: "Two" }), ...item },
+  ]);
+
+  expect(within(region).getByRole("heading", { level: 3, name: "Prop soup" })).toBeVisible();
+  expect(
+    within(within(region).getByRole("list")).getAllByRole("listitem").map((li) => li.textContent),
+  ).toEqual(["One", "Two"]);
+});
+
+test("a code block's snippet is shown between the paragraphs around it", () => {
+  const region = renderBody([
+    paragraph("a", { text: "Before." }),
+    { _type: "code", _key: "b", language: "tsx", code: "const a = 1;" },
+    paragraph("c", { text: "After." }),
+  ]);
+
+  expect(region).toHaveTextContent("Before.const a = 1;After.");
+});
+
+test("an empty line left in Studio adds no empty paragraph", () => {
+  const region = renderBody([paragraph("a", { text: "One." }), paragraph("b", { text: "" })]);
+
+  expect(within(region).getAllByRole("paragraph").map((p) => p.textContent)).toEqual([
+    "One.",
+    expect.stringMatching(/^Result/),
+  ]);
 });
