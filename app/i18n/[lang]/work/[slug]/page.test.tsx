@@ -23,6 +23,11 @@ const notFound = vi.hoisted(() =>
   }),
 );
 
+// CodeBlock is async, which only server rendering supports. It has its own tests,
+// and e2e/case-study.spec.ts covers it on the page.
+vi.mock("@/components/CodeBlock/CodeBlock", () => ({
+  CodeBlock: ({ code }: { code: string }) => <pre>{code}</pre>,
+}));
 vi.mock("next/navigation", () => ({ notFound }));
 vi.mock("next/cache", () => ({ cacheTag: vi.fn() }));
 vi.mock("next/headers", () => ({

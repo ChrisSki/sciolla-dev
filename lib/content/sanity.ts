@@ -8,6 +8,7 @@ import type {
   CaseStudySection,
   HeroSkill,
   Page,
+  RichText,
   SiteSettings,
 } from "./types";
 
@@ -75,6 +76,12 @@ const optionalText = (raw: Raw, key: string): string | null =>
 function list(raw: Raw, key: string): Raw[] {
   const value = raw[key];
   return Array.isArray(value) ? value : [];
+}
+
+function richText(raw: Raw, key: string, where: string): RichText {
+  const value = raw[key];
+  if (!Array.isArray(value)) throw new Error(`Sanity: ${where} is missing "${key}"`);
+  return value;
 }
 
 /** Checks a projected document and gives optional fields an explicit null. */
@@ -155,7 +162,7 @@ export function toCaseStudyPage(raw: Raw): CaseStudyPage {
     sections: list(raw, "sections").map((s) => ({
       heading: text(s, "heading", `${w} section`),
       anchor: text(s, "anchor", `${w} section`),
-      body: text(s, "body", `${w} section`),
+      body: richText(s, "body", `${w} section`),
       diagram: optionalText(s, "diagram") as CaseStudySection["diagram"],
       result: optionalText(s, "result"),
     })),

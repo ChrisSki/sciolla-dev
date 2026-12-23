@@ -1,23 +1,32 @@
+import { PortableText, toPlainText, type PortableTextComponents } from "next-sanity";
 import { t, type Locale } from "@/lib/i18n";
-import type { CaseStudySection as Section } from "@/lib/content/types";
+import type { CaseStudySection as Section, CodeSnippet } from "@/lib/content/types";
 import { CaseStudyDiagram } from "@/components/CaseStudyDiagram/CaseStudyDiagram";
+import { CodeBlock } from "@/components/CodeBlock/CodeBlock";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./CaseStudySection.module.css";
-
-const PARAGRAPH_BREAK = /\n\s*\n/;
-
-/** Body text from the CMS: paragraphs are separated by blank lines. */
-export function toParagraphs(body: string): string[] {
-  return body
-    .split(PARAGRAPH_BREAK)
-    .map((p) => p.trim())
-    .filter(Boolean);
-}
 
 /** A note Chris still has to write, kept visible until he does. */
 function isPlaceholder(paragraph: string): boolean {
   return paragraph.startsWith("[Chris:");
 }
+
+const bodyComponents = (locale: Locale): PortableTextComponents => ({
+  block: {
+    normal: ({ children, value }) => {
+      const text = toPlainText(value);
+      // Studio keeps an empty line as an empty paragraph.
+      if (!text.trim()) return null;
+      return <p className={isPlaceholder(text) ? styles.placeholder : undefined}>{children}</p>;
+    },
+  },
+  types: {
+    code: ({ value }: { value: CodeSnippet }) =>
+      value.code ? (
+        <CodeBlock locale={locale} code={value.code} language={value.language ?? "text"} />
+      ) : null,
+  },
+});
 
 /**
  * One section of a case study. The section carries the anchor id, so links
@@ -38,14 +47,7 @@ export function CaseStudySection({ locale, section }: { locale: Locale; section:
         {section.heading}
       </h2>
       <div className={styles.body}>
-        {toParagraphs(section.body).map((paragraph, i) => (
-          <p
-            key={i}
-            className={isPlaceholder(paragraph) ? styles.placeholder : undefined}
-          >
-            {paragraph}
-          </p>
-        ))}
+        <PortableText value={section.body} components={bodyComponents(locale)} />
       </div>
       {section.diagram ? <CaseStudyDiagram kind={section.diagram} /> : null}
       {section.result ? (

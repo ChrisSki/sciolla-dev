@@ -147,6 +147,29 @@ test("at 390px wide there's no horizontal scroll", async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
+test("a code snippet on the page reads as written, in more than one color", async ({ page }) => {
+  await page.goto("/work/hootsuite");
+  const snippet = page.getByRole("group", { name: "Code example" }).first();
+
+  await expect(snippet).toHaveText(/^\/\/ Nope\s+styled\.button<\{ active: boolean \}>``;/);
+  const colors = await snippet
+    .locator("span[style]")
+    .evaluateAll((spans) => new Set(spans.map((span) => getComputedStyle(span).color)).size);
+  expect(colors).toBeGreaterThan(2);
+});
+
+test("on a phone, a long line of code scrolls inside its own block with the keyboard", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/work/hootsuite");
+  const snippet = page.getByRole("group", { name: "Code example" }).last();
+
+  await snippet.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => snippet.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});
+
 test("X-ray left on from the homepage can be turned off on the case study", async ({
   page,
 }) => {

@@ -36,6 +36,8 @@ const STEGA_FIELDS = new Set([
   "result",
   "role",
   "summary",
+  // The text inside a section's rich text body. Code snippets are left alone.
+  "text",
   "title",
   "year",
   "years",

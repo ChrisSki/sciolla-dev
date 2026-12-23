@@ -114,42 +114,256 @@
         {
           "heading": "Overview",
           "anchor": "overview",
-          "body": "Marketing launches pages and locales without filing a ticket, because the site and the system behind it are built together.\n\nThe pieces are a React design system, a Contentful content model, custom Contentful apps for editors and a localization system on Smartling. Each section below covers one of them.",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p0s0",
+                  "text": "Marketing launches pages and locales without filing a ticket, because the site and the system behind it are built together.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p1s0",
+                  "text": "The pieces are a React design system, a Contentful content model, custom Contentful apps for editors and a localization system on Smartling. Each section below covers one of them.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
           "diagram": "system",
           "result": "Two brand domains and 7 locales run from one codebase and one content source."
         },
         {
           "heading": "Design system",
           "anchor": "design-system",
-          "body": "I own the in-house design system: React components written in TypeScript with styled-components, themed with tokens and providers.\n\n[Chris: a design system tradeoff you made, and why.]",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p0s0",
+                  "text": "I own the in-house design system: React components written in TypeScript with styled-components, themed with tokens and providers.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p1s0",
+                  "text": "[Chris: a design system tradeoff you made, and why.]",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p2s0",
+                  "text": "Leaking style props into the DOM",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "code",
+              "_key": "c0",
+              "language": "tsx",
+              "code": "// Nope\nstyled.button<{ active: boolean }>``;\n\n// Yep\nstyled.button<{ $active: boolean }>``;"
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p3s0",
+                  "text": "Prop soup",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "code",
+              "_key": "c1",
+              "language": "tsx",
+              "code": "const variants = {\n  primary: css`background: ${p => p.theme.colors.primary};`,\n  danger: css`background: ${p => p.theme.colors.danger};`,\n};\n\nconst Button = styled.button<{ $variant: keyof typeof variants }>`\n  ${p => variants[p.$variant]}\n`;"
+            }
+          ],
           "diagram": "designSystem",
           "result": "275+ components, themed so two brand domains run from one codebase."
         },
         {
           "heading": "Content model",
           "anchor": "content-model",
-          "body": "I designed and maintain the Contentful content model behind the website.\n\nChanges to the model ship as content migrations scripted against the Contentful API.\n\n[Chris: a content modeling decision, and what it made possible.]",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p0s0",
+                  "text": "I designed and maintain the Contentful content model behind the website.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p1s0",
+                  "text": "Changes to the model ship as content migrations scripted against the Contentful API.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p2s0",
+                  "text": "[Chris: a content modeling decision, and what it made possible.]",
+                  "marks": []
+                }
+              ]
+            }
+          ],
           "diagram": "contentModel",
           "result": "135 content types behind one website."
         },
         {
           "heading": "Custom Contentful apps",
           "anchor": "contentful-apps",
-          "body": "I built custom Contentful apps that help marketers avoid validation and server errors, and keep published and draft entries clean.",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p0s0",
+                  "text": "I built custom Contentful apps that help marketers avoid validation and server errors, and keep published and draft entries clean.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
           "diagram": "contentfulApps",
           "result": "Entry-cleanup ticket requests fell by 95%."
         },
         {
           "heading": "Localization",
           "anchor": "localization",
-          "body": "I built the localization system on Smartling.\n\n[Chris: how strings flow from the CMS to translators and back to the site.]",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p0s0",
+                  "text": "I built the localization system on Smartling.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p1s0",
+                  "text": "[Chris: how strings flow from the CMS to translators and back to the site.]",
+                  "marks": []
+                }
+              ]
+            }
+          ],
           "diagram": "localization",
           "result": "The site ships in 7 locales from one content source."
         },
         {
           "heading": "What’s next",
           "anchor": "whats-next",
-          "body": "The site is moving from the Next.js Pages Router to the App Router.\n\nI also implemented the site’s AEO and GEO specs, so AI answer engines can crawl and cite it: an llms.txt index, per-bot AI crawler rules with Content Signals in robots.txt, and schema.org markup.",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p0s0",
+                  "text": "The site is moving from the Next.js Pages Router to the App Router.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p1s0",
+                  "text": "I also implemented the site’s AEO and GEO specs, so AI answer engines can crawl and cite it: an llms.txt index, per-bot AI crawler rules with Content Signals in robots.txt, and schema.org markup.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
           "diagram": null,
           "result": null
         }
