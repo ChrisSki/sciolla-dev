@@ -15,3 +15,9 @@
 .repoLink:hover {
   text-decoration-thickness: 2px;
 }
+
+/* Token chip (X-ray Tokens layer): just above the section title. */
+.titleChip {
+  inset-block-start: calc(var(--space-section) - 26px);
+  inset-inline-start: 0;
+}

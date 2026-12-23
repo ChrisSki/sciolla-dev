@@ -1,6 +1,7 @@
 import type { SiteSettings } from "@/lib/content/types";
 import { t, uiLocale } from "@/lib/i18n";
 import { DeployHash } from "@/components/DeployArt/DeployHash";
+import { TokenChip } from "@/components/xray/TokenChip";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./SiteFooter.module.css";
 
@@ -35,6 +36,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </li>
           </ul>
         </div>
+        <TokenChip
+          label="type.footer · 36–56 / 1.05 / −2.5%"
+          className={styles.typeChip}
+        />
       </div>
     </XrayFrame>
   );

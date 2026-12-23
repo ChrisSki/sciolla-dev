@@ -1,5 +1,18 @@
 .tiles {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
+}
+
+/* Token chip (X-ray Tokens layer): on the first tile's top corner. */
+.radiusChip {
+  inset-block-start: -11px;
+  inset-inline-end: 12px;
+
+  /* Above the tile on phones, where its component tag fills the row. */
+  @media (max-width: 480px) {
+    inset-block-start: -38px;
+    inset-inline-end: 0;
+  }
 }

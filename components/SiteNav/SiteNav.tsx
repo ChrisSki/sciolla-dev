@@ -1,5 +1,6 @@
 import { t, uiLocale, type MessageId } from "@/lib/i18n";
 import { Logo } from "@/components/Logo/Logo";
+import { TokenChip } from "@/components/xray/TokenChip";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./SiteNav.module.css";
 import Link from "next/link";
@@ -41,6 +42,7 @@ export function SiteNav({
           ))}
         </ul>
       </nav>
+      <TokenChip label="color.line · #e5e5e5" className={styles.lineChip} />
     </XrayFrame>
   );
 }
