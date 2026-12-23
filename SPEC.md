@@ -33,7 +33,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 
 1. **Homepage:** SiteNav, Hero, XrayToggle, Selected work, Lab (all four tiles), Build log, About, SiteFooter.
 2. **X-ray system:** five layers plus All, mirrored in the URL.
-3. **Lab:** design-to-live slider, locale stress test, chart (sample values in Stage 1), deploy replay.
+3. **Lab:** design-to-live slider, locale stress test, blast radius chart of the repo's files, deploy replay.
 4. **Case study page** at `/work/hootsuite`, linked from each CaseStudyCard to its section.
 5. **Sanity operations:** schema as code with an embedded Studio at `/studio`, draft preview with Visual Editing, revalidate on publish.
 6. **Site basics:** metadata and Open Graph, sitemap, robots.txt, llms.txt, 404 page, favicon.
@@ -124,6 +124,7 @@ sanity.config.ts              → Studio config: schema, structure, Presentation
 sanity.cli.ts                 → Sanity CLI config (dataset import, migrations)
 scripts/
   deploy-info.ts              → Build-time: current and recent commit hashes → generated JSON
+  repo-map.ts                 → Build-time: source files and what they depend on → generated JSON
 e2e/                          → Playwright specs
 public/
   chris-sciolla-cv.pdf        → Phone-free CV (copied from the "Sciolla Dev" folder in Google Drive)
@@ -311,9 +312,10 @@ Each tile runs live on the page.
 - German, Italian and Arabic are checked by a translator before launch (Chris arranges this).
 
 **This site, visualized (chart)**
-- Bar chart of design system components per month for the last eight months. Latest month black, earlier months gray, value above each bar, month labels below.
-- Stage 1 shows the mockup's sample values, with no visible "sample data" label (Chris's choice). Real data comes from `scripts/component-history.ts` in Stage 2.
-- `role="img"` with a text summary of the values.
+- Blast radius: every TypeScript and CSS file in the repo as a block, sized by lines of code and grouped into components, tests, logic and styles, with each group's share of the lines. Pick a file and everything a change to it could reach darkens, closest first.
+- The data is real. `scripts/repo-map.ts` reads the files before each build. A link is an import, a CSS `composes`, or a file reading a token from `app/tokens.css`. It shows what a change could reach, not what would break.
+- Files are picked by pressing a block or one of four example buttons. Keyboard and screen reader users get the four examples only (Chris's choice). `role="img"` names the map with the shares.
+- With reduced motion, the reached files darken at once.
 
 **Replay a deploy (generative)**
 - Replays one real production deploy of this site, the launch (commit `3d7ce7f`). Press the button to ship. The live version stands on top of a slab while the next one is built on its underside: files arrive, pack into bundles, get checked, and prerender into miniatures of the real pages. Then the slab turns over.
@@ -388,7 +390,6 @@ Order comes from array position. `lib/content/types.ts` mirrors this table: Phas
 | Placeholder | Where |
 |---|---|
 | `[Chris: …]` notes | Three case study sections: a design system tradeoff, a content modeling decision, and how localization strings flow to translators and back |
-| Sample chart values | Chart tile, until the Stage 2 git-history script exists |
 | `[DATE]` | Any build log entry without a confirmed date |
 
 ---
@@ -490,9 +491,8 @@ Stage 2, in this order. Each gets its own `SPEC-<slug>.md` at the repo root when
 1. **Interactive data explainer** on public FAA or aviation data: scroll-driven or explorable, keyboard accessible, data table alternative, reduced motion, text and settings in Sanity. Deferred because the topic isn't chosen: propose two or three and get Chris's pick first.
 2. **Generative piece tied to the design system**, such as Open Graph images drawn from the tokens. Deferred: not needed to apply.
 3. **Sanity Studio editor tool**, such as a custom input or a validation that blocks broken publishes, written up in the build log. Deferred: Stage 1 CMS ops come first.
-4. **Real chart data** from `scripts/component-history.ts`. Deferred: needs enough component history to be meaningful.
-5. **Second public locale.** Only if Chris wants it.
-6. **Polish:** view transitions, refined motion, dark mode if it fits, a final accessibility and performance audit.
+4. **Second public locale.** Only if Chris wants it.
+5. **Polish:** view transitions, refined motion, dark mode if it fits, a final accessibility and performance audit.
 
 Also deferred:
 - Floating bottom-pill X-ray control. Stage 1 keeps the mockup's hero panel.
@@ -503,7 +503,7 @@ Also deferred:
 
 ## Open Questions
 
-None for Stage 1. Stage 2's chart script will need full git history on Vercel; decide how to fetch it in that change's spec.
+None for Stage 1.
 
 ### Resolved (2026-12-17)
 

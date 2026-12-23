@@ -1,0 +1,168 @@
+.radius {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.example {
+  block-size: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--type-code);
+  cursor: pointer;
+}
+
+.example:hover {
+  background: var(--color-surface);
+}
+
+.example[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.example:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Group widths follow their share of the lines, so areas compare across groups. */
+.map {
+  display: flex;
+  gap: 14px;
+}
+
+.row {
+  display: contents;
+}
+
+/* Times 100, because flex leaves space unfilled when the factors add up to less than 1. */
+.group {
+  flex: calc(var(--share) * 100) 1 0;
+  min-inline-size: 0;
+}
+
+.label {
+  margin: 0 0 8px;
+  font: var(--type-meta);
+  white-space: nowrap;
+}
+
+.share {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.blocks {
+  position: relative;
+  block-size: 400px;
+}
+
+/* The paper border is the gap between blocks. */
+.block {
+  --shade: 9%;
+
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--color-paper);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-ink) var(--shade), var(--color-paper)) padding-box;
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+
+.block:hover {
+  z-index: 1;
+  outline: 2px solid var(--color-ink);
+}
+
+.block[data-step="0"] {
+  --shade: 100%;
+}
+
+.block[data-step="1"] {
+  --shade: 74%;
+}
+
+.block[data-step="2"] {
+  --shade: 60%;
+}
+
+.block[data-step="3"] {
+  --shade: 47%;
+}
+
+.block[data-step="4"] {
+  --shade: 36%;
+}
+
+/* A pick spreads outward, one step at a time. */
+@media (prefers-reduced-motion: no-preference) {
+  .wave .block[data-step] {
+    animation: reach 0.3s ease-out backwards;
+  }
+
+  .wave .block[data-step="1"] {
+    animation-delay: 0.25s;
+  }
+
+  .wave .block[data-step="2"] {
+    animation-delay: 0.6s;
+  }
+
+  .wave .block[data-step="3"] {
+    animation-delay: 0.95s;
+  }
+
+  .wave .block[data-step="4"] {
+    animation-delay: 1.3s;
+  }
+}
+
+@keyframes reach {
+  from {
+    background-color: color-mix(in srgb, var(--color-ink) 9%, var(--color-paper));
+  }
+}
+
+.caption {
+  margin: 0;
+  font: 600 1.125rem / 1.35 var(--font-sans);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* Room for the longest caption, so the page doesn't move as captions change. */
+@media (max-width: 1000px) {
+  .caption {
+    min-block-size: 2.7em;
+  }
+}
+
+@media (max-width: 760px) {
+  .map {
+    display: grid;
+  }
+
+  .row {
+    display: flex;
+    gap: 14px;
+  }
+
+  .blocks {
+    block-size: calc(var(--row-share) * 640px);
+  }
+
+  .caption {
+    min-block-size: 4.05em;
+  }
+}
