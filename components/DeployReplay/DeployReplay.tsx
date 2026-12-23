@@ -73,6 +73,12 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
           state.theme = {
             ink: css.getPropertyValue("--color-ink").trim() || "#0a0a0a",
             paper: css.getPropertyValue("--color-paper").trim() || "#ffffff",
+            layers: {
+              components: css.getPropertyValue("--layer-components").trim(),
+              tokens: css.getPropertyValue("--layer-tokens").trim(),
+              content: css.getPropertyValue("--layer-content").trim(),
+              locale: css.getPropertyValue("--layer-locale").trim(),
+            },
             font: css.fontFamily,
           };
         }

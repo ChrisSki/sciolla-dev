@@ -22,6 +22,22 @@ export function Lab({ intro }: { intro: string }) {
     <Section id="lab" title={t(uiLocale, "lab.title")} intro={intro}>
       <div className={styles.tiles}>
         <LabTile
+          variant="generative"
+          wide
+          title={t(uiLocale, "lab.replay.title")}
+          description={t(uiLocale, "lab.replay.description")}
+        >
+          <DeployReplay recording={launch} />
+        </LabTile>
+        <LabTile
+          variant="chart"
+          wide
+          title={t(uiLocale, "lab.radius.title")}
+          description={t(uiLocale, "lab.radius.description")}
+        >
+          <BlastRadius map={repoMap} examples={radiusExamples} />
+        </LabTile>
+        <LabTile
           variant="slider"
           title={t(uiLocale, "lab.slider.title")}
           description={t(uiLocale, "lab.slider.description")}
@@ -34,21 +50,6 @@ export function Lab({ intro }: { intro: string }) {
           description={t(uiLocale, "lab.locale.description")}
         >
           <LocaleStress />
-        </LabTile>
-        <LabTile
-          variant="chart"
-          title={t(uiLocale, "lab.radius.title")}
-          description={t(uiLocale, "lab.radius.description")}
-        >
-          <BlastRadius map={repoMap} examples={radiusExamples} />
-        </LabTile>
-        <LabTile
-          variant="generative"
-          wide
-          title={t(uiLocale, "lab.replay.title")}
-          description={t(uiLocale, "lab.replay.description")}
-        >
-          <DeployReplay recording={launch} />
         </LabTile>
       </div>
     </Section>

@@ -21,7 +21,7 @@ test("the Lab opens with its intro and shows its tiles in order", () => {
   expect(within(lab).getByText("Small working pieces.")).toBeVisible();
   const tiles = within(lab).getAllByRole("article");
   expect(tiles).toHaveLength(4);
-  const [slider, locale, chart, replay] = tiles;
+  const [replay, chart, slider, locale] = tiles;
   expect(within(slider).getByRole("heading", { level: 3 })).toHaveTextContent("Design to live");
   expect(within(slider).getByRole("slider", { name: "comp to live" })).toBeInTheDocument();
   expect(within(locale).getByRole("heading", { level: 3 })).toHaveTextContent("Locale stress test");
