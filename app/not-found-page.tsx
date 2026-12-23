@@ -29,7 +29,7 @@ async function DraftNotFound({ locale }: { locale: Locale }) {
 }
 
 async function NotFoundContent({ locale, fetch }: { locale: Locale; fetch: FetchOptions }) {
-  const settings = await getSiteSettings(fetch);
+  const settings = await getSiteSettings(locale, fetch);
   return (
     <>
       <SiteNav locale={locale} name={settings.name} onHomepage={false} />

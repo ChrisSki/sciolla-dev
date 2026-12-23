@@ -24,7 +24,7 @@ beforeEach(() => {
 
 describe("with CONTENT_SOURCE=fixtures", () => {
   test("the homepage reads the fixtures, with cards and roles in order", async () => {
-    const page = await getHomePage(PUBLISHED);
+    const page = await getHomePage("en", PUBLISHED);
 
     expect(page.hero.headline).toBe(
       "I’m Chris Sciolla. I build marketing sites, and the components, tokens, content models and localization behind them.",
@@ -40,14 +40,14 @@ describe("with CONTENT_SOURCE=fixtures", () => {
   });
 
   test("site settings, build log and the case study page come from fixtures", async () => {
-    expect((await getSiteSettings(PUBLISHED)).email).toBe("chris@sciolla.dev");
-    expect((await getBuildLog(PUBLISHED)).length).toBeGreaterThan(0);
-    expect((await getCaseStudyPage("hootsuite", PUBLISHED))?.title).toBeTruthy();
+    expect((await getSiteSettings("en", PUBLISHED)).email).toBe("chris@sciolla.dev");
+    expect((await getBuildLog("en", PUBLISHED)).length).toBeGreaterThan(0);
+    expect((await getCaseStudyPage("hootsuite", "en", PUBLISHED))?.title).toBeTruthy();
     expect(await getCaseStudySlugs()).toEqual(["hootsuite"]);
   });
 
   test("an unknown case study slug returns nothing", async () => {
-    expect(await getCaseStudyPage("not-a-page", PUBLISHED)).toBeNull();
+    expect(await getCaseStudyPage("not-a-page", "en", PUBLISHED)).toBeNull();
   });
 });
 
