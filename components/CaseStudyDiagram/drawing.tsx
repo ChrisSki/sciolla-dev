@@ -3,7 +3,7 @@ import styles from "./CaseStudyDiagram.module.css";
 /*
  * Drawing primitives shared by the case study diagrams. Boxes are paper-filled
  * so arrows drawn first never show through them. Labels are centered on the
- * box; pass an array for two lines.
+ * box; a line break in one starts a new line.
  */
 
 const LINE_HEIGHT = 18;
@@ -13,13 +13,13 @@ type BoxProps = {
   y: number;
   w: number;
   h: number;
-  label?: string | string[];
+  label?: string;
   variant?: "stroke" | "ink" | "dashed";
   small?: boolean;
 };
 
 export function Box({ x, y, w, h, label, variant = "stroke", small }: BoxProps) {
-  const lines = label === undefined ? [] : Array.isArray(label) ? label : [label];
+  const lines = label?.split("\n") ?? [];
   const cx = x + w / 2;
   const cy = y + h / 2;
   const first = cy - ((lines.length - 1) * LINE_HEIGHT) / 2;

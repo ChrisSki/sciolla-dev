@@ -40,6 +40,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# written by `sanity schemas deploy`
+/dist/
+
 # generated at build time
 *.generated.json
 

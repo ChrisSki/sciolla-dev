@@ -49,7 +49,7 @@ export function CaseStudySection({ locale, section }: { locale: Locale; section:
       <div className={styles.body}>
         <PortableText value={section.body} components={bodyComponents(locale)} />
       </div>
-      {section.diagram ? <CaseStudyDiagram kind={section.diagram} /> : null}
+      {section.diagram ? <CaseStudyDiagram locale={locale} kind={section.diagram} /> : null}
       {section.result ? (
         <p className={styles.result}>
           <span className={styles.resultLabel}>
