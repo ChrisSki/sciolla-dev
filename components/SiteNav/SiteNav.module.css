@@ -13,7 +13,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 8px 28px;
   max-inline-size: var(--layout-max);
   margin-inline: auto;
   padding-block: 12px;
@@ -31,6 +31,21 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* With room for one row, the links sit next to the language menu. Without it,
+   the menu stays beside the logo and the links take the row below. */
+@media (min-width: 701px) {
+  .links {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .links {
+    order: 1;
+    inline-size: 100%;
+  }
 }
 
 /* Padding gives each link a 44px-tall target without changing the row's look. */

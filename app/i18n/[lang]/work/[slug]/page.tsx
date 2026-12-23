@@ -90,7 +90,12 @@ async function CaseStudyContent({
 
   return (
     <>
-      <SiteNav locale={locale} name={settings.name} onHomepage={false} />
+      <SiteNav
+        locale={locale}
+        name={settings.name}
+        onHomepage={false}
+        path={`/work/${page.slug}`}
+      />
       <main className={styles.main}>
         <CaseStudyHeader locale={locale} page={page} />
         <div className={styles.layout}>

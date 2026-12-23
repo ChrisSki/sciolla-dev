@@ -35,6 +35,17 @@ export function localePath(locale: Locale, path: string): string {
   return `/${locale}${path.replace(/^\/(?=$|#)/, "")}`;
 }
 
+const LANGUAGE_NAMES: Record<(typeof SITE_LOCALES)[number], string> = {
+  en: "English",
+  it: "Italiano",
+  de: "Deutsch",
+};
+
+/** A site language's own name for itself. */
+export function languageName(locale: Locale): string {
+  return (LANGUAGE_NAMES as Partial<Record<Locale, string>>)[locale] ?? LANGUAGE_NAMES.en;
+}
+
 /** A page's address in every language, for its hreflang tags. */
 export function languageAlternates(path: string): Record<string, string> {
   return {

@@ -41,3 +41,53 @@ test("the sitemap lists each language's pages", async ({ request }) => {
 test("a language the site isn't in is a 404", async ({ page }) => {
   expect((await page.goto("/fr"))?.status()).toBe(404);
 });
+
+test("the language menu opens the same page in another language", async ({ page }) => {
+  await page.goto("/work/hootsuite");
+  const menu = page.getByRole("button", { name: "Language: English" });
+
+  await expect(page.getByRole("link", { name: "Italiano" })).toBeHidden();
+  await menu.click();
+  await expect(page.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
+  await page.getByRole("link", { name: "Italiano" }).click();
+
+  await expect(page).toHaveURL("/it/work/hootsuite");
+  await expect(page.getByRole("button", { name: /Italiano/ })).toBeVisible();
+});
+
+test("the language menu works from the keyboard, and Escape closes it", async ({ page }) => {
+  await page.goto("/it");
+  const menu = page.getByRole("button", { name: /Italiano/ });
+
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "English" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("link", { name: "English" })).toBeHidden();
+  await expect(menu).toBeFocused();
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the language menu still switches language", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Language: English" }).click();
+    await page.getByRole("link", { name: "Deutsch" }).click();
+
+    await expect(page).toHaveURL("/de");
+  });
+});
+
+test("on a phone, the open menu stays on screen and under its button", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Language: English" });
+  await menu.click();
+
+  const list = page.locator("#language-menu");
+  await expect(list).toBeInViewport({ ratio: 1 });
+  const [button, box] = [(await menu.boundingBox())!, (await list.boundingBox())!];
+  expect(box.y).toBeGreaterThanOrEqual(button.y + button.height - 1);
+});

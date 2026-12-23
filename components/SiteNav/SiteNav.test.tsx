@@ -7,7 +7,8 @@ test("the main nav shows the name and links to each section", () => {
   render(<SiteNav locale="en" name="Chris Sciolla" />, { wrapper: XrayProvider });
 
   const nav = screen.getByRole("navigation", { name: "Main" });
-  const links = within(nav).getAllByRole("link");
+  const sections = within(nav).getAllByRole("list")[0];
+  const links = [within(nav).getAllByRole("link")[0], ...within(sections).getAllByRole("link")];
   const names = ["Chris Sciolla", "Work", "Lab", "Build log", "About", "Contact"];
 
   expect(links).toHaveLength(names.length);

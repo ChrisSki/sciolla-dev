@@ -5,6 +5,7 @@
   "nav.buildLog": "Build log",
   "nav.about": "About",
   "nav.contact": "Contact",
+  "nav.language": "Language: {language}",
 
   "hero.seeWork": "See my work",
 
