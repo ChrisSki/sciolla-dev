@@ -1,0 +1,21 @@
+/* The outline shows only while the tag is in the DOM. Outlines never shift layout. */
+:has(> .tag) {
+  outline: 2px dotted var(--layer-content);
+  outline-offset: 4px;
+}
+
+.tag {
+  composes: fadeIn from "./xray.module.css";
+
+  position: absolute;
+  z-index: 1;
+  inset-block-end: -16px;
+  inset-inline-end: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--layer-content);
+  color: var(--color-paper);
+  font: var(--type-code);
+  white-space: nowrap;
+  pointer-events: none;
+}

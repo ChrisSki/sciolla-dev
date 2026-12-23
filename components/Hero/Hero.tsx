@@ -1,5 +1,3 @@
-import { ContentPanel } from "@/components/xray/ContentPanel";
-import { TokenSwatches } from "@/components/xray/TokenSwatches";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import type { PageHero } from "@/lib/content/types";
 import { t, uiLocale } from "@/lib/i18n";
@@ -18,8 +16,6 @@ export function Hero({ hero }: { hero: PageHero }) {
           {t(uiLocale, "about.downloadCv")}
         </a>
       </div>
-      <TokenSwatches />
-      <ContentPanel headline={hero.headline} />
     </XrayFrame>
   );
 }

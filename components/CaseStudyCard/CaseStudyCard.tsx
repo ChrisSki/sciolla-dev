@@ -1,3 +1,4 @@
+import { ContentTag } from "@/components/xray/ContentTag";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import type { CaseStudy } from "@/lib/content/types";
 import { Illustration } from "./illustrations";
@@ -22,7 +23,10 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
           </Link>
         </h3>
       </header>
-      <p className={styles.result}>{caseStudy.result}</p>
+      <p className={styles.result}>
+        {caseStudy.result}
+        <ContentTag field="result" type="text" />
+      </p>
     </XrayFrame>
   );
 }
