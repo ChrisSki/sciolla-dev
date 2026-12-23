@@ -229,7 +229,7 @@ One page, top to bottom. These names are the tags the Components layer shows.
 
 | # | Component | Contents |
 |---|---|---|
-| 1 | SiteNav | Links to Work, Lab, Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). |
+| 1 | SiteNav | Links to Work, Lab, Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). The home link is `Logo`: the initials in a soft blob that reacts to the pointer (added 2026-12-22). |
 | 2 | Hero | Display headline, one-paragraph intro, then XrayToggle. No eyebrow label. |
 | 3 | XrayToggle | Bordered panel inside the Hero, as in the mockup. Six pill buttons: Off, Components, Tokens, Content, Locale, All. Holds the token swatches and the CMS entry panel when those layers are on. |
 | 4 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |

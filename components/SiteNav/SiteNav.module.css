@@ -20,11 +20,8 @@
   padding-inline: var(--space-gutter);
 }
 
-.name {
-  font: var(--type-body);
-  font-weight: 600;
-  color: var(--color-ink);
-  text-decoration: none;
+.home {
+  border-radius: var(--radius-card);
 }
 
 .links {
@@ -37,7 +34,6 @@
 }
 
 /* Padding gives each link a 44px-tall target without changing the row's look. */
-.name,
 .link {
   display: inline-flex;
   align-items: center;
@@ -51,7 +47,6 @@
   text-underline-offset: 0.3em;
 }
 
-.name:hover,
 .link:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;

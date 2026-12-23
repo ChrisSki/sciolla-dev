@@ -1,0 +1,23 @@
+.logo {
+  display: block;
+  block-size: 44px;
+  aspect-ratio: 114 / 110;
+  /* The blob leans and wobbles a little past its box. */
+  overflow: visible;
+}
+
+.blob {
+  fill: var(--color-ink);
+
+  @media (forced-colors: active) {
+    fill: LinkText;
+  }
+}
+
+.letters {
+  fill: var(--color-paper);
+
+  @media (forced-colors: active) {
+    fill: Canvas;
+  }
+}

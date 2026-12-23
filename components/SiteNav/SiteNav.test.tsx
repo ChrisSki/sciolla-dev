@@ -8,15 +8,10 @@ test("the main nav shows the name and links to each section", () => {
 
   const nav = screen.getByRole("navigation", { name: "Main" });
   const links = within(nav).getAllByRole("link");
+  const names = ["Chris Sciolla", "Work", "Lab", "Build log", "About", "Contact"];
 
-  expect(links.map((link) => link.textContent)).toEqual([
-    "Chris Sciolla",
-    "Work",
-    "Lab",
-    "Build log",
-    "About",
-    "Contact",
-  ]);
+  expect(links).toHaveLength(names.length);
+  names.forEach((name, i) => expect(links[i]).toHaveAccessibleName(name));
   expect(within(nav).getByRole("link", { name: "Contact" })).toHaveAttribute(
     "href",
     "#contact",
