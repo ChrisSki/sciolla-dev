@@ -222,7 +222,7 @@ test("with reduced motion, each stage is a still", async ({ page }) => {
   await expect(tile).toContainText("Zero downtime");
 });
 
-test("the Lab gives the deploy replay its own row, and stacks every tile on phones", async ({ page }) => {
+test("the Lab leads with two full-width tiles, and stacks every tile on phones", async ({ page }) => {
   const boxes = async () => {
     const tiles = page.getByRole("region", { name: "Lab" }).getByRole("article");
     await expect(tiles).toHaveCount(4);
@@ -231,11 +231,12 @@ test("the Lab gives the deploy replay its own row, and stacks every tile on phon
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const [slider, locale, chart, replay] = await boxes();
+  const [replay, chart, slider, locale] = await boxes();
+  expect(chart.y).toBeGreaterThan(replay.y);
+  expect(slider.y).toBeGreaterThan(chart.y);
   expect(locale.y).toBe(slider.y);
-  expect(chart.y).toBeGreaterThan(slider.y);
-  expect(replay.y).toBeGreaterThan(chart.y);
   expect(replay.width).toBeGreaterThan(slider.width * 1.9);
+  expect(chart.width).toBe(replay.width);
 
   await page.setViewportSize({ width: 360, height: 800 });
   const stacked = (await boxes()).map((box) => box.y);

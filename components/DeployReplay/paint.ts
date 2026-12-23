@@ -5,7 +5,7 @@ import type { Box, Frame, Look, Vec3 } from "./scene";
 // axis-aligned in the same space, so a face is a parallelogram and a page can
 // be mapped onto one with a plain 2D transform.
 
-export type Theme = { ink: string; paper: string; font: string };
+export type Theme = Pick<Pen, "ink" | "paper" | "font" | "layers">;
 export type Size = { width: number; height: number };
 type Camera = { cx: number; cy: number; scale: number; sa: number; ca: number; sp: number; cp: number };
 type Point = [number, number];
@@ -173,7 +173,7 @@ const noise = (n: number) => {
 /** Paints `frame`. The context is expected to be scaled to CSS pixels. */
 export function paint(context: CanvasRenderingContext2D, frame: Frame, size: Size, theme: Theme) {
   const c = cameraFor(frame, size);
-  const pen: Pen = { context, ink: theme.ink, paper: theme.paper, gray: "#c9c9c9", font: theme.font };
+  const pen: Pen = { context, gray: "#c9c9c9", ...theme };
   context.lineJoin = "round";
 
   for (const box of backToFront(frame.boxes, c)) drawBox(context, c, box, pen);

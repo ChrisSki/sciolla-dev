@@ -33,7 +33,7 @@ Build Chris Sciolla's personal site as a one-page portfolio that explains how it
 
 1. **Homepage:** SiteNav, Hero, Selected work, Lab (all four tiles), Build log, About, SiteFooter.
 2. **X-ray system:** five layers plus All, mirrored in the URL.
-3. **Lab:** design-to-live slider, locale stress test, blast radius chart of the repo's files, deploy replay.
+3. **Lab:** deploy replay, blast radius chart of the repo's files, design-to-live slider, locale stress test.
 4. **Case study page** at `/work/hootsuite`, linked from each CaseStudyCard to its section.
 5. **Sanity operations:** schema as code with an embedded Studio at `/studio`, draft preview with Visual Editing, revalidate on publish.
 6. **Site basics:** metadata and Open Graph, sitemap, robots.txt, llms.txt, 404 page, favicon.
@@ -233,7 +233,7 @@ One page, top to bottom. These names are the tags the Components layer shows.
 | 2 | Hero | A headline that says who Chris is and names four skills, then the intro, then links to the work and the CV. Each skill in the headline is a button that turns on its X-ray layer and swaps the intro for that skill's proof. No eyebrow label. (Replaced the XrayToggle panel, 2026-12-23.) |
 | 3 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
 | 4 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
-| 5 | Lab | Section titled "Lab". A one-sentence intro from the CMS. Four LabTiles (each `flex: 1 1 520px`), stacked on phones. On desktop the first two share a row, and the deploy replay takes a row of its own. |
+| 5 | Lab | Section titled "Lab". A one-sentence intro from the CMS. Four LabTiles (each `flex: 1 1 520px`), stacked on phones. The strongest pieces lead: on desktop the deploy replay and the blast radius each take a row of their own, then the slider and the locale test share one. |
 | 6 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
 | 7 | Build log | Section titled "Build log". A one-sentence intro from the CMS. LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
 | 8 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
@@ -317,7 +317,7 @@ Each tile runs live on the page.
 - With reduced motion, the reached files darken at once.
 
 **Replay a deploy (generative)**
-- Replays one real production deploy of this site, the launch (commit `3d7ce7f`). Press the button to ship. The live version stands on top of a slab while the next one is built on its underside: files arrive, pack into bundles, get checked, and prerender into miniatures of the real pages. Then the slab turns over.
+- Replays one real production deploy of this site, the launch (commit `3d7ce7f`). Press the button to ship. The live version stands on top of a slab while the next one is built on its underside: files arrive, pack into bundles, get checked, and prerender into miniatures of the real pages, drawn as they look today. Then the slab turns over.
 - The clock shows stage times from Vercel's build log. Playback is paced to about 15 seconds. File and bundle sizes are real. Which file goes into which bundle, which block shows which page, and the length of the flip are illustrative, and no copy says otherwise. The data and its sources are in `lib/deploy-art/launch.ts`.
 - A replay can be paused, and scrubbed on the timeline.
 - With reduced motion, each stage is a still that cross-fades to the next.

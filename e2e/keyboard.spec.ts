@@ -54,7 +54,18 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
   await tabTo(page, firstCase);
   await expectFocusRing(firstCase);
 
-  // Lab: the demo form, the slider and the deploy replay.
+  // Lab: the deploy replay, the demo form and the slider.
+  const ship = lab.getByRole("button", { name: "Ship it" });
+  await tabTo(page, ship);
+  await expectFocusRing(ship);
+  await page.keyboard.press("Space");
+  await expect(lab.getByRole("button", { name: "Pause" })).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(lab.getByRole("button", { name: "Play" })).toBeFocused();
+  const timeline = lab.getByRole("slider", { name: "Deploy timeline" });
+  await tabTo(page, timeline);
+  await expectFocusRing(timeline);
+
   const email = lab.getByRole("textbox", { name: "Email" });
   await tabTo(page, email);
   await page.keyboard.type("me@example.com");
@@ -67,17 +78,6 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
   await expectFocusRing(slider);
   await page.keyboard.press("ArrowLeft");
   await expect(slider).toHaveValue("49");
-
-  const ship = lab.getByRole("button", { name: "Ship it" });
-  await tabTo(page, ship);
-  await expectFocusRing(ship);
-  await page.keyboard.press("Space");
-  await expect(lab.getByRole("button", { name: "Pause" })).toBeFocused();
-  await page.keyboard.press("Space");
-  await expect(lab.getByRole("button", { name: "Play" })).toBeFocused();
-  const timeline = lab.getByRole("slider", { name: "Deploy timeline" });
-  await tabTo(page, timeline);
-  await expectFocusRing(timeline);
 
   // Build log, About and the footer, ending on the last link on the page.
   for (const target of [
@@ -101,5 +101,5 @@ test("a nav link followed by keyboard jumps to its section", async ({ page }) =>
   await expect(page.getByRole("region", { name: "Lab" })).toBeInViewport();
   // The next Tab carries on from the Lab, not from the top of the page.
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("region", { name: "Lab" }).getByRole("textbox", { name: "Email" })).toBeFocused();
+  await expect(page.getByRole("region", { name: "Lab" }).getByRole("button", { name: "Ship it" })).toBeFocused();
 });
