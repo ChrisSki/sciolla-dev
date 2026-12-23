@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { DraftBanner } from "./DraftBanner";
 
 test("the draft banner says the page shows unpublished changes and offers a way out", () => {
-  render(<DraftBanner />);
+  render(<DraftBanner locale="en" />);
 
   const banner = screen.getByRole("region", { name: "Draft preview" });
   expect(banner).toHaveTextContent("You’re seeing unpublished changes.");

@@ -1,4 +1,4 @@
-import { t, uiLocale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 import type { CaseStudySection as Section } from "@/lib/content/types";
 import { CaseStudyDiagram } from "@/components/CaseStudyDiagram/CaseStudyDiagram";
 import { XrayFrame } from "@/components/xray/XrayFrame";
@@ -23,7 +23,7 @@ function isPlaceholder(paragraph: string): boolean {
  * One section of a case study. The section carries the anchor id, so links
  * from the homepage cards and the contents list land on it.
  */
-export function CaseStudySection({ section }: { section: Section }) {
+export function CaseStudySection({ locale, section }: { locale: Locale; section: Section }) {
   const titleId = `${section.anchor}-title`;
   return (
     <XrayFrame
@@ -51,7 +51,7 @@ export function CaseStudySection({ section }: { section: Section }) {
       {section.result ? (
         <p className={styles.result}>
           <span className={styles.resultLabel}>
-            {t(uiLocale, "caseStudy.result")}
+            {t(locale, "caseStudy.result")}
           </span>
           <span>{section.result}</span>
         </p>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { DeployRecording } from "@/lib/deploy-art/launch";
-import { t as translate, uiLocale, type MessageId } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/MessagesProvider";
 import { paint, type Theme } from "./paint";
 import { buildModel, sceneAt, SWAP } from "./scene";
 import { beatAt, BEATS, END, LENGTH, realMs, START, type Beat } from "./timeline";
@@ -11,8 +11,6 @@ import styles from "./DeployReplay.module.css";
 type Phase = "idle" | "playing" | "paused" | "done";
 
 const FADE_MS = 350;
-
-const t = (id: MessageId, vars?: Record<string, string>) => translate(uiLocale, id, vars);
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const subscribeReduced = (onChange: () => void) => {
@@ -27,6 +25,7 @@ const subscribeReduced = (onChange: () => void) => {
  * it turns over.
  */
 export function DeployReplay({ recording }: { recording: DeployRecording }) {
+  const t = useT();
   const model = useMemo(() => buildModel(recording), [recording]);
   const reduced = useSyncExternalStore(
     subscribeReduced,
@@ -122,7 +121,7 @@ export function DeployReplay({ recording }: { recording: DeployRecording }) {
       // The live tag pulses once as the new version takes over.
       if (liveTag.current) liveTag.current.dataset.swapped = String(swapped);
     },
-    [model, recording],
+    [model, recording, t],
   );
 
   const tick = useCallback(

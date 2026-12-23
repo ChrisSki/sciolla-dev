@@ -1,13 +1,11 @@
 "use client";
 
 import { useMemo, useState, type CSSProperties, type MouseEvent } from "react";
-import { t as translate, uiLocale, type MessageId } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/MessagesProvider";
 import type { FileKind, RepoMap } from "@/lib/repo-map/repo-map";
 import { reachOf } from "./reach";
 import { treemap } from "./treemap";
 import styles from "./BlastRadius.module.css";
-
-const t = (id: MessageId, vars?: Record<string, string>) => translate(uiLocale, id, vars);
 
 const KINDS: FileKind[] = ["component", "test", "logic", "style"];
 /** About the shape of a group on screen, so its blocks come out near square. */
@@ -30,6 +28,7 @@ export function BlastRadius({
   /** Paths offered as buttons. The first is shown to begin with. */
   examples: string[];
 }) {
+  const t = useT();
   const [picked, setPicked] = useState(() => map.files.findIndex((file) => file.path === examples[0]));
   // Counts picks. Each one restarts the wave; at 0 the map is simply drawn.
   const [wave, setWave] = useState(0);

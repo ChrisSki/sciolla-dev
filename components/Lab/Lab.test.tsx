@@ -3,19 +3,23 @@ import { expect, test } from "vitest";
 import type { ReactNode } from "react";
 import { DeployProvider } from "@/components/DeployArt/DeployProvider";
 import { XrayProvider } from "@/components/xray/XrayProvider";
+import { clientMessages } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/MessagesProvider";
 
 function Providers({ children }: { children: ReactNode }) {
   return (
-    <XrayProvider>
-      <DeployProvider hashes={["a3f9c21"]}>{children}</DeployProvider>
-    </XrayProvider>
+    <MessagesProvider messages={clientMessages("en")}>
+      <XrayProvider>
+        <DeployProvider hashes={["a3f9c21"]}>{children}</DeployProvider>
+      </XrayProvider>
+    </MessagesProvider>
   );
 }
 import { repoMap } from "@/lib/repo-map/repo-map";
 import { Lab, radiusExamples } from "./Lab";
 
 test("the Lab opens with its intro and shows its tiles in order", () => {
-  render(<Lab intro="Small working pieces." />, { wrapper: Providers });
+  render(<Lab locale="en" intro="Small working pieces." />, { wrapper: Providers });
   const lab = screen.getByRole("region", { name: "Lab" });
 
   expect(within(lab).getByText("Small working pieces.")).toBeVisible();
@@ -39,7 +43,7 @@ test("every file the blast radius offers still exists", () => {
 
 test("with Components on, the tile's tag names its variant", () => {
   window.history.replaceState(null, "", "/?xray=components");
-  render(<Lab intro="Small working pieces." />, { wrapper: Providers });
+  render(<Lab locale="en" intro="Small working pieces." />, { wrapper: Providers });
 
   expect(screen.getByText('<LabTile variant="slider" />')).toBeInTheDocument();
   expect(screen.getByText('<LabTile variant="locale" />')).toBeInTheDocument();

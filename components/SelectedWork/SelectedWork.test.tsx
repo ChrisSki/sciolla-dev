@@ -32,7 +32,7 @@ const caseStudies: CaseStudy[] = [
 ];
 
 test("each case study is a card whose title links to its section on the case study page", () => {
-  render(<SelectedWork caseStudies={caseStudies} />, { wrapper: XrayProvider });
+  render(<SelectedWork locale="en" caseStudies={caseStudies} />, { wrapper: XrayProvider });
 
   const section = screen.getByRole("region", { name: "Selected work" });
   const cards = within(section).getAllByRole("article");
@@ -51,7 +51,7 @@ test("each case study is a card whose title links to its section on the case stu
 });
 
 test("the illustrations are hidden from assistive technology", () => {
-  const { container } = render(<SelectedWork caseStudies={caseStudies} />, {
+  const { container } = render(<SelectedWork locale="en" caseStudies={caseStudies} />, {
     wrapper: XrayProvider,
   });
 
@@ -62,7 +62,7 @@ test("the illustrations are hidden from assistive technology", () => {
 
 test("with Components on, every card shows its X-ray tag", () => {
   window.history.replaceState(null, "", "/?xray=components");
-  render(<SelectedWork caseStudies={caseStudies} />, { wrapper: XrayProvider });
+  render(<SelectedWork locale="en" caseStudies={caseStudies} />, { wrapper: XrayProvider });
 
   expect(screen.getAllByText("<CaseStudyCard />")).toHaveLength(3);
 });

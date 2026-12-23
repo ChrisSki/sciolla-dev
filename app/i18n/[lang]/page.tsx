@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { About } from "@/components/About/About";
 import { BuildLog } from "@/components/BuildLog/BuildLog";
@@ -9,21 +10,27 @@ import { SelectedWork } from "@/components/SelectedWork/SelectedWork";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
 import { getBuildLog, getHomePage, getSiteSettings } from "@/lib/content/client";
+import { localePath, siteLocale } from "@/lib/i18n";
 import { getDraftFetchOptions, PUBLISHED, type FetchOptions } from "@/lib/content/live";
 import styles from "./page.module.css";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/i18n/[lang]">): Promise<Metadata> {
+  const locale = siteLocale((await params).lang);
+  if (!locale) return {};
   const { isEnabled } = await draftMode();
   // Metadata is plain text: never stega.
   const fetch = isEnabled ? { ...(await getDraftFetchOptions()), stega: false } : PUBLISHED;
   const [settings, page] = await Promise.all([getSiteSettings(fetch), getHomePage(fetch)]);
+  const url = localePath(locale, "/");
   return {
     title: page.seo.title,
     description: page.seo.description,
-    alternates: { canonical: "/" },
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
-      url: "/",
+      url,
       siteName: settings.name,
       title: page.seo.title,
       description: page.seo.description,
@@ -34,23 +41,27 @@ export async function generateMetadata(): Promise<Metadata> {
 // Sanity's Cache Components pattern: visitors get the published page,
 // prerendered. Draft Mode resolves Studio's options at request time, inside
 // Suspense, and passes them to the same cached reads.
-export default async function Home() {
+export default async function Home({ params }: PageProps<"/i18n/[lang]">) {
   const { isEnabled } = await draftMode();
   if (isEnabled) {
     return (
       <Suspense fallback={null}>
-        <DraftHome />
+        <DraftHome params={params} />
       </Suspense>
     );
   }
-  return HomeContent({ fetch: PUBLISHED });
+  return HomeContent({ params, fetch: PUBLISHED });
 }
 
-async function DraftHome() {
-  return <HomeContent fetch={await getDraftFetchOptions()} />;
+type Params = Pick<PageProps<"/i18n/[lang]">, "params">;
+
+async function DraftHome({ params }: Params) {
+  return <HomeContent params={params} fetch={await getDraftFetchOptions()} />;
 }
 
-async function HomeContent({ fetch }: { fetch: FetchOptions }) {
+async function HomeContent({ params, fetch }: Params & { fetch: FetchOptions }) {
+  const locale = siteLocale((await params).lang);
+  if (!locale) notFound();
   const [settings, page, buildLog] = await Promise.all([
     getSiteSettings(fetch),
     getHomePage(fetch),
@@ -59,19 +70,20 @@ async function HomeContent({ fetch }: { fetch: FetchOptions }) {
 
   return (
     <>
-      <SiteNav name={settings.name} />
+      <SiteNav locale={locale} name={settings.name} />
       <main id="top" className={styles.main}>
-        <Hero hero={page.hero} />
-        <SelectedWork caseStudies={page.caseStudies} />
-        <Lab intro={page.labIntro} />
+        <Hero locale={locale} hero={page.hero} />
+        <SelectedWork locale={locale} caseStudies={page.caseStudies} />
+        <Lab locale={locale} intro={page.labIntro} />
         <BuildLog
+          locale={locale}
           intro={page.buildLogIntro}
           entries={buildLog}
           repoUrl={settings.repoUrl}
         />
-        <About intro={page.aboutIntro} experience={page.experience} />
+        <About locale={locale} intro={page.aboutIntro} experience={page.experience} />
       </main>
-      <SiteFooter settings={settings} />
+      <SiteFooter locale={locale} settings={settings} />
     </>
   );
 }

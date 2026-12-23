@@ -1,6 +1,6 @@
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import type { BuildLogEntry } from "@/lib/content/types";
-import { t, uiLocale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 import styles from "./LogEntry.module.css";
 
 // Dates are calendar days (YYYY-MM-DD). Formatting in UTC keeps the day from
@@ -12,7 +12,7 @@ const dateFormat = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-export function LogEntry({ entry }: { entry: BuildLogEntry }) {
+export function LogEntry({ locale, entry }: { locale: Locale; entry: BuildLogEntry }) {
   return (
     <XrayFrame name="LogEntry" as="article" className={styles.entry}>
       {entry.date ? (
@@ -20,7 +20,7 @@ export function LogEntry({ entry }: { entry: BuildLogEntry }) {
           {dateFormat.format(new Date(entry.date))}
         </time>
       ) : (
-        <span className={styles.date}>{t(uiLocale, "buildLog.undated")}</span>
+        <span className={styles.date}>{t(locale, "buildLog.undated")}</span>
       )}
       <div className={styles.text}>
         <h3 className={styles.title}>{entry.title}</h3>

@@ -1,7 +1,7 @@
 "use client";
 
 import { flushSync } from "react-dom";
-import { t, uiLocale } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/MessagesProvider";
 import { useXray, type XrayLayer } from "./XrayProvider";
 import styles from "./XrayOffButton.module.css";
 
@@ -10,11 +10,12 @@ import styles from "./XrayOffButton.module.css";
  * window, and only in the DOM while a layer is on.
  */
 export function XrayOffButton() {
+  const t = useT();
   const { layer, setLayer } = useXray();
   if (layer === "off") return null;
 
   function turnOff() {
-    flushSync(() => setLayer("off", t(uiLocale, "xray.announce.off")));
+    flushSync(() => setLayer("off", t("xray.announce.off")));
     // This button is gone now, so focus needs somewhere to go.
     moveFocus(layer);
   }
@@ -27,7 +28,7 @@ export function XrayOffButton() {
       onClick={turnOff}
     >
       <span className={styles.dot} />
-      {t(uiLocale, "xray.turnOff")}
+      {t("xray.turnOff")}
     </button>
   );
 }

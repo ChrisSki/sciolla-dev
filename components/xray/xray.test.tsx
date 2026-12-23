@@ -7,6 +7,8 @@ import { SelectedWork } from "@/components/SelectedWork/SelectedWork";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
 import fixtures from "@/lib/content/fixtures.json";
+import { clientMessages } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/MessagesProvider";
 import type { CaseStudy, PageHero } from "@/lib/content/types";
 import { XrayOffButton } from "./XrayOffButton";
 import { XrayProvider } from "./XrayProvider";
@@ -26,17 +28,19 @@ const TAGS = ["<SiteNav />", "<Hero />", "<SiteFooter />"];
 
 function renderPage() {
   return render(
-    <XrayProvider>
-      <XrayOffButton />
-      <SiteNav name={settings.name} />
-      <main>
-        <Hero hero={hero} />
-        <SelectedWork caseStudies={fixtures.pages[0].caseStudies as CaseStudy[]} />
-      </main>
-      <DeployProvider hashes={["a3f9c21"]}>
-        <SiteFooter settings={settings} />
-      </DeployProvider>
-    </XrayProvider>,
+    <MessagesProvider messages={clientMessages("en")}>
+      <XrayProvider>
+        <XrayOffButton />
+        <SiteNav locale="en" name={settings.name} />
+        <main>
+          <Hero locale="en" hero={hero} />
+          <SelectedWork locale="en" caseStudies={fixtures.pages[0].caseStudies as CaseStudy[]} />
+        </main>
+        <DeployProvider hashes={["a3f9c21"]}>
+          <SiteFooter locale="en" settings={settings} />
+        </DeployProvider>
+      </XrayProvider>
+    </MessagesProvider>,
   );
 }
 

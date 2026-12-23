@@ -23,7 +23,7 @@ const settings = {
 };
 
 test("the footer shows the headline and every way to get in touch", () => {
-  render(<SiteFooter settings={settings} />, { wrapper: Providers });
+  render(<SiteFooter locale="en" settings={settings} />, { wrapper: Providers });
 
   expect(
     screen.getByRole("heading", { name: "Let’s build something." }),

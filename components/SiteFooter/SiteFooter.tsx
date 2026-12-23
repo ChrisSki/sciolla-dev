@@ -1,11 +1,11 @@
 import type { SiteSettings } from "@/lib/content/types";
-import { t, uiLocale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 import { DeployHash } from "@/components/DeployArt/DeployHash";
 import { TokenChip } from "@/components/xray/TokenChip";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import styles from "./SiteFooter.module.css";
 
-export function SiteFooter({ settings }: { settings: SiteSettings }) {
+export function SiteFooter({ locale, settings }: { locale: Locale; settings: SiteSettings }) {
   return (
     <XrayFrame
       name="SiteFooter"
@@ -20,18 +20,18 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </a>
         <div className={styles.meta}>
           <p className={styles.builtWith}>
-            {t(uiLocale, "footer.builtWith")} · {t(uiLocale, "footer.deploy")}{" "}
+            {t(locale, "footer.builtWith")} · {t(locale, "footer.deploy")}{" "}
             <DeployHash className={styles.hash} />
           </p>
           <ul className={styles.social}>
             <li>
               <a href={settings.githubUrl} className={styles.link}>
-                {t(uiLocale, "footer.github")}
+                {t(locale, "footer.github")}
               </a>
             </li>
             <li>
               <a href={settings.linkedinUrl} className={styles.link}>
-                {t(uiLocale, "footer.linkedin")}
+                {t(locale, "footer.linkedin")}
               </a>
             </li>
           </ul>

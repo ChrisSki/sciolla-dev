@@ -1,4 +1,4 @@
-import { t, uiLocale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 import type { CaseStudySection } from "@/lib/content/types";
 import { XrayFrame } from "@/components/xray/XrayFrame";
 import { SectionLinks } from "./SectionLinks";
@@ -9,8 +9,10 @@ import styles from "./CaseStudyContents.module.css";
  * the headings: the section text stays out of its props.
  */
 export function CaseStudyContents({
+  locale,
   sections,
 }: {
+  locale: Locale;
   sections: CaseStudySection[];
 }) {
   const labelId = "case-study-contents";
@@ -22,7 +24,7 @@ export function CaseStudyContents({
     >
       <nav aria-labelledby={labelId}>
         <p id={labelId} className={styles.label}>
-          {t(uiLocale, "caseStudy.contents")}
+          {t(locale, "caseStudy.contents")}
         </p>
         <SectionLinks
           sections={sections.map(({ anchor, heading }) => ({ anchor, heading }))}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { t } from "./index";
+import { clientMessages, localePath, siteLocale, t } from "./index";
 import { pseudo } from "./pseudo";
 
 describe("pseudo()", () => {
@@ -52,4 +52,24 @@ describe("t()", () => {
       "May 3",
     );
   });
+});
+
+test("English pages have no language prefix, and other languages do", () => {
+  expect(localePath("en", "/work/hootsuite#overview")).toBe("/work/hootsuite#overview");
+  expect(localePath("it", "/")).toBe("/it");
+  expect(localePath("it", "/#work")).toBe("/it#work");
+  expect(localePath("it", "/work/hootsuite#overview")).toBe("/it/work/hootsuite#overview");
+});
+
+test("only published languages have a site", () => {
+  expect(siteLocale("en")).toBe("en");
+  expect(siteLocale("fr")).toBeNull();
+});
+
+test("the browser gets the strings its components use, in one language, and no others", () => {
+  const messages = clientMessages("en");
+
+  expect(messages["xray.turnOff"]).toBe("Turn X-ray off");
+  expect(messages).not.toHaveProperty("nav.work");
+  expect(clientMessages("en-XA")["xray.turnOff"]).toBe(pseudo("Turn X-ray off"));
 });

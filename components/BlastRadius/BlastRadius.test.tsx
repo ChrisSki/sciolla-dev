@@ -1,8 +1,15 @@
+import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 import type { RepoMap } from "@/lib/repo-map/repo-map";
+import { clientMessages } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/MessagesProvider";
 import { BlastRadius } from "./BlastRadius";
+
+function Messages({ children }: { children: ReactNode }) {
+  return <MessagesProvider messages={clientMessages("en")}>{children}</MessagesProvider>;
+}
 
 // tokens.css < Card.module.css < Card.tsx < page.tsx, with a test on Card.tsx.
 // Card.tsx and page.tsx also import each other, as real files sometimes do.
@@ -34,7 +41,7 @@ const darkened = () =>
   );
 
 test("opens on the first example, following links through other files", () => {
-  render(<BlastRadius map={map} examples={examples} />);
+  render(<BlastRadius map={map} examples={examples} />, { wrapper: Messages });
 
   expect(
     screen.getByText("Change tokens.css and it can reach 4 other files. Test files among them: 1."),
@@ -50,7 +57,7 @@ test("opens on the first example, following links through other files", () => {
 });
 
 test("the map's name gives each type's share of the lines", () => {
-  render(<BlastRadius map={map} examples={examples} />);
+  render(<BlastRadius map={map} examples={examples} />, { wrapper: Messages });
 
   expect(
     screen.getByRole("img", { name: /Components 40%, Tests 20%, Logic 10%, Styles 30%/ }),
@@ -59,7 +66,7 @@ test("the map's name gives each type's share of the lines", () => {
 
 test("an example and a block both pick a file", async () => {
   const user = userEvent.setup();
-  render(<BlastRadius map={map} examples={examples} />);
+  render(<BlastRadius map={map} examples={examples} />, { wrapper: Messages });
 
   await user.click(screen.getByRole("button", { name: "Card.tsx" }));
   expect(screen.getByText(/^Change Card\.tsx and it can reach 2 other files/)).toBeVisible();
@@ -84,7 +91,7 @@ test("files that share a name are told apart by their path", async () => {
     ],
     links: [[2, 1]],
   };
-  render(<BlastRadius map={twins} examples={["app/tokens.css"]} />);
+  render(<BlastRadius map={twins} examples={["app/tokens.css"]} />, { wrapper: Messages });
 
   await user.click(screen.getByTitle("app/work/page.tsx"));
   expect(screen.getByText("Change app/work/page.tsx and it can reach 1 other file.")).toBeVisible();
