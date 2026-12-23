@@ -67,6 +67,46 @@ test("turning every layer on and off causes no layout shift", async ({ page }) =
   expect(await page.evaluate(() => (window as Window & { __cls?: number }).__cls)).toBe(0);
 });
 
+for (const layer of LAYERS) {
+  test(`${layer} can be turned off mid-page, and the page stays put`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.locator(`h1 [data-layer="${layer}"]`).click();
+    const lab = page.getByRole("region", { name: "Lab" });
+    await lab.evaluate((el) => el.scrollIntoView());
+    const top = () => lab.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    const before = await top();
+
+    const off = page.getByRole("button", { name: "Turn X-ray off" });
+    await expect(off).toBeInViewport({ ratio: 1 });
+    await off.click();
+
+    await expect(off).toHaveCount(0);
+    // Scroll anchoring settles on the next frames.
+    await page.waitForTimeout(100);
+    expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(1);
+    // The next Tab carries on from the Lab.
+    await page.keyboard.press("Tab");
+    await expect(lab.getByRole("button", { name: "Ship it" })).toBeFocused();
+  });
+}
+
+test("at the end of the page on a phone, the off button covers no footer link", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?xray=components");
+  const off = page.getByRole("button", { name: "Turn X-ray off" });
+  await expect(off).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+  const button = (await off.boundingBox())!;
+  for (const name of ["GitHub", "LinkedIn"]) {
+    const link = (await page.getByRole("contentinfo").getByRole("link", { name }).boundingBox())!;
+    expect(link.y + link.height, name).toBeLessThanOrEqual(button.y);
+  }
+});
+
 test("at 390px wide there's no horizontal scroll with any layer on", async ({
   page,
 }) => {

@@ -81,6 +81,18 @@ test("at 390px wide there's no horizontal scroll", async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
+test("X-ray left on from the homepage can be turned off on the case study", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "components" }).click();
+  await page.getByRole("link", { name: fixtures.pages[0].caseStudies[1].title }).click();
+  await expect(page.getByText("<CaseStudyHeader />")).toBeVisible();
+
+  await page.getByRole("button", { name: "Turn X-ray off" }).click();
+  await expect(page.getByText("<CaseStudyHeader />")).toHaveCount(0);
+});
+
 for (const layer of ["off", "all"]) {
   test(`axe finds no accessibility violations on the case study with X-ray ${layer}`, async ({
     page,

@@ -34,15 +34,15 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
     await expectFocusRing(link);
   }
 
-  // Hero: Space presses a skill, and turning X-ray off returns focus to it.
+  // Hero: Space turns a skill on, and Space again turns it off.
   const content = page.getByRole("button", { name: "content models" });
   await tabTo(page, content);
   await expectFocusRing(content);
   await page.keyboard.press("Space");
   await expect(content).toHaveAttribute("aria-pressed", "true");
-  await tabTo(page, page.getByRole("button", { name: "Turn X-ray off" }));
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
   await expect(content).toBeFocused();
+  await expect(content).toHaveAttribute("aria-pressed", "false");
   for (const name of ["See my work", "Download CV"]) {
     const link = page.getByRole("main").getByRole("link", { name }).first();
     await tabTo(page, link);
@@ -102,4 +102,16 @@ test("a nav link followed by keyboard jumps to its section", async ({ page }) =>
   // The next Tab carries on from the Lab, not from the top of the page.
   await page.keyboard.press("Tab");
   await expect(page.getByRole("region", { name: "Lab" }).getByRole("button", { name: "Ship it" })).toBeFocused();
+});
+
+test("on a shared X-ray link, the off button is the first Tab stop", async ({ page }) => {
+  await page.goto("/?xray=tokens");
+  const off = page.getByRole("button", { name: "Turn X-ray off" });
+  await expect(off).toBeVisible();
+
+  await page.keyboard.press("Tab");
+  await expect(off).toBeFocused();
+  await expectFocusRing(off);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "tokens", exact: true })).toBeFocused();
 });

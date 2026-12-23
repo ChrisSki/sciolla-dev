@@ -265,7 +265,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 - One `XrayProvider` (React context) holds the active layer: `off | components | tokens | content | locale | all`.
 - The layer is mirrored in the URL (`?xray=components`). Read it in the browser after hydration with `useSyncExternalStore`, with a server snapshot of `off`. Write it with `history.replaceState` so toggling doesn't add history entries or re-render the route. This keeps the homepage a prerendered static page with no hydration mismatch. Reading `searchParams` on the server would make the homepage render on every request instead. **Accepted cost:** a shared X-ray link shows its layer one frame after load.
 - An unknown `?xray=` value falls back to `off`.
-- Default is off. The controls are the skills in the hero headline: real `<button>`s with `aria-pressed`. Pressing the active one, or "Turn X-ray off" after the proof, turns it off. A skill whose phrase isn't in the headline has no button. `all` has no button either; it works from a link.
+- Default is off. The controls are the skills in the hero headline: real `<button>`s with `aria-pressed`. Pressing the active one turns it off. So does the "Turn X-ray off" button, which is fixed to the bottom of the window on every page while a layer is on. A skill whose phrase isn't in the headline has no button. `all` has no button either; it works from a link.
 
 **Layers**
 
@@ -282,7 +282,7 @@ X-ray draws on top of the real elements. It never renders a second copy of the p
 - Each named component wraps its root in `XrayFrame` with a `name` prop (and `variant` where it has one). XrayFrame renders the real root element, sets `data-xray-component`, applies the outline when the layer is on, and renders the tag as a child. Nothing else is duplicated.
 - Outlines use `outline` with `outline-offset`, never borders, so turning a layer on never shifts layout. Tags and chips are absolutely positioned.
 - Token chips are placed by hand in the spots the mockup shows. Don't annotate every element automatically.
-- Tags are decorative for sighted users. The layer change is announced once through a polite live region in the hero (for example "Components layer on").
+- Tags are decorative for sighted users. The layer change is announced once through a polite live region in `XrayProvider` (for example "Components layer on").
 
 **Pseudo-locale**
 
