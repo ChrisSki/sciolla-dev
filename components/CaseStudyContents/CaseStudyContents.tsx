@@ -1,12 +1,12 @@
 import { t, uiLocale } from "@/lib/i18n";
 import type { CaseStudySection } from "@/lib/content/types";
 import { XrayFrame } from "@/components/xray/XrayFrame";
+import { SectionLinks } from "./SectionLinks";
 import styles from "./CaseStudyContents.module.css";
 
 /**
- * Links to each section. Where the browser supports scroll-target-group, CSS
- * marks the section in view; elsewhere it is a plain list. No JavaScript, so
- * the current section isn't announced (aria-current) for now: Chris's call.
+ * Links to each section. Only the list is a client component, and it gets only
+ * the headings: the section text stays out of its props.
  */
 export function CaseStudyContents({
   sections,
@@ -20,19 +20,13 @@ export function CaseStudyContents({
       as="div"
       className={styles.contents}
     >
-      <nav aria-labelledby={labelId} className={styles.nav}>
+      <nav aria-labelledby={labelId}>
         <p id={labelId} className={styles.label}>
           {t(uiLocale, "caseStudy.contents")}
         </p>
-        <ol className={styles.list}>
-          {sections.map((section) => (
-            <li key={section.anchor}>
-              <a href={`#${section.anchor}`} className={styles.link}>
-                {section.heading}
-              </a>
-            </li>
-          ))}
-        </ol>
+        <SectionLinks
+          sections={sections.map(({ anchor, heading }) => ({ anchor, heading }))}
+        />
       </nav>
     </XrayFrame>
   );

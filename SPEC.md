@@ -246,7 +246,7 @@ The three case study cards cover Chris's Hootsuite work: design system component
 | Component | Contents |
 |---|---|
 | CaseStudyHeader | Link back to Selected work, the title as the page's h1, the summary, and a facts list: role, dates, stack. From the CMS. |
-| CaseStudyContents | List of the section headings, linking to each section. A sticky rail beside the text on wide screens, inline under the header on phones. Highlights the section in view with CSS only (`scroll-target-group`, `:target-current`); browsers without it show a plain list. No JavaScript, so no `aria-current` for now (decided 2026-12-18). |
+| CaseStudyContents | List of the section headings, linking to each section. A sticky rail beside the text on wide screens, inline under the header on phones. Marks the section in view with `aria-current` from a small `IntersectionObserver` client component, `SectionLinks` (decided 2026-12-23; replaces the CSS-only `:target-current`, which the CSS parser rejects). Without JavaScript, the links still work and the first section stays marked. |
 | CaseStudySection | Heading with an `id` from `anchor`, body paragraphs, an optional diagram, and an optional result line. A paragraph that starts with `[Chris:` shows as a visibly unfinished note. |
 | CaseStudyDiagram | A redrawn black-and-white SVG in a figure: the title as a visible caption, `role="img"` with `<title>` and `<desc>`. Wider than the text column on wide screens. |
 

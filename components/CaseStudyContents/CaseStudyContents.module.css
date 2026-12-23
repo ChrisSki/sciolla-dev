@@ -1,15 +1,10 @@
+/* The page grid makes this sticky on wide screens. */
 .contents {
   --xray-outline-offset: 6px;
   /* Above the "Contents" label, so the tag never covers it. */
   --xray-tag-block-start: -32px;
   --xray-tag-inline-start: 0px;
   --xray-tag-inline-end: auto;
-}
-
-/* The page grid makes this sticky on wide screens. */
-.nav {
-  /* Each link is a marker; the browser tracks which target is in view. */
-  scroll-target-group: auto;
 }
 
 .label {
@@ -52,14 +47,15 @@
   color: var(--color-ink);
 }
 
-.link:target-current {
+.link[aria-current] {
   color: var(--color-ink);
   font-weight: 600;
 }
 
-.link:target-current::before {
+.link[aria-current]::before {
   background: var(--color-ink);
-  transform: scaleX(1.75);
+  /* 20px of the 28px before the label, so 8px stays clear. */
+  transform: scaleX(1.25);
 }
 
 @media (prefers-reduced-motion: reduce) {

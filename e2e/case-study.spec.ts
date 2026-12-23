@@ -58,6 +58,72 @@ test("the contents list jumps to a section, and the back link returns to the car
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeInViewport();
 });
 
+test("the contents list marks the section being read, scrolling down and back up", async ({
+  page,
+}) => {
+  await page.goto("/work/hootsuite");
+  const current = page
+    .getByRole("navigation", { name: "Contents" })
+    .locator("[aria-current]");
+  // Above the first section, the first one is up next.
+  await expect(current).toHaveText([hootsuite.sections[0].heading]);
+
+  const downAndBack = [...hootsuite.sections, ...hootsuite.sections.slice(0, -1).reverse()];
+  for (const section of downAndBack) {
+    await page
+      .getByRole("heading", { level: 2, name: section.heading })
+      .evaluate((heading) => heading.scrollIntoView({ block: "start" }));
+    await expect(current).toHaveText([section.heading]);
+  }
+});
+
+test("on a wide screen the contents list stays on screen while reading", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/work/hootsuite");
+
+  await page
+    .getByRole("heading", { level: 2, name: "Localization" })
+    .evaluate((heading) => heading.scrollIntoView({ block: "start" }));
+  await expect(
+    page.getByRole("navigation", { name: "Contents" }).getByRole("link", { name: "Localization" }),
+  ).toBeInViewport();
+});
+
+test("each contents link marks its own section, even the short last one", async ({
+  page,
+}) => {
+  await page.goto("/work/hootsuite");
+  const contents = page.getByRole("navigation", { name: "Contents" });
+
+  // Last to first: every jump skips past sections or lands from below.
+  for (const section of hootsuite.sections.toReversed()) {
+    await contents.getByRole("link", { name: section.heading }).click();
+    await expect(contents.locator("[aria-current]")).toHaveText([section.heading]);
+  }
+});
+
+test("jumping straight to the end of the page marks the last section", async ({ page }) => {
+  // Short enough that the last section ends up entirely above the window.
+  await page.setViewportSize({ width: 1280, height: 400 });
+  await page.goto("/work/hootsuite");
+  await page.keyboard.press("End");
+
+  await expect(
+    page.getByRole("navigation", { name: "Contents" }).locator("[aria-current]"),
+  ).toHaveText([hootsuite.sections.at(-1)!.heading]);
+});
+
+test("opening a link to a section marks it in the contents list", async ({ page }) => {
+  const section = hootsuite.sections.at(-1)!;
+  await page.goto(`/work/hootsuite#${section.anchor}`);
+
+  await expect(
+    page.getByRole("navigation", { name: "Contents" }).locator("[aria-current]"),
+  ).toHaveText([section.heading]);
+});
+
 test("every diagram has a text alternative", async ({ page }) => {
   await page.goto("/work/hootsuite");
 

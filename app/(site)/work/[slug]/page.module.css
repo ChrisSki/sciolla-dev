@@ -30,7 +30,8 @@
     padding-block-end: 0;
   }
 
-  .rail > * {
+  /* .layout makes this beat XrayFrame's position: relative in any CSS order. */
+  .layout .rail > * {
     position: sticky;
     inset-block-start: 32px;
   }
