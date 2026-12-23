@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { isEnabled } = await draftMode();
   // Metadata is plain text: never stega.
   const fetch = isEnabled ? { ...(await getDraftFetchOptions()), stega: false } : PUBLISHED;
-  const [settings, page] = await Promise.all([getSiteSettings(fetch), getHomePage(fetch)]);
+  const [settings, page] = await Promise.all([getSiteSettings(locale, fetch), getHomePage(locale, fetch)]);
   const url = localePath(locale, "/");
   return {
     title: page.seo.title,
@@ -63,9 +63,9 @@ async function HomeContent({ params, fetch }: Params & { fetch: FetchOptions }) 
   const locale = siteLocale((await params).lang);
   if (!locale) notFound();
   const [settings, page, buildLog] = await Promise.all([
-    getSiteSettings(fetch),
-    getHomePage(fetch),
-    getBuildLog(fetch),
+    getSiteSettings(locale, fetch),
+    getHomePage(locale, fetch),
+    getBuildLog(locale, fetch),
   ]);
 
   return (

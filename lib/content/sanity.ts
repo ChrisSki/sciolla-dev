@@ -1,5 +1,6 @@
 import { createClient, defineQuery } from "next-sanity";
 import { apiVersion } from "@/sanity/env";
+import type { Locale } from "@/lib/i18n";
 import { live, PUBLISHED, type FetchOptions } from "./live";
 import type {
   BuildLogEntry,
@@ -14,15 +15,21 @@ import type {
 
 // Projections return the shapes in ./types. Sanity leaves out fields that are
 // null or missing, so the mappers below fill in nulls and check the rest.
+//
+// A translation is its own document, with `language` set. English documents
+// have no language. Each query prefers the page's language and falls back to
+// the English document.
 
-const siteSettingsQuery = defineQuery(
-  `*[_type == "siteSettings" && _id == "siteSettings"][0]{
+export const siteSettingsQuery = defineQuery(
+  `*[_type == "siteSettings" && (!defined(language) || language == $language)]
+    | order(select(language == $language => 0, 1))[0]{
     name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline
   }`,
 );
 
-const pageQuery = defineQuery(
-  `*[_type == "page" && slug.current == $slug][0]{
+export const pageQuery = defineQuery(
+  `*[_type == "page" && slug.current == $slug && (!defined(language) || language == $language)]
+    | order(select(language == $language => 0, 1))[0]{
     "slug": slug.current,
     seo{ title, description },
     hero{
@@ -38,14 +45,20 @@ const pageQuery = defineQuery(
 );
 
 // Newest first. Document IDs break ties between entries on the same date.
-const buildLogQuery = defineQuery(
-  `*[_type == "buildLogEntry"] | order(date desc, _id asc){
-    date, title, body, madeWith
+// Entries have no slug, so a translation is found by its ID: the English
+// entry's ID plus "-it", for example.
+export const buildLogQuery = defineQuery(
+  `*[_type == "buildLogEntry" && !defined(language)] | order(date desc, _id asc){
+    date, title, body, madeWith,
+    "translation": *[
+      _type == "buildLogEntry" && language == $language && _id == ^._id + "-" + $language
+    ][0]{ title, body }
   }`,
 );
 
-const caseStudyPageQuery = defineQuery(
-  `*[_type == "caseStudyPage" && slug.current == $slug][0]{
+export const caseStudyPageQuery = defineQuery(
+  `*[_type == "caseStudyPage" && slug.current == $slug && (!defined(language) || language == $language)]
+    | order(select(language == $language => 0, 1))[0]{
     "slug": slug.current,
     title, summary, role, dates,
     "stack": coalesce(stack, []),
@@ -56,8 +69,8 @@ const caseStudyPageQuery = defineQuery(
   }`,
 );
 
-const caseStudySlugsQuery = defineQuery(
-  `*[_type == "caseStudyPage" && defined(slug.current)].slug.current`,
+export const caseStudySlugsQuery = defineQuery(
+  `*[_type == "caseStudyPage" && !defined(language) && defined(slug.current)].slug.current`,
 );
 
 type Raw = Record<string, unknown>;
@@ -139,10 +152,11 @@ export function toPage(raw: Raw): Page {
 
 export function toBuildLogEntry(raw: Raw): BuildLogEntry {
   const w = "buildLogEntry";
+  const words = (raw.translation ?? raw) as Raw;
   return {
     date: optionalText(raw, "date"),
-    title: text(raw, "title", w),
-    body: text(raw, "body", w),
+    title: text(words, "title", w),
+    body: text(words, "body", w),
     madeWith: text(raw, "madeWith", w) as BuildLogEntry["madeWith"],
   };
 }
@@ -188,24 +202,24 @@ async function fetchQuery<T>(query: string, fetch: FetchOptions, params?: Record
   return data as T;
 }
 
-export async function getSiteSettings(fetch: FetchOptions) {
-  const raw = await fetchQuery<Raw | null>(siteSettingsQuery, fetch);
+export async function getSiteSettings(fetch: FetchOptions, language: Locale) {
+  const raw = await fetchQuery<Raw | null>(siteSettingsQuery, fetch, { language });
   if (!raw) throw new Error("Sanity: no siteSettings document");
   return toSiteSettings(raw);
 }
 
-export async function getPage(fetch: FetchOptions, slug: string) {
-  const raw = await fetchQuery<Raw | null>(pageQuery, fetch, { slug });
+export async function getPage(fetch: FetchOptions, slug: string, language: Locale) {
+  const raw = await fetchQuery<Raw | null>(pageQuery, fetch, { slug, language });
   return raw ? toPage(raw) : null;
 }
 
-export async function getBuildLog(fetch: FetchOptions) {
-  const raw = await fetchQuery<Raw[]>(buildLogQuery, fetch);
+export async function getBuildLog(fetch: FetchOptions, language: Locale) {
+  const raw = await fetchQuery<Raw[]>(buildLogQuery, fetch, { language });
   return raw.map(toBuildLogEntry);
 }
 
-export async function getCaseStudyPage(fetch: FetchOptions, slug: string) {
-  const raw = await fetchQuery<Raw | null>(caseStudyPageQuery, fetch, { slug });
+export async function getCaseStudyPage(fetch: FetchOptions, slug: string, language: Locale) {
+  const raw = await fetchQuery<Raw | null>(caseStudyPageQuery, fetch, { slug, language });
   return raw ? toCaseStudyPage(raw) : null;
 }
 

@@ -27,14 +27,15 @@ export async function generateMetadata({
 }: PageProps<"/i18n/[lang]/work/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   const locale = siteLocale(lang);
+  if (!locale) return {};
   const { isEnabled } = await draftMode();
   // Metadata is plain text: never stega.
   const fetch = isEnabled ? { ...(await getDraftFetchOptions()), stega: false } : PUBLISHED;
   const [settings, page] = await Promise.all([
-    getSiteSettings(fetch),
-    getCaseStudyPage(slug, fetch),
+    getSiteSettings(locale, fetch),
+    getCaseStudyPage(slug, locale, fetch),
   ]);
-  if (!page || !locale) return {};
+  if (!page) return {};
   const url = localePath(locale, `/work/${page.slug}`);
   return {
     title: page.seo.title,
@@ -82,8 +83,8 @@ async function CaseStudyContent({
   const locale = siteLocale(lang);
   if (!locale) notFound();
   const [settings, page] = await Promise.all([
-    getSiteSettings(fetch),
-    getCaseStudyPage(slug, fetch),
+    getSiteSettings(locale, fetch),
+    getCaseStudyPage(slug, locale, fetch),
   ]);
   if (!page) notFound();
 

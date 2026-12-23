@@ -353,6 +353,8 @@ Order comes from array position. `lib/content/types.ts` mirrors this table: Phas
 
 **Locales:** `en` (default), `de`, `it`, `ar`, `en-XA` (pseudo). Only `en` ships as a public site. `de`, `it` and `ar` feed the Lab's locale card. `en-XA` feeds the X-ray Locale layer and the dev flag.
 
+**Translated content:** each translation is its own document with a `language` field (`it`, `de`). English documents leave it unset. A translated `page` or `caseStudyPage` keeps the English slug. A translated `buildLogEntry` has the English entry's ID plus the language (`buildLogEntry-11-it`). Queries prefer the page's language and fall back to the English document. Studio lists translations under **Translations**.
+
 ---
 
 ## CMS Operations

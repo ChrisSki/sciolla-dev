@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import type { BuildLogMadeWith } from "@/lib/content/types";
+import { isUniquePerLanguage, languageField, withLanguage } from "./language";
 
 const madeWith = [
   "Claude Code",
@@ -7,12 +8,13 @@ const madeWith = [
   "Hand written",
 ] as const satisfies readonly BuildLogMadeWith[];
 
-/** One per site. Studio's structure opens it as a single document. */
+/** One per site, plus its translations. Studio's structure opens it as a single document. */
 export const siteSettings = defineType({
   name: "siteSettings",
   title: "Site settings",
   type: "document",
   fields: [
+    languageField,
     defineField({ name: "name", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "email", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "githubUrl", title: "GitHub URL", type: "string", validation: (rule) => rule.required() }),
@@ -20,7 +22,10 @@ export const siteSettings = defineType({
     defineField({ name: "repoUrl", title: "Repo URL", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "footerHeadline", type: "string", validation: (rule) => rule.required() }),
   ],
-  preview: { prepare: () => ({ title: "Site settings" }) },
+  preview: {
+    select: { language: "language" },
+    prepare: ({ language }) => ({ title: "Site settings", subtitle: language }),
+  },
 });
 
 export const page = defineType({
@@ -28,7 +33,13 @@ export const page = defineType({
   title: "Page",
   type: "document",
   fields: [
-    defineField({ name: "slug", type: "slug", validation: (rule) => rule.required() }),
+    languageField,
+    defineField({
+      name: "slug",
+      type: "slug",
+      options: { isUnique: isUniquePerLanguage },
+      validation: (rule) => rule.required(),
+    }),
     defineField({ name: "seo", title: "SEO", type: "seo", validation: (rule) => rule.required() }),
     defineField({ name: "hero", type: "pageHero", validation: (rule) => rule.required() }),
     defineField({
@@ -45,7 +56,13 @@ export const page = defineType({
       of: [defineArrayMember({ type: "experience" })],
     }),
   ],
-  preview: { select: { title: "seo.title", subtitle: "slug.current" } },
+  preview: {
+    select: { title: "seo.title", detail: "slug.current", language: "language" },
+    prepare: ({ title, detail, language }) => ({
+      title,
+      subtitle: withLanguage(language, detail),
+    }),
+  },
 });
 
 export const caseStudyPage = defineType({
@@ -53,10 +70,11 @@ export const caseStudyPage = defineType({
   title: "Case study page",
   type: "document",
   fields: [
+    languageField,
     defineField({
       name: "slug",
       type: "slug",
-      options: { source: "title" },
+      options: { source: "title", isUnique: isUniquePerLanguage },
       validation: (rule) => rule.required(),
     }),
     defineField({ name: "title", type: "string", validation: (rule) => rule.required() }),
@@ -76,7 +94,13 @@ export const caseStudyPage = defineType({
       of: [defineArrayMember({ type: "caseStudySection" })],
     }),
   ],
-  preview: { select: { title: "title", subtitle: "slug.current" } },
+  preview: {
+    select: { title: "title", detail: "slug.current", language: "language" },
+    prepare: ({ title, detail, language }) => ({
+      title,
+      subtitle: withLanguage(language, detail),
+    }),
+  },
 });
 
 export const buildLogEntry = defineType({
@@ -84,6 +108,7 @@ export const buildLogEntry = defineType({
   title: "Build log entry",
   type: "document",
   fields: [
+    languageField,
     defineField({
       name: "date",
       type: "date",
@@ -101,5 +126,11 @@ export const buildLogEntry = defineType({
   orderings: [
     { title: "Date, newest first", name: "dateDesc", by: [{ field: "date", direction: "desc" }] },
   ],
-  preview: { select: { title: "title", subtitle: "date" } },
+  preview: {
+    select: { title: "title", detail: "date", language: "language" },
+    prepare: ({ title, detail, language }) => ({
+      title,
+      subtitle: withLanguage(language, detail),
+    }),
+  },
 });
