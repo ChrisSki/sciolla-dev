@@ -1,4 +1,5 @@
 import { localePath, t, type Locale, type MessageId } from "@/lib/i18n";
+import { LanguageMenu } from "@/components/LanguageMenu/LanguageMenu";
 import { Logo } from "@/components/Logo/Logo";
 import { TokenChip } from "@/components/xray/TokenChip";
 import { XrayFrame } from "@/components/xray/XrayFrame";
@@ -16,16 +17,19 @@ const LINKS: { href: string; label: MessageId }[] = [
 /**
  * The site's main nav. On the homepage its links are in-page (#work), which
  * keeps ?xray= in the address. Elsewhere, pass onHomepage={false} so the links
- * go back to the homepage's sections (/#work).
+ * go back to the homepage's sections (/#work). path is the page the language
+ * menu links to in other languages.
  */
 export function SiteNav({
   locale,
   name,
   onHomepage = true,
+  path = "/",
 }: {
   locale: Locale;
   name: string;
   onHomepage?: boolean;
+  path?: string;
 }) {
   return (
     <XrayFrame name="SiteNav" as="header" className={styles.header}>
@@ -42,6 +46,7 @@ export function SiteNav({
             </li>
           ))}
         </ul>
+        <LanguageMenu locale={locale} path={path} />
       </nav>
       <TokenChip label="color.line · #e5e5e5" className={styles.lineChip} />
     </XrayFrame>

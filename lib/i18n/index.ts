@@ -17,7 +17,7 @@ const messages: Record<
 > = { en, de, it, ar };
 
 /** The languages the site is published in, as they appear in app/i18n/[lang]. */
-export const SITE_LOCALES = ["en"] as const satisfies Locale[];
+export const SITE_LOCALES = ["en", "it", "de"] as const satisfies Locale[];
 
 /**
  * The locale to render a /i18n/[lang] page in, or null if the site isn't
@@ -33,6 +33,25 @@ export function siteLocale(lang: string): Locale | null {
 export function localePath(locale: Locale, path: string): string {
   if (locale === "en" || locale === "en-XA") return path;
   return `/${locale}${path.replace(/^\/(?=$|#)/, "")}`;
+}
+
+const LANGUAGE_NAMES: Record<(typeof SITE_LOCALES)[number], string> = {
+  en: "English",
+  it: "Italiano",
+  de: "Deutsch",
+};
+
+/** A site language's own name for itself. */
+export function languageName(locale: Locale): string {
+  return (LANGUAGE_NAMES as Partial<Record<Locale, string>>)[locale] ?? LANGUAGE_NAMES.en;
+}
+
+/** A page's address in every language, for its hreflang tags. */
+export function languageAlternates(path: string): Record<string, string> {
+  return {
+    ...Object.fromEntries(SITE_LOCALES.map((locale) => [locale, localePath(locale, path)])),
+    "x-default": path,
+  };
 }
 
 /**

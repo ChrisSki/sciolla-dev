@@ -1,0 +1,70 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--type-meta);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.arrow {
+  inline-size: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.list {
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  list-style: none;
+}
+
+/* Under the button, lined up with its end. The button is the popover's anchor. */
+@supports (position-area: block-end) {
+  .list {
+    inset: auto;
+    position-area: block-end span-inline-start;
+  }
+}
+
+/* Browsers without anchor positioning: the middle of the screen. */
+@supports not (position-area: block-end) {
+  .list {
+    margin: auto;
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 140px;
+  padding-inline: 12px;
+  font: var(--type-meta);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.link[aria-current] {
+  font-weight: 600;
+}
