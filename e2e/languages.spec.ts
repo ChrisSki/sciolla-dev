@@ -12,6 +12,16 @@ for (const lang of ["it", "de"]) {
   });
 }
 
+test("menus, buttons and the interactive parts are in the page's language", async ({ page }) => {
+  await page.goto("/de");
+  await expect(page.getByRole("link", { name: "Projekte ansehen" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Deployen" })).toBeVisible();
+
+  await page.goto("/it/work/hootsuite");
+  await expect(page.getByRole("link", { name: "Chi sono" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Una codebase, due brand" })).toBeVisible();
+});
+
 test("search engines are told about every language of a page", async ({ page }) => {
   await page.goto("/it/work/hootsuite");
 

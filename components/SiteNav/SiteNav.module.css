@@ -45,6 +45,8 @@
   .links {
     order: 1;
     inline-size: 100%;
+    /* Keeps the longer Italian and German links on one row on most phones. */
+    column-gap: 16px;
   }
 }
 
