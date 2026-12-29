@@ -72,7 +72,7 @@ for (const layer of LAYERS) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await page.locator(`h1 [data-layer="${layer}"]`).click();
-    const lab = page.getByRole("region", { name: "Lab" });
+    const lab = page.getByRole("region", { name: "Under the hood" });
     await lab.evaluate((el) => el.scrollIntoView());
     const top = () => lab.evaluate((el) => Math.round(el.getBoundingClientRect().top));
     const before = await top();

@@ -9,7 +9,7 @@ test("the main nav shows the name and links to each section", () => {
   const nav = screen.getByRole("navigation", { name: "Main" });
   const sections = within(nav).getAllByRole("list")[0];
   const links = [within(nav).getAllByRole("link")[0], ...within(sections).getAllByRole("link")];
-  const names = ["Chris Sciolla", "Work", "Lab", "Build log", "About", "Contact"];
+  const names = ["Chris Sciolla", "Work", "Under the hood", "Build log", "About", "Contact"];
 
   expect(links).toHaveLength(names.length);
   names.forEach((name, i) => expect(links[i]).toHaveAccessibleName(name));

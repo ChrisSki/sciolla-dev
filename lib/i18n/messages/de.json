@@ -1,7 +1,7 @@
 {
   "nav.label": "Hauptnavigation",
   "nav.work": "Projekte",
-  "nav.lab": "Lab",
+  "nav.lab": "Unter der Haube",
   "nav.buildLog": "Build-Log",
   "nav.about": "Über mich",
   "nav.contact": "Kontakt",
@@ -68,7 +68,7 @@
   "notFound.body": "Der Link ist vielleicht veraltet oder die Adresse falsch geschrieben.",
   "notFound.home": "Zur Startseite",
 
-  "lab.title": "Lab",
+  "lab.title": "Unter der Haube",
   "lab.slider.title": "Vom Design zur Live-Version",
   "lab.slider.description": "Ziehe, um vom statischen Entwurf zur fertigen Komponente zu wechseln. Das Formular ist eine Demo und sendet nichts.",
   "lab.slider.comp": "Entwurf",

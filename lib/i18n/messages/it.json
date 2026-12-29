@@ -1,7 +1,7 @@
 {
   "nav.label": "Principale",
   "nav.work": "Progetti",
-  "nav.lab": "Lab",
+  "nav.lab": "Dietro le quinte",
   "nav.buildLog": "Build log",
   "nav.about": "Chi sono",
   "nav.contact": "Contatti",
@@ -68,7 +68,7 @@
   "notFound.body": "Il link potrebbe essere vecchio o l’indirizzo sbagliato.",
   "notFound.home": "Vai alla homepage",
 
-  "lab.title": "Lab",
+  "lab.title": "Dietro le quinte",
   "lab.slider.title": "Dal design al sito live",
   "lab.slider.description": "Trascina per passare dal comp statico al componente pubblicato. Il modulo è una demo e non invia nulla.",
   "lab.slider.comp": "comp",
