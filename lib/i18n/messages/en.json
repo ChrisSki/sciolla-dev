@@ -1,7 +1,7 @@
 {
   "nav.label": "Main",
   "nav.work": "Work",
-  "nav.lab": "Lab",
+  "nav.lab": "Under the hood",
   "nav.buildLog": "Build log",
   "nav.about": "About",
   "nav.contact": "Contact",
@@ -67,7 +67,7 @@
   "notFound.body": "The link may be old, or the address mistyped.",
   "notFound.home": "Go to the homepage",
 
-  "lab.title": "Lab",
+  "lab.title": "Under the hood",
   "lab.slider.title": "Design to live",
   "lab.slider.description": "Drag to go from the static comp to the shipped component. The form is a demo and sends nothing.",
   "lab.slider.comp": "comp",

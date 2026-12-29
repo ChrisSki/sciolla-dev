@@ -20,7 +20,7 @@ import { Lab, radiusExamples } from "./Lab";
 
 test("the Lab opens with its intro and shows its tiles in order", () => {
   render(<Lab locale="en" intro="Small working pieces." />, { wrapper: Providers });
-  const lab = screen.getByRole("region", { name: "Lab" });
+  const lab = screen.getByRole("region", { name: "Under the hood" });
 
   expect(within(lab).getByText("Small working pieces.")).toBeVisible();
   const tiles = within(lab).getAllByRole("article");

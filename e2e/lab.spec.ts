@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 test("the design-to-live slider works by keyboard", async ({ page }) => {
   await page.goto("/");
-  const lab = page.getByRole("region", { name: "Lab" });
+  const lab = page.getByRole("region", { name: "Under the hood" });
   const slider = lab.getByRole("slider", { name: "comp to live" });
   // The wireframe is aria-hidden; its clip is what the slider controls.
   const wireframe = lab.locator('[aria-hidden="true"]').first();
@@ -21,7 +21,7 @@ test("the design-to-live slider works by keyboard", async ({ page }) => {
 
 test("submitting the demo signup form doesn't leave the page", async ({ page }) => {
   await page.goto("/");
-  const lab = page.getByRole("region", { name: "Lab" });
+  const lab = page.getByRole("region", { name: "Under the hood" });
 
   await lab.getByRole("textbox", { name: "Email" }).fill("me@example.com");
   await lab.getByRole("button", { name: "Subscribe" }).click();
@@ -33,7 +33,7 @@ test("submitting the demo signup form doesn't leave the page", async ({ page }) 
 test("the locale cards wrap without overflowing at 360px", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  const lab = page.getByRole("region", { name: "Lab" });
+  const lab = page.getByRole("region", { name: "Under the hood" });
   const tile = lab.getByRole("article").filter({ hasText: "Locale stress test" });
   const cards = tile.getByRole("listitem");
 
@@ -224,7 +224,7 @@ test("with reduced motion, each stage is a still", async ({ page }) => {
 
 test("the Lab leads with two full-width tiles, and stacks every tile on phones", async ({ page }) => {
   const boxes = async () => {
-    const tiles = page.getByRole("region", { name: "Lab" }).getByRole("article");
+    const tiles = page.getByRole("region", { name: "Under the hood" }).getByRole("article");
     await expect(tiles).toHaveCount(4);
     return Promise.all((await tiles.all()).map(async (tile) => (await tile.boundingBox())!));
   };
