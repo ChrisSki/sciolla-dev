@@ -44,7 +44,7 @@ test("opens on the first example, following links through other files", () => {
   render(<BlastRadius map={map} examples={examples} />, { wrapper: Messages });
 
   expect(
-    screen.getByText("Change tokens.css and it can reach 4 other files. Test files among them: 1."),
+    screen.getByText("Change tokens.css and it can reach 4 other files."),
   ).toBeVisible();
   expect(screen.getByRole("button", { name: "tokens.css" })).toHaveAttribute("aria-pressed", "true");
   expect(darkened()).toEqual({
