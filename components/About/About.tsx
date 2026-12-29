@@ -7,15 +7,17 @@ import styles from "./About.module.css";
 
 export function About({
   locale,
+  title,
   intro,
   experience,
 }: {
   locale: Locale;
+  title: string;
   intro: string;
   experience: Experience[];
 }) {
   return (
-    <Section id="about" title={t(locale, "about.title")} intro={intro}>
+    <Section id="about" title={title} intro={intro}>
       <div className={styles.items}>
         {experience.map((item) => (
           <ExperienceItem key={item.name} experience={item} />

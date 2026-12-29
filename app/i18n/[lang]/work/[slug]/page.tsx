@@ -92,7 +92,7 @@ async function CaseStudyContent({
     <>
       <SiteNav
         locale={locale}
-        name={settings.name}
+        settings={settings}
         onHomepage={false}
         path={`/work/${page.slug}`}
       />

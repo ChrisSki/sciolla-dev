@@ -24,6 +24,7 @@ function renderLog(locale: Locale = "en") {
   render(
     <BuildLog
       locale={locale}
+      title="Build log"
       intro="How this site got built."
       entries={entries}
       repoUrl="https://github.com/example/site"

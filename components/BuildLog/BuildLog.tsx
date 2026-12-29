@@ -7,17 +7,19 @@ import styles from "./BuildLog.module.css";
 
 export function BuildLog({
   locale,
+  title,
   intro,
   entries,
   repoUrl,
 }: {
   locale: Locale;
+  title: string;
   intro: string;
   entries: BuildLogEntry[];
   repoUrl: string;
 }) {
   return (
-    <Section id="build-log" title={t(locale, "buildLog.title")} intro={intro}>
+    <Section id="build-log" title={title} intro={intro}>
       <div className={styles.entries}>
         {entries.map((entry) => (
           <LogEntry key={`${entry.date}-${entry.title}`} locale={locale} entry={entry} />

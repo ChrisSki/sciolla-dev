@@ -40,7 +40,7 @@ describe("t()", () => {
   });
 
   test("falls back to English when a translation is missing", () => {
-    expect(t("ar", "nav.work")).toBe("Work");
+    expect(t("ar", "nav.label")).toBe("Main");
   });
 
   test("generates en-XA from English", () => {
@@ -89,6 +89,6 @@ test("the browser gets the strings its components use, in one language, and no o
   const messages = clientMessages("en");
 
   expect(messages["xray.turnOff"]).toBe("Turn X-ray off");
-  expect(messages).not.toHaveProperty("nav.work");
+  expect(messages).not.toHaveProperty("nav.label");
   expect(clientMessages("en-XA")["xray.turnOff"]).toBe(pseudo("Turn X-ray off"));
 });

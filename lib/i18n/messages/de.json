@@ -1,10 +1,5 @@
 {
   "nav.label": "Hauptnavigation",
-  "nav.work": "Projekte",
-  "nav.lab": "Unter der Haube",
-  "nav.buildLog": "Build-Log",
-  "nav.about": "Über mich",
-  "nav.contact": "Kontakt",
   "nav.language": "Sprache: {language}",
 
   "hero.seeWork": "Projekte ansehen",
@@ -18,7 +13,6 @@
   "xray.announce.off": "Röntgenmodus aus",
   "xray.locale.tag": "locale: en-XA (pseudo) · +40 % Länge",
 
-  "work.title": "Ausgewählte Projekte",
 
   "caseStudy.back": "Ausgewählte Projekte",
   "caseStudy.role": "Rolle",
@@ -68,7 +62,6 @@
   "notFound.body": "Der Link ist vielleicht veraltet oder die Adresse falsch geschrieben.",
   "notFound.home": "Zur Startseite",
 
-  "lab.title": "Unter der Haube",
   "lab.slider.title": "Vom Design zur Live-Version",
   "lab.slider.description": "Ziehe, um vom statischen Entwurf zur fertigen Komponente zu wechseln. Das Formular ist eine Demo und sendet nichts.",
   "lab.slider.comp": "Entwurf",
@@ -116,9 +109,7 @@
   "lab.replay.beat.upload": "Hochladen",
   "lab.replay.beat.live": "Live",
 
-  "about.title": "Über mich",
   "about.downloadCv": "Lebenslauf herunterladen",
-  "buildLog.title": "Build-Log",
   "buildLog.repoLink": "Commits ansehen",
   "buildLog.undated": "[DATUM]",
   "footer.builtWith": "Erstellt mit Next.js",

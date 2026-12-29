@@ -19,6 +19,11 @@ const settings = {
   githubUrl: "https://github.com/ChrisSki",
   linkedinUrl: "https://linkedin.com/in/chris-sciolla",
   repoUrl: "https://github.com/ChrisSki/sciolla-dev",
+  navWork: "Work",
+  navLab: "Under the hood",
+  navBuildLog: "Build log",
+  navAbout: "About",
+  navContact: "Contact",
   footerHeadline: "Let’s build something.",
 };
 

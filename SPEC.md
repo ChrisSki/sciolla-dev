@@ -336,8 +336,8 @@ Documents are what editors create and publish. Objects live inside a document; a
 
 | Schema type | Kind | Fields |
 |---|---|---|
-| siteSettings | document (singleton) | name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline (all string) |
-| page | document | slug (unique), seo (seo), hero (pageHero), caseStudies (array of caseStudy), labIntro (text), buildLogIntro (text), aboutIntro (text), experience (array of experience) |
+| siteSettings | document (singleton) | name, email, githubUrl, linkedinUrl, repoUrl, navWork, navLab, navBuildLog, navAbout, navContact, footerHeadline (all string) |
+| page | document | slug (unique), seo (seo), hero (pageHero), workTitle (string), caseStudies (array of caseStudy), labTitle (string), labIntro (text), buildLogTitle (string), buildLogIntro (text), aboutTitle (string), aboutIntro (text), experience (array of experience) |
 | caseStudyPage | document | slug (unique), title (string), summary (text), role (string), dates (string), stack (array of string), seo (seo), sections (array of caseStudySection) |
 | buildLogEntry | document | date (date, optional: shows [DATE] until set), title (string), body (text), madeWith (string from a list: Claude Code, Claude Code + hand edits, Hand written) |
 | seo | object | title (string, max 70), description (text, 50–170) |
@@ -349,7 +349,7 @@ Documents are what editors create and publish. Objects live inside a document; a
 
 Order comes from array position. `lib/content/types.ts` mirrors this table: Phase 5 removes the `order` fields that the Contentful model needed.
 
-**CMS vs message files:** editorial copy (headlines, intros, case studies, log entries, About, footer headline) lives in the CMS. UI chrome (nav labels, X-ray button labels and hints, aria labels, Lab demo strings) lives in message files, so the pseudo-locale can be generated from `en` automatically.
+**CMS vs message files:** editorial copy (headlines, section titles and their nav links, intros, case studies, log entries, About, footer headline) lives in the CMS. UI chrome (the language menu, X-ray button labels and hints, aria labels, Lab demo strings) lives in message files, so the pseudo-locale can be generated from `en` automatically.
 
 **Locales:** `en` (default), `de`, `it`, `ar`, `en-XA` (pseudo). Only `en` ships as a public site. `de`, `it` and `ar` feed the Lab's locale card. `en-XA` feeds the X-ray Locale layer and the dev flag.
 

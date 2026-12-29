@@ -19,7 +19,7 @@ import { repoMap } from "@/lib/repo-map/repo-map";
 import { Lab, radiusExamples } from "./Lab";
 
 test("the Lab opens with its intro and shows its tiles in order", () => {
-  render(<Lab locale="en" intro="Small working pieces." />, { wrapper: Providers });
+  render(<Lab locale="en" title="Under the hood" intro="Small working pieces." />, { wrapper: Providers });
   const lab = screen.getByRole("region", { name: "Under the hood" });
 
   expect(within(lab).getByText("Small working pieces.")).toBeVisible();
@@ -43,7 +43,7 @@ test("every file the blast radius offers still exists", () => {
 
 test("with Components on, the tile's tag names its variant", () => {
   window.history.replaceState(null, "", "/?xray=components");
-  render(<Lab locale="en" intro="Small working pieces." />, { wrapper: Providers });
+  render(<Lab locale="en" title="Under the hood" intro="Small working pieces." />, { wrapper: Providers });
 
   expect(screen.getByText('<LabTile variant="slider" />')).toBeInTheDocument();
   expect(screen.getByText('<LabTile variant="locale" />')).toBeInTheDocument();
