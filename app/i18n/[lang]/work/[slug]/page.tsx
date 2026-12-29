@@ -8,7 +8,7 @@ import { CaseStudyHeader } from "@/components/CaseStudyHeader/CaseStudyHeader";
 import { CaseStudySection } from "@/components/CaseStudySection/CaseStudySection";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
-import { localePath, siteLocale, t } from "@/lib/i18n";
+import { languageAlternates, localePath, siteLocale, t } from "@/lib/i18n";
 import {
   getCaseStudyPage,
   getCaseStudySlugs,
@@ -40,7 +40,7 @@ export async function generateMetadata({
   return {
     title: page.seo.title,
     description: page.seo.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: languageAlternates(`/work/${page.slug}`) },
     openGraph: {
       type: "article",
       url,
@@ -90,7 +90,12 @@ async function CaseStudyContent({
 
   return (
     <>
-      <SiteNav locale={locale} name={settings.name} onHomepage={false} />
+      <SiteNav
+        locale={locale}
+        name={settings.name}
+        onHomepage={false}
+        path={`/work/${page.slug}`}
+      />
       <main className={styles.main}>
         <CaseStudyHeader locale={locale} page={page} />
         <div className={styles.layout}>

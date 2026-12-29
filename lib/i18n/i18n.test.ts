@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { clientMessages, localePath, siteLocale, t } from "./index";
+import { clientMessages, localePath, SITE_LOCALES, siteLocale, t } from "./index";
+import de from "./messages/de.json";
+import en from "./messages/en.json";
+import italian from "./messages/it.json";
 import { pseudo } from "./pseudo";
 
 describe("pseudo()", () => {
@@ -37,7 +40,7 @@ describe("t()", () => {
   });
 
   test("falls back to English when a translation is missing", () => {
-    expect(t("de", "nav.work")).toBe("Work");
+    expect(t("ar", "nav.work")).toBe("Work");
   });
 
   test("generates en-XA from English", () => {
@@ -59,6 +62,22 @@ test("English pages have no language prefix, and other languages do", () => {
   expect(localePath("it", "/")).toBe("/it");
   expect(localePath("it", "/#work")).toBe("/it#work");
   expect(localePath("it", "/work/hootsuite#overview")).toBe("/it/work/hootsuite#overview");
+});
+
+test("every published language has every UI string, with the same placeholders", () => {
+  const messages: Record<(typeof SITE_LOCALES)[number], Record<string, string>> = {
+    en,
+    it: italian,
+    de,
+  };
+  const placeholders = (text = "") => (text.match(/\{\w+\}/g) ?? []).sort();
+
+  for (const locale of SITE_LOCALES) {
+    expect(Object.keys(messages[locale]).sort(), locale).toEqual(Object.keys(en).sort());
+    for (const [id, english] of Object.entries(en)) {
+      expect(placeholders(messages[locale][id]), `${locale} ${id}`).toEqual(placeholders(english));
+    }
+  }
 });
 
 test("only published languages have a site", () => {

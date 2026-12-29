@@ -10,7 +10,7 @@ import { SelectedWork } from "@/components/SelectedWork/SelectedWork";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
 import { getBuildLog, getHomePage, getSiteSettings } from "@/lib/content/client";
-import { localePath, siteLocale } from "@/lib/i18n";
+import { languageAlternates, localePath, siteLocale } from "@/lib/i18n";
 import { getDraftFetchOptions, PUBLISHED, type FetchOptions } from "@/lib/content/live";
 import styles from "./page.module.css";
 
@@ -27,7 +27,7 @@ export async function generateMetadata({
   return {
     title: page.seo.title,
     description: page.seo.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: languageAlternates("/") },
     openGraph: {
       type: "website",
       url,

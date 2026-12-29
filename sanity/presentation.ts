@@ -16,6 +16,20 @@ export const resolve: PresentationPluginOptions["resolve"] = {
         params: { slug: params.slug },
       }),
     },
+    {
+      route: "/:lang",
+      resolve: ({ params }) => ({
+        filter: `_type == "page" && slug.current == "home" && language == $lang`,
+        params: { lang: params.lang },
+      }),
+    },
+    {
+      route: "/:lang/work/:slug",
+      resolve: ({ params }) => ({
+        filter: `_type == "caseStudyPage" && slug.current == $slug && language == $lang`,
+        params: { lang: params.lang, slug: params.slug },
+      }),
+    },
   ]),
   locations: {
     page: defineLocations({
