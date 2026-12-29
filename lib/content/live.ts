@@ -22,8 +22,10 @@ import { apiVersion, dataset, projectId } from "@/sanity/env";
  */
 const STEGA_FIELDS = new Set([
   "aboutIntro",
+  "aboutTitle",
   "body",
   "buildLogIntro",
+  "buildLogTitle",
   "company",
   "dates",
   "footerHeadline",
@@ -31,7 +33,13 @@ const STEGA_FIELDS = new Set([
   "headline",
   "intro",
   "labIntro",
+  "labTitle",
   "name",
+  "navAbout",
+  "navBuildLog",
+  "navContact",
+  "navLab",
+  "navWork",
   "proof",
   "result",
   "role",
@@ -39,6 +47,7 @@ const STEGA_FIELDS = new Set([
   // The text inside a section's rich text body. Code snippets are left alone.
   "text",
   "title",
+  "workTitle",
   "year",
   "years",
 ]);

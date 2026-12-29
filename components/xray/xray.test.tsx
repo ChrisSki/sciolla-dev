@@ -21,6 +21,11 @@ const settings = {
   githubUrl: "https://github.com/example",
   linkedinUrl: "https://www.linkedin.com/in/example",
   repoUrl: "https://github.com/example/site",
+  navWork: "Work",
+  navLab: "Under the hood",
+  navBuildLog: "Build log",
+  navAbout: "About",
+  navContact: "Contact",
   footerHeadline: "Let’s build something.",
 };
 
@@ -31,10 +36,14 @@ function renderPage() {
     <MessagesProvider messages={clientMessages("en")}>
       <XrayProvider>
         <XrayOffButton />
-        <SiteNav locale="en" name={settings.name} />
+        <SiteNav locale="en" settings={settings} />
         <main>
           <Hero locale="en" hero={hero} />
-          <SelectedWork locale="en" caseStudies={fixtures.pages[0].caseStudies as CaseStudy[]} />
+          <SelectedWork
+            locale="en"
+            title="Selected work"
+            caseStudies={fixtures.pages[0].caseStudies as CaseStudy[]}
+          />
         </main>
         <DeployProvider hashes={["a3f9c21"]}>
           <SiteFooter locale="en" settings={settings} />

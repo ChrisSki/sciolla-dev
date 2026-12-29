@@ -18,7 +18,7 @@ test("menus, buttons and the interactive parts are in the page's language", asyn
   await expect(page.getByRole("button", { name: "Deployen" })).toBeVisible();
 
   await page.goto("/it/work/hootsuite");
-  await expect(page.getByRole("link", { name: "Chi sono" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Torna ai progetti selezionati" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Una codebase, due brand" })).toBeVisible();
 });
 

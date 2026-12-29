@@ -2,9 +2,10 @@ import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { SiteNav } from "./SiteNav";
 import { XrayProvider } from "@/components/xray/XrayProvider";
+import fixtures from "@/lib/content/fixtures.json";
 
 test("the main nav shows the name and links to each section", () => {
-  render(<SiteNav locale="en" name="Chris Sciolla" />, { wrapper: XrayProvider });
+  render(<SiteNav locale="en" settings={fixtures.siteSettings} />, { wrapper: XrayProvider });
 
   const nav = screen.getByRole("navigation", { name: "Main" });
   const sections = within(nav).getAllByRole("list")[0];

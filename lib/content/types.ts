@@ -9,6 +9,12 @@ export type SiteSettings = {
   githubUrl: string;
   linkedinUrl: string;
   repoUrl: string;
+  /** The nav's links to the homepage's sections, and to the footer. */
+  navWork: string;
+  navLab: string;
+  navBuildLog: string;
+  navAbout: string;
+  navContact: string;
   footerHeadline: string;
 };
 
@@ -68,8 +74,12 @@ export type Page = {
   seo: Seo;
   hero: PageHero;
   caseStudies: CaseStudy[];
+  workTitle: string;
+  labTitle: string;
   labIntro: string;
+  buildLogTitle: string;
   buildLogIntro: string;
+  aboutTitle: string;
   aboutIntro: string;
   experience: Experience[];
 };

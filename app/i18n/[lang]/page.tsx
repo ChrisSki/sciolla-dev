@@ -70,18 +70,24 @@ async function HomeContent({ params, fetch }: Params & { fetch: FetchOptions }) 
 
   return (
     <>
-      <SiteNav locale={locale} name={settings.name} />
+      <SiteNav locale={locale} settings={settings} />
       <main id="top" className={styles.main}>
         <Hero locale={locale} hero={page.hero} />
-        <SelectedWork locale={locale} caseStudies={page.caseStudies} />
-        <Lab locale={locale} intro={page.labIntro} />
+        <SelectedWork locale={locale} title={page.workTitle} caseStudies={page.caseStudies} />
+        <Lab locale={locale} title={page.labTitle} intro={page.labIntro} />
         <BuildLog
           locale={locale}
+          title={page.buildLogTitle}
           intro={page.buildLogIntro}
           entries={buildLog}
           repoUrl={settings.repoUrl}
         />
-        <About locale={locale} intro={page.aboutIntro} experience={page.experience} />
+        <About
+          locale={locale}
+          title={page.aboutTitle}
+          intro={page.aboutIntro}
+          experience={page.experience}
+        />
       </main>
       <SiteFooter locale={locale} settings={settings} />
     </>

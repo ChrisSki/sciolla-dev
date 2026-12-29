@@ -32,7 +32,7 @@ async function NotFoundContent({ locale, fetch }: { locale: Locale; fetch: Fetch
   const settings = await getSiteSettings(locale, fetch);
   return (
     <>
-      <SiteNav locale={locale} name={settings.name} onHomepage={false} />
+      <SiteNav locale={locale} settings={settings} onHomepage={false} />
       <main className={styles.main}>
         <h1 className={styles.title}>{t(locale, "notFound.title")}</h1>
         <p className={styles.body}>{t(locale, "notFound.body")}</p>

@@ -23,7 +23,9 @@ import type {
 export const siteSettingsQuery = defineQuery(
   `*[_type == "siteSettings" && (!defined(language) || language == $language)]
     | order(select(language == $language => 0, 1))[0]{
-    name, email, githubUrl, linkedinUrl, repoUrl, footerHeadline
+    name, email, githubUrl, linkedinUrl, repoUrl,
+    navWork, navLab, navBuildLog, navAbout, navContact,
+    footerHeadline
   }`,
 );
 
@@ -39,7 +41,7 @@ export const pageQuery = defineQuery(
     "caseStudies": coalesce(caseStudies[]{
       company, year, title, result, illustration, "anchor": anchor.current
     }, []),
-    labIntro, buildLogIntro, aboutIntro,
+    workTitle, labTitle, labIntro, buildLogTitle, buildLogIntro, aboutTitle, aboutIntro,
     "experience": coalesce(experience[]{ name, role, years, body }, [])
   }`,
 );
@@ -106,6 +108,11 @@ export function toSiteSettings(raw: Raw): SiteSettings {
     githubUrl: text(raw, "githubUrl", w),
     linkedinUrl: text(raw, "linkedinUrl", w),
     repoUrl: text(raw, "repoUrl", w),
+    navWork: text(raw, "navWork", w),
+    navLab: text(raw, "navLab", w),
+    navBuildLog: text(raw, "navBuildLog", w),
+    navAbout: text(raw, "navAbout", w),
+    navContact: text(raw, "navContact", w),
     footerHeadline: text(raw, "footerHeadline", w),
   };
 }
@@ -138,8 +145,12 @@ export function toPage(raw: Raw): Page {
       illustration: text(c, "illustration", `${w} case study`) as CaseStudyIllustration,
       anchor: text(c, "anchor", `${w} case study`),
     })),
+    workTitle: text(raw, "workTitle", w),
+    labTitle: text(raw, "labTitle", w),
     labIntro: text(raw, "labIntro", w),
+    buildLogTitle: text(raw, "buildLogTitle", w),
     buildLogIntro: text(raw, "buildLogIntro", w),
+    aboutTitle: text(raw, "aboutTitle", w),
     aboutIntro: text(raw, "aboutIntro", w),
     experience: list(raw, "experience").map((e) => ({
       name: text(e, "name", `${w} experience`),

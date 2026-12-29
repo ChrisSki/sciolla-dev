@@ -41,13 +41,14 @@ const entry = { _type: "buildLogEntry", madeWith: "Claude Code" };
 
 // Translations come first: an unfiltered [0] would pick them up.
 const dataset = [
-  { ...englishHome, _id: "page-home-it", language: "it", labIntro: "Laboratorio" },
+  { ...englishHome, _id: "page-home-it", language: "it", labTitle: "Dietro le quinte" },
   { ...englishStudy, _id: "caseStudyPage-hootsuite-it", language: "it", title: "Il sito" },
   {
     ...fixtures.siteSettings,
     _id: "siteSettings-it",
     _type: "siteSettings",
     language: "it",
+    navAbout: "Chi sono",
     footerHeadline: "Parliamone",
   },
   { ...entry, _id: "log-1-it", language: "it", date: "2026-12-16", title: "Inizio", body: "Uno" },
@@ -79,13 +80,16 @@ test("English pages never show translated content", async () => {
 test("Italian pages show the Italian content", async () => {
   const language = "it";
 
-  expect(toPage(await run(pageQuery, { slug: "home", language })).labIntro).toBe("Laboratorio");
+  expect(toPage(await run(pageQuery, { slug: "home", language })).labTitle).toBe(
+    "Dietro le quinte",
+  );
   expect(
     toCaseStudyPage(await run(caseStudyPageQuery, { slug: "hootsuite", language })).title,
   ).toBe("Il sito");
-  expect(toSiteSettings(await run(siteSettingsQuery, { language })).footerHeadline).toBe(
-    "Parliamone",
-  );
+  expect(toSiteSettings(await run(siteSettingsQuery, { language }))).toMatchObject({
+    navAbout: "Chi sono",
+    footerHeadline: "Parliamone",
+  });
 });
 
 test("a build log entry with no translation stays in the list, in English", async () => {

@@ -1,10 +1,5 @@
 {
   "nav.label": "Main",
-  "nav.work": "Work",
-  "nav.lab": "Under the hood",
-  "nav.buildLog": "Build log",
-  "nav.about": "About",
-  "nav.contact": "Contact",
   "nav.language": "Language: {language}",
 
   "hero.seeWork": "See my work",
@@ -18,7 +13,6 @@
   "xray.announce.off": "X-ray off",
   "xray.locale.tag": "locale: en-XA (pseudo) · +40% length",
 
-  "work.title": "Selected work",
 
   "caseStudy.back": "Selected work",
   "caseStudy.role": "Role",
@@ -68,7 +62,6 @@
   "notFound.body": "The link may be old, or the address mistyped.",
   "notFound.home": "Go to the homepage",
 
-  "lab.title": "Under the hood",
   "lab.slider.title": "Design to live",
   "lab.slider.description": "Drag to go from the static comp to the shipped component. The form is a demo and sends nothing.",
   "lab.slider.comp": "comp",
@@ -116,9 +109,7 @@
   "lab.replay.beat.upload": "Upload",
   "lab.replay.beat.live": "Live",
 
-  "about.title": "About",
   "about.downloadCv": "Download CV",
-  "buildLog.title": "Build log",
   "buildLog.repoLink": "See the commits",
   "buildLog.undated": "[DATE]",
   "footer.builtWith": "Built with Next.js",

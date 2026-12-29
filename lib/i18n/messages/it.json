@@ -1,10 +1,5 @@
 {
   "nav.label": "Principale",
-  "nav.work": "Progetti",
-  "nav.lab": "Dietro le quinte",
-  "nav.buildLog": "Build log",
-  "nav.about": "Chi sono",
-  "nav.contact": "Contatti",
   "nav.language": "Lingua: {language}",
 
   "hero.seeWork": "Guarda i progetti",
@@ -18,7 +13,6 @@
   "xray.announce.off": "Raggi X disattivati",
   "xray.locale.tag": "locale: en-XA (pseudo) · +40% di lunghezza",
 
-  "work.title": "Progetti selezionati",
 
   "caseStudy.back": "Progetti selezionati",
   "caseStudy.role": "Ruolo",
@@ -68,7 +62,6 @@
   "notFound.body": "Il link potrebbe essere vecchio o l’indirizzo sbagliato.",
   "notFound.home": "Vai alla homepage",
 
-  "lab.title": "Dietro le quinte",
   "lab.slider.title": "Dal design al sito live",
   "lab.slider.description": "Trascina per passare dal comp statico al componente pubblicato. Il modulo è una demo e non invia nulla.",
   "lab.slider.comp": "comp",
@@ -116,9 +109,7 @@
   "lab.replay.beat.upload": "Caricamento",
   "lab.replay.beat.live": "Live",
 
-  "about.title": "Chi sono",
   "about.downloadCv": "Scarica il CV",
-  "buildLog.title": "Build log",
   "buildLog.repoLink": "Guarda i commit",
   "buildLog.undated": "[DATA]",
   "footer.builtWith": "Creato con Next.js",

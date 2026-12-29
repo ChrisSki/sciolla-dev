@@ -18,9 +18,9 @@ export const radiusExamples = [
   "components/DeployReplay/scene.ts",
 ];
 
-export function Lab({ locale, intro }: { locale: Locale; intro: string }) {
+export function Lab({ locale, title, intro }: { locale: Locale; title: string; intro: string }) {
   return (
-    <Section id="lab" title={t(locale, "lab.title")} intro={intro}>
+    <Section id="lab" title={title} intro={intro}>
       <div className={styles.tiles}>
         <LabTile
           variant="generative"
