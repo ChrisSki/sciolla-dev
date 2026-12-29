@@ -53,7 +53,7 @@ test("the locale cards wrap without overflowing at 360px", async ({ page }) => {
 
 test("the blast radius opens on the design tokens, and pressing a block follows that file", async ({ page }) => {
   await page.goto("/");
-  const tile = page.getByRole("article").filter({ hasText: "This site, visualized" });
+  const tile = page.getByRole("article").filter({ hasText: "Visualized site architecture" });
   await expect(tile).toContainText(/Change tokens\.css and it can reach \d+ other files/);
 
   const fill = (path: string) =>
@@ -89,7 +89,7 @@ test("on a phone, the blast radius shows two types to a row, filling the width",
 
 test("the blast radius examples work by keyboard", async ({ page }) => {
   await page.goto("/");
-  const tile = page.getByRole("article").filter({ hasText: "This site, visualized" });
+  const tile = page.getByRole("article").filter({ hasText: "Visualized site architecture" });
 
   await tile.getByRole("button", { name: "Section.tsx" }).focus();
   await page.keyboard.press("Enter");

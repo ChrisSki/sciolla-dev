@@ -30,7 +30,7 @@ test("the Lab opens with its intro and shows its tiles in order", () => {
   expect(within(slider).getByRole("slider", { name: "comp to live" })).toBeInTheDocument();
   expect(within(locale).getByRole("heading", { level: 3 })).toHaveTextContent("Locale stress test");
   expect(within(locale).getAllByRole("listitem")).toHaveLength(4);
-  expect(within(chart).getByRole("heading", { level: 3 })).toHaveTextContent("This site, visualized");
+  expect(within(chart).getByRole("heading", { level: 3 })).toHaveTextContent("Visualized site architecture");
   expect(within(chart).getByRole("img", { name: /repo's files by type/ })).toBeInTheDocument();
   expect(within(replay).getByRole("heading", { level: 3 })).toHaveTextContent("Replay a deploy");
   expect(within(replay).getByRole("button", { name: "Ship it" })).toBeInTheDocument();

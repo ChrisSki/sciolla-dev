@@ -312,7 +312,7 @@ Each tile runs live on the page.
 - Cards sit in a wrapping row (each `flex: 1 1 200px`) so long strings never overflow.
 - German, Italian and Arabic are checked by a translator before launch (Chris arranges this).
 
-**This site, visualized (chart)**
+**Visualized site architecture (chart)**
 - Blast radius: every TypeScript and CSS file in the repo as a block, sized by lines of code and grouped into components, tests, logic and styles, with each group's share of the lines. Pick a file and everything a change to it could reach darkens, closest first.
 - The data is real. `scripts/repo-map.ts` reads the files before each build. A link is an import, a CSS `composes`, or a file reading a token from `app/tokens.css`. It shows what a change could reach, not what would break.
 - Files are picked by pressing a block or one of four example buttons. Keyboard and screen reader users get the four examples only (Chris's choice). `role="img"` names the map with the shares.
