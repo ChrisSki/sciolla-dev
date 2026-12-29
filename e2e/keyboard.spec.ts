@@ -24,11 +24,11 @@ async function expectFocusRing(target: Locator) {
 test("the whole page works by keyboard alone, top to bottom", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
-  const lab = page.getByRole("region", { name: "Lab" });
+  const lab = page.getByRole("region", { name: "Under the hood" });
   const footer = page.getByRole("contentinfo");
 
   // Nav
-  for (const name of ["Work", "Lab", "Build log", "About", "Contact"]) {
+  for (const name of ["Work", "Under the hood", "Build log", "About", "Contact"]) {
     const link = nav.getByRole("link", { name });
     await tabTo(page, link);
     await expectFocusRing(link);
@@ -94,14 +94,14 @@ test("the whole page works by keyboard alone, top to bottom", async ({ page }) =
 
 test("a nav link followed by keyboard jumps to its section", async ({ page }) => {
   await page.goto("/");
-  await tabTo(page, page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Lab" }));
+  await tabTo(page, page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Under the hood" }));
   await page.keyboard.press("Enter");
 
   await expect(page).toHaveURL(/#lab$/);
-  await expect(page.getByRole("region", { name: "Lab" })).toBeInViewport();
+  await expect(page.getByRole("region", { name: "Under the hood" })).toBeInViewport();
   // The next Tab carries on from the Lab, not from the top of the page.
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("region", { name: "Lab" }).getByRole("button", { name: "Ship it" })).toBeFocused();
+  await expect(page.getByRole("region", { name: "Under the hood" }).getByRole("button", { name: "Ship it" })).toBeFocused();
 });
 
 test("on a shared X-ray link, the off button is the first Tab stop", async ({ page }) => {

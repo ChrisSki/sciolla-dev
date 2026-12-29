@@ -35,7 +35,6 @@ export function BlastRadius({
 
   const groups = useMemo(() => layOut(map), [map]);
   const reach = useMemo(() => reachOf(map.links, picked), [map, picked]);
-  const tests = [...reach.keys()].filter((i) => i !== picked && map.files[i].kind === "test").length;
 
   const pick = (index: number) => {
     setPicked(index);
@@ -116,7 +115,6 @@ export function BlastRadius({
         {t(reach.size === 1 ? "lab.radius.none" : reach.size === 2 ? "lab.radius.one" : "lab.radius.many", {
           file: shared ? path : nameOf(path),
           count: String(reach.size - 1),
-          tests: String(tests),
         })}
       </p>
     </div>

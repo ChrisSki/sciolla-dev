@@ -230,11 +230,11 @@ One page, top to bottom. These names are the tags the Components layer shows.
 
 | # | Component | Contents |
 |---|---|---|
-| 1 | SiteNav | Links to Work, Lab, Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). The home link is `Logo`: the initials in a soft blob that reacts to the pointer (added 2026-12-22). |
+| 1 | SiteNav | Links to Work, Under the hood (the Lab), Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). The home link is `Logo`: the initials in a soft blob that reacts to the pointer (added 2026-12-22). |
 | 2 | Hero | A headline that says who Chris is and names four skills, then the intro, then links to the work and the CV. Each skill in the headline is a button that turns on its X-ray layer and swaps the intro for that skill's proof. No eyebrow label. (Replaced the XrayToggle panel, 2026-12-23.) |
 | 3 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
 | 4 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
-| 5 | Lab | Section titled "Lab". A one-sentence intro from the CMS. Four LabTiles (each `flex: 1 1 520px`), stacked on phones. The strongest pieces lead: on desktop the deploy replay and the blast radius each take a row of their own, then the slider and the locale test share one. |
+| 5 | Lab | Section titled "Under the hood"; the code, its anchor and this spec call it the Lab. A one-sentence intro from the CMS. Four LabTiles (each `flex: 1 1 520px`), stacked on phones. The strongest pieces lead: on desktop the deploy replay and the blast radius each take a row of their own, then the slider and the locale test share one. |
 | 6 | LabTile | Bordered card: title, one-line description, one working piece. Variants: slider, locale, chart, generative. |
 | 7 | Build log | Section titled "Build log". A one-sentence intro from the CMS. LogEntry rows: date, title, two-line description, a pill saying how it was made. Links to the repo. |
 | 8 | About | Section titled "About". Short intro from the CV summary. One ExperienceItem each for Hootsuite, AviationDNA and Guru (years, name, role, one-paragraph summary). CV download link. From the CMS. |
@@ -312,7 +312,7 @@ Each tile runs live on the page.
 - Cards sit in a wrapping row (each `flex: 1 1 200px`) so long strings never overflow.
 - German, Italian and Arabic are checked by a translator before launch (Chris arranges this).
 
-**This site, visualized (chart)**
+**Visualized site architecture (chart)**
 - Blast radius: every TypeScript and CSS file in the repo as a block, sized by lines of code and grouped into components, tests, logic and styles, with each group's share of the lines. Pick a file and everything a change to it could reach darkens, closest first.
 - The data is real. `scripts/repo-map.ts` reads the files before each build. A link is an import, a CSS `composes`, or a file reading a token from `app/tokens.css`. It shows what a change could reach, not what would break.
 - Files are picked by pressing a block or one of four example buttons. Keyboard and screen reader users get the four examples only (Chris's choice). `role="img"` names the map with the shares.
