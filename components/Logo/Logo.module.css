@@ -1,23 +1,39 @@
 .logo {
+  --logo-ink: var(--color-ink);
+  --logo-paper: var(--color-paper);
+
   display: block;
   block-size: 44px;
-  aspect-ratio: 114 / 110;
-  /* The blob leans and wobbles a little past its box. */
+  aspect-ratio: 195 / 110;
+  /* The banner unfolds and falls, and the plane flies off, past the box the resting logo fills. */
   overflow: visible;
-}
-
-.blob {
-  fill: var(--color-ink);
 
   @media (forced-colors: active) {
-    fill: LinkText;
+    --logo-ink: LinkText;
+    --logo-paper: Canvas;
   }
 }
 
-.letters {
-  fill: var(--color-paper);
+.ink {
+  fill: var(--logo-ink);
+}
 
-  @media (forced-colors: active) {
-    fill: Canvas;
-  }
+.paper {
+  fill: var(--logo-paper);
+}
+
+.rope,
+.struts {
+  fill: none;
+  stroke: var(--logo-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rope {
+  stroke-width: 1.6;
+}
+
+.struts {
+  stroke-width: 2.4;
 }

@@ -20,8 +20,22 @@
   padding-inline: var(--space-gutter);
 }
 
+/* The logo is 78px wide, and 164px with the full name out. The margin holds that
+   room free, and the link takes it over so its target and focus ring fit the
+   name. Nothing else in the row moves. */
 .home {
+  /* Where a dropped banner lands: just above the links on the next row. */
+  --logo-ground: 22px;
+
+  inline-size: 78px;
+  margin-inline-end: 86px;
   border-radius: var(--radius-card);
+}
+
+.home:hover,
+.home:focus-visible {
+  inline-size: 164px;
+  margin-inline-end: 0;
 }
 
 .links {
@@ -35,13 +49,29 @@
 
 /* With room for one row, the links sit next to the language menu. Without it,
    the menu stays beside the logo and the links take the row below. */
-@media (min-width: 701px) {
+@media (min-width: 768px) {
+  /* With one row, it lands on the header's bottom border. */
+  .home {
+    --logo-ground: 34px;
+  }
+
   .links {
     margin-inline-start: auto;
   }
 }
 
-@media (max-width: 700px) {
+/* Keeps the longer Italian and German links in one row with the logo. */
+@media (min-width: 768px) and (max-width: 820px) {
+  .nav {
+    column-gap: 16px;
+  }
+
+  .links {
+    column-gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
   .links {
     order: 1;
     inline-size: 100%;

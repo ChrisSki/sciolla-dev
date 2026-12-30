@@ -230,7 +230,7 @@ One page, top to bottom. These names are the tags the Components layer shows.
 
 | # | Component | Contents |
 |---|---|---|
-| 1 | SiteNav | Links to Work, Under the hood (the Lab), Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). The home link is `Logo`: the initials in a soft blob that reacts to the pointer (added 2026-12-22). |
+| 1 | SiteNav | Links to Work, Under the hood (the Lab), Build log, About, Contact in the middle of the nav. Same layout on mobile (wraps). The home link is `Logo`: a plane towing the initials on a banner, which unfolds into the full name on hover, focus and page load. A click drops the banner and leaves the name in black, and carries on across the trip to the homepage (2026-12-30, replacing the soft blob of 2026-12-22). |
 | 2 | Hero | A headline that says who Chris is and names four skills, then the intro, then links to the work and the CV. Each skill in the headline is a button that turns on its X-ray layer and swaps the intro for that skill's proof. No eyebrow label. (Replaced the XrayToggle panel, 2026-12-23.) |
 | 3 | Selected work | Section titled "Selected work". Three CaseStudyCards in a wrapping row (each `flex: 1 1 320px`). |
 | 4 | CaseStudyCard | Drawn black-and-white illustration panel (200px tall), meta line (company · year), title, one-line result. Links to its section on `/work/hootsuite`. From the CMS. |
