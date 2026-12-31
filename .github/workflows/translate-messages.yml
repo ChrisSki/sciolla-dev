@@ -8,9 +8,7 @@ on:
     paths: [lib/i18n/messages/en.json]
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency: translate-messages
 
@@ -18,25 +16,31 @@ env:
   BRANCH: translate/messages
 
 jobs:
+  # Runs npm packages, so it can't write to the repository.
   translate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      patch: ${{ steps.patch.outputs.patch }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           # The script reads earlier versions of the strings.
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
 
-      - run: npm ci --ignore-scripts
-
       # Continue an open pull request, so edits made in it are kept.
-      - name: Pick the branch
+      - &pick-branch
+        name: Pick the branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -49,17 +53,41 @@ jobs:
             git checkout -B "$BRANCH"
           fi
 
+      - run: npm ci --ignore-scripts
+
       - name: Translate
         env:
           SANITY_TRANSLATION: ${{ secrets.SANITY_TRANSLATION }}
         run: node scripts/translate-messages.ts
 
+      - name: Hand over the changes
+        id: patch
+        run: echo "patch=$(git diff -- lib/i18n/messages | base64 -w0)" >> "$GITHUB_OUTPUT"
+
+  # Can write to the repository, so it runs no npm packages.
+  open-pull-request:
+    needs: translate
+    if: needs.translate.outputs.patch != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - *pick-branch
+
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          PATCH: ${{ needs.translate.outputs.patch }}
         run: |
-          git add lib/i18n/messages
-          git diff --cached --quiet && exit 0
+          # Only the translations can change, whatever the patch holds.
+          base64 -d <<< "$PATCH" | git apply --index --include=lib/i18n/messages/it.json --include=lib/i18n/messages/de.json
           git commit -m "Translate changed UI strings"
           # An earlier, merged pull request can leave its branch behind.
           git push --force-with-lease origin "$BRANCH"
