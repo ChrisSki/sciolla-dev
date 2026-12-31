@@ -2,7 +2,7 @@
 // they were translated. .github/workflows/translate-messages.yml runs it.
 //
 // It compares today's files with every earlier version on this branch, so it
-// catches up on its own after a failed run. Needs SANITY_API_TOKEN.
+// catches up on its own after a failed run. Needs SANITY_TRANSLATION.
 //
 // Run with plain `node`: Node 22.18+ runs TypeScript files natively.
 
@@ -66,7 +66,7 @@ if (import.meta.main) {
     dataset: "production",
     apiVersion: "2026-10-01",
     useCdn: false,
-    token: process.env.SANITY_API_TOKEN,
+    token: process.env.SANITY_TRANSLATION,
   });
   const englishFile = readFileSync(fileOf("en"), "utf8");
   const english: Messages = JSON.parse(englishFile);
