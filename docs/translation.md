@@ -26,7 +26,7 @@ Deleting or unpublishing an English document leaves its translations in Studio.
 ## Setup
 
 - **CMS:** `npm run deploy:functions` deploys the function. Run it again after changing `functions/`, `lib/translate/` or `sanity.blueprint.ts`: merging doesn't deploy it.
-- **UI strings:** the repository needs a `SANITY_TRANSLATION` secret, holding a Sanity API token with the Editor role (a deploy-only token gets 401s), and "Allow GitHub Actions to create and approve pull requests" turned on under Settings > Actions > General.
+- **UI strings:** the repository needs a `SANITY_TRANSLATION` secret, holding a Sanity API token with the Editor role (a deploy-only token gets 401s), and "Allow GitHub Actions to create and approve pull requests" turned on under Settings > Actions > General. The workflow has two jobs, so the npm packages it runs never get write access to the repository.
 
 ## Cost
 
