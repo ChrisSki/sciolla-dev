@@ -1,0 +1,69 @@
+# Opens a pull request with new Italian and German UI strings when the English
+# ones change on main. See docs/translation.md.
+name: Translate UI strings
+
+on:
+  push:
+    branches: [main]
+    paths: [lib/i18n/messages/en.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: translate-messages
+
+env:
+  BRANCH: translate/messages
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          # The script reads earlier versions of the strings.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      # Continue an open pull request, so edits made in it are kept.
+      - name: Pick the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            git checkout "$BRANCH"
+            git merge --no-edit origin/main
+          else
+            git checkout -B "$BRANCH"
+          fi
+
+      - name: Translate
+        env:
+          SANITY_TRANSLATION: ${{ secrets.SANITY_TRANSLATION }}
+        run: node scripts/translate-messages.ts
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add lib/i18n/messages
+          git diff --cached --quiet && exit 0
+          git commit -m "Translate changed UI strings"
+          # An earlier, merged pull request can leave its branch behind.
+          git push --force-with-lease origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title "Translate changed UI strings" \
+              --body "The English in \`lib/i18n/messages/en.json\` changed, so this updates the Italian and German. Sanity's AI wrote them. Edit them here before merging if something reads wrong."
+          fi
