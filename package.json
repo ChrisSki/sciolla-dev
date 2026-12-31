@@ -16,9 +16,11 @@
     "pretest": "npm run deploy-info && npm run repo-map",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "deploy:functions": "sanity blueprints deploy"
   },
   "dependencies": {
+    "@sanity/client": "^8.18.0",
     "@sanity/code-input": "^8.0.3",
     "next": "16.5.2",
     "next-sanity": "^13.5.2",
@@ -31,6 +33,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
+    "@sanity/blueprints": "^0.41.2",
+    "@sanity/functions": "^1.13.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
